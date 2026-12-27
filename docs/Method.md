@@ -127,6 +127,12 @@ The final approach covers **73 more** than the best fixed order and **11 more** 
 
 [Check the grid](../scripts/check-reserve.mjs) with an independent count of remaining plate and tumbler slots. It spells out the 35 type sequences for four plate and three tumbler crates. After a loss, the remaining checks must fit the time, the available crates and the remaining time after tumbler arrival. Checking needed plates first attains this bound. A [separate test](../test/reserve.test.mjs) enumerates physical crates and all permissible continuations on 160 mixed cases with up to three bookings. No slot shortcut is assumed for custom plans.
 
+## Checking two risks before dispatch
+
+[Try the five-minute call](https://main.d1y5r7za0sxewu.amplifyapp.com/#both). The revised time applies only to the named delivery. The planner recomputes the maximum immediate paired loan, then looks for a starting order that can respond to any one missing piece. The proposed slip uses the revised arrival and protected quantity. The [joint experiment](Combined.md) explains the 56 differences and compares the ordinary and flexible starting queues.
+
+The [deadline tests](../test/deadline.test.mjs) select 191 cases independently by counting available work slots. In [the previous release](https://github.com/Khavel/second-sitting/blob/52ee927/src/view.mjs#L119-L125), only the named example showed a conditional headline. All 191 now show the condition and include the deadline in the first sentence. Rebuilding the shift with four plate crates followed by three tumbler crates gives the same advice. A delivery without a binding deadline has no cutoff button, even if its arrival coincides with another delivery.
+
 ## When the school has already left
 
 [Pause the practice shift](http://127.0.0.1:3201/desk#drill). The opening count, the school’s 60 sets and two plate releases are fixed. There are now 180 plates and 60 tumblers. At 14:55, only one 20-minute check fits before 15:30. Every one of the ten distinct remaining queues leaves a gap of at least 60 tumblers. Counting 60 extra ready pieces covers it. If the second group agrees, two consecutive tumbler checks finish at 15:15 and 15:35. The [screen](drillHold.jpg) offers exactly those two options. The school’s pickup can no longer move.

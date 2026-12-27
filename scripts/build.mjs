@@ -34,9 +34,9 @@ for(const [key,series] of Object.entries(incidents)){
 }
 const grid=JSON.stringify({counts,examples,outcomes,incidents:packed})
 const script='const qrcode=(()=>{\n'+qr+'\nreturn qrcode})()\nconst deskShell='+shell+'\nconst sweep='+grid+'\n'+
-  await join([...shared,'art','field','view','margin','paint','batches','forms','share','grid','incidents','recovery','timing','reserve','reserve-view','app'])
+  await join([...shared,'art','field','view','margin','paint','batches','forms','share','grid','incidents','recovery','timing','reserve','reserve-view','combined','app'])
 const notices=await Promise.all(['manrope','fraunces','qr'].map(n=>read('assets/'+n+'-LICENSE.txt')))
-const portable=await compact(script)
+const portable=await compact(script,true)
 const html=(await read('src/index.html'))
   .replace('/* STYLE */',()=>style)
   .replace('/* APP */',()=>portable)

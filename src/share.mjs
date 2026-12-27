@@ -55,7 +55,7 @@ export function shareView(v){
   'Anyone with the link can see these counts and times. The numbers travel in the link. No automatic updates.'
   return `<h3>Reopen this exact view</h3><p>${note}</p>
    <div class="copyline"><input id="publicLink" readonly aria-label="Plan link">${button('copy',icon('copy')+' Copy','solid')}</div>
-   <h3>Carry a copy</h3>
+   <h3>Carry a plan</h3><p>This plan starts a fresh checklist. To pass on completed checks, choose Save shift file on the desk.</p>
    <div class="actions">${button('export',icon('download')+' Export plan','outline')}${button('import','Open JSON','outline')}
    ${!v.full?button('csv','Rejected scenario CSV','outline'):''}
    ${v.token?button('offerCsv',v.full?'Full offer CSV':'Partial offer CSV','outline'):''}</div>

@@ -9,6 +9,7 @@ import {resultGroups,matchingLines,readIndex} from './incidents.mjs'
 import {compareNotice} from './timing.mjs'
 import {reserveReport,lastCheck} from './reserve.mjs'
 import {reserveView,fifthView} from './reserve-view.mjs'
+import {combinedRisk,combinedView} from './combined.mjs'
 import {fieldPlan} from './field.mjs'
 import {deskLink,planFragment,plannerLink,deskContent,shareView,csvFor,offerCsv,saveView,readView,methodView} from './share.mjs'
 
@@ -16,7 +17,7 @@ const $=id=>document.getElementById(id)
 const popup=$('pop')
 for(const name of ['short1','late5'])sweep.incidents[name]=readIndex(sweep.incidents[name])
 let current,calcs,view,draft,toastId,previous,activeSlip
-let finalCheck,reserveTest
+let finalCheck,reserveTest,jointTrial
 const say=t=>{$('say').textContent=t}
 function toast(text){
   say(text)
@@ -103,6 +104,7 @@ function fromURL(){
     else if(hash==='#compare'){paint(tenMinutes());compare()}
     else if(hash==='#replay'){paint(tenMinutes());replayPicker()}
     else if(hash==='#timing'){paint(tenMinutes());showNotice(5403)}
+    else if(hash==='#both'){paint(tenMinutes());runJoint(5,true)}
     else if(hash==='#last'){paint(tenMinutes());showFifth()}
     else if(hash==='#margin'){paint(tenMinutes(),'best');modal('One piece short',marginView(view))}
     else if(hash==='#buffer'){paint(tenMinutes(),'best');delayBox(5)}
@@ -155,6 +157,21 @@ function compare(){
    <hr><h3>Can spare plates help?</h3>
    <p>In ${outcomes.multipleShort} short counts and ${outcomes.multipleLate} separate late starts, the desk found more than one way to keep the time with spare pieces. The smallest total may be the wrong type for the stock you have.</p>
    <div class="actions">${button('spares','Try two crates','outline')}${button('replay','Explore '+fmt(outcomes.issued*2)+' incidents '+icon('arrow'),'solid')}</div>`,true)
+}
+function runJoint(minutes,example,update=false){
+  if(example&&!finalCheck)finalCheck=lastCheck()
+  const p=example?finalCheck.p:current
+  const group=example?p.jobs.flatMap((j,i)=>j.type==='b'?[i]:[]):view.group
+  const trial=combinedRisk(p,group,minutes)
+  jointTrial={example,minutes}
+  reserveTest=trial.audit
+  const html=combinedView(trial,example)
+  if(!update){modal('Late and one piece short',html);return}
+  const top=popup.scrollTop
+  popup.querySelector('.inside').innerHTML=html
+  popup.scrollTop=top
+  popup.querySelector('[data-do="riskMinutes-'+minutes+'"]').focus({preventScroll:true})
+  say(popup.querySelector('.budget').innerText)
 }
 function showFifth(loss='b',choice='',focus=''){
   finalCheck=lastCheck(loss,choice)
@@ -273,6 +290,10 @@ async function handle(command){
     case 'compare':compare();break
     case 'replay':replayPicker();break
     case 'timing':showNotice(5403);break
+    case 'both':runJoint(5,true);break
+    case 'joint':runJoint(Number(n),false);break
+    case 'riskMinutes':runJoint(Number(n),jointTrial.example,true);break
+    case 'bufferReturn':delayBox(jointTrial.minutes);break
     case 'last':showFifth();break
     case 'fifth':showFifth(finalCheck.loss,n,command);break
     case 'loss':showFifth(n,finalCheck.choice,command);break
@@ -311,8 +332,10 @@ async function handle(command){
     case 'sets':case 'classic':case 'cups':case 'shelf':start(id);break
     case 'glasses':case 'fourth':case 'manly':start(id);break
     case 'list':case 'best':case 'later':apply(p,id);break
-    case 'stress':shiftTo(view.limit.time+1);break
-    case 'restore':shiftTo(view.limit.time);break
+    case 'stress':case 'restore':
+      if(view.limit?.status==='limited'&&Number.isInteger(view.limit.time)&&view.group.length)
+        shiftTo(view.limit.time+Number(id==='stress'))
+      break
     case 'sooner':case 'later1':shiftTo(p.jobs[view.group[0]].at+(id==='sooner'?-1:1),id);break
     case 'audit':modal('Stock ledger',auditContent(view),true);break
     case 'method':modal('How Second Sitting works',methodView(),true);break

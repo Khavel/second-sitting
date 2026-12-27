@@ -54,7 +54,7 @@ function lineFor(v){
   if(isWait(p))return mode==='list'?'One station · 20 min per crate · Tumblers arrive at 14:50. Times show completion.':'Wait 10 min for the tumblers. Check T1 and T2 before P3.'
   if(mode==='list')return 'One station checks '+(uniform?'one crate every '+p.jobs[0].mins+' min':'one crate at a time')+'. Times show when pieces are ready.'
   const t=group[0]!==undefined?p.jobs[group[0]]:null
-  if(limit?.status==='limited'&&t?.at>limit.time)return 'The '+piece(p,t.type,2)+' arrive '+(t.at-limit.time)+' min past the '+hh(limit.time)+' cutoff.'
+  if(limit?.status==='limited'&&t?.at>limit.time)return group.map(i=>tag(p,i)).join(', ')+' · '+(t.at-limit.time)+' min past the '+hh(limit.time)+' cutoff.'
   if(mode==='best'&&isExample(p))return p.kind==='sets'?'Move P4 to the end. T3 now clears at 15:30, just in time.':'Check the large cups before S2. L1 now clears at 12:24.'
   if(mode==='best'&&r.max>listed.max&&listed.max>=0&&listed.max<p.qty)return 'Same stock. A different order frees '+nUnits(p,Math.min(p.qty,r.max)-Math.min(p.qty,listed.max))+' now.'
   if(mode==='later')return 'The new pickup moves to '+hh(v.when)+'. The original bookings stay put.'
@@ -105,20 +105,21 @@ function tickets(v){
   return `<aside class="ticket ${state}" aria-label="Recommendation">
     <div><div class="stamp">${icon(full?'check':'dot')} ${c.key}</div><h2 id="decision" tabindex="-1">${c.heading}</h2><p>${c.body}</p></div>
     <div class="choices${buffer?' tested':''}">${button(c.action,c.cta+icon(c.action==='best'?'swap':'arrow'),'primary')}${secondary}</div>
+    ${p.jobs.length?button('fresh','Use my counts','own-counts'):''}
   </aside>`
 }
 export function board(v,undo=false){
   const {p,r,mode,plan,when}=v
   const view=(mid,title)=>button(mid,title,'tab','aria-pressed="'+(mid===mode)+'"')
-  return `<div class="workbench"><section class="counter" aria-label="Crate queue">
+  return `<div class="workbench">${tickets(v)}<section class="counter" aria-label="Crate queue">
     <div class="row"><h2>${p.jobs.length?'Return desk':'Shelf check'}</h2>${p.jobs.length?'<div class="seg" role="group" aria-label="Compare queues">'+view('list',isWait(p)?'Keep busy':'As listed')+view('best','Best order')+(mode==='later'?view('later','Later'):'')+'</div>':button('fresh','Use my counts','outline')}</div>
     <div class="shelf"><span>Ready at ${hh(p.now)}</span> <b>${pieces(p,p.a,p.b)}</b></div>
     <p class="subline">${lineFor(v)}</p>
     ${crateView(v)}
     ${availability(v)}
-  </section>${tickets(v)}</div>
+  </section></div>
   <div class="under"><span>${icon('clock')} ${p.jobs.length?'Select a crate to move it or hold pieces.':'No pending crates.'} <span class="extra">Forecast only. Check actual releases.</span></span>
-   <div>${p.jobs.length?button('fresh','New plan'):''}${button('audit',icon('list')+' Stock ledger')}${undo?button('undoEdit',icon('reset')+' Undo edit'):button('reset',icon('reset')+(isExample(p)?' Reset':' Examples'))}</div>
+   <div>${button('audit',icon('list')+' Stock ledger')}${undo?button('undoEdit',icon('reset')+' Undo edit'):button('reset',icon('reset')+(isExample(p)?' Reset':' Examples'))}</div>
   </div>`
 }
 export function delayPanel(v,minutes){
@@ -139,7 +140,7 @@ export function delayPanel(v,minutes){
    <h3>${offer}</h3><p>${later}</p>
    ${offered?'<hr><b>If you send '+pieces(p,draw.a,draw.b)+' now</b><p>'+cost+'</p>':''}</div>
    <p class="small">Only this delivery changes. A queue that works at ${hh(at)} also works for an earlier return. Choose one offer before handing anything over.</p>
-   <div class="actions">${button('allow-'+minutes,'Use '+hh(at)+' return '+icon('arrow'),'solid')}${button('close','Keep '+hh(t),'textbutton')}</div>`
+   <div class="actions">${p.need==='pair'?button('joint-'+minutes,'What if one piece is missing too?','outline'):''}${button('allow-'+minutes,'Use '+hh(at)+' return '+icon('arrow'),'solid')}${button('close','Keep '+hh(t),'textbutton')}</div>`
 }
 export function marginView(v){
   const {p,plan}=v
@@ -200,7 +201,8 @@ export function insight(v){
     <p>Here we assume those types match, all stock starts ready, and both loans overlap. We invented the times and the 450-set request. The report describes no such shortage. Bowls and other types are outside this calculation.</p></div>
     <div>${button('edit','Change the numbers','outline')}</div></section>`
   const notice=isWait(p)?`<div class="proofline"><div><strong>One missing tumbler. Two outcomes.</strong> In another shift, a count 30 minutes earlier changes the answer.</div>${button('timing','Compare both timings '+icon('arrow'),'link')}</div>`:''
-  return panel+margin+shift+notice+`<div class="proofline"><div><strong>Is it ever worth waiting?</strong> Compare three ways to run one station.</div>${button('compare','Explore 9,600 simulations '+icon('arrow'),'link')}</div>
+  const both=isWait(p)?'<div class="proofline"><div><strong>Late and one piece short?</strong> On another shift, test both risks together before you promise.</div>'+button('both','Test both risks '+icon('arrow'),'outline')+'</div>':''
+  return panel+both+margin+shift+notice+`<div class="proofline"><div><strong>Is it ever worth waiting?</strong> Compare three ways to run one station.</div>${button('compare','Explore 9,600 simulations '+icon('arrow'),'link')}</div>
   <div class="proofline"><div><strong>Try a real allocation.</strong> Three groups, 100 steel glasses and a question about a fourth.</div>${button('glasses','Check the 2018 figures '+icon('arrow'),'link')}</div>
   <div class="notebook"><div><h3>Why a tableware bank?</h3>
    <p>Bengaluru’s <a target="_blank" rel="noopener noreferrer" href="${kinds.sets.href}">Let’s Be The Change</a> lends steel tableware and checks returns. At a <a target="_blank" rel="noopener noreferrer" href="${kinds.cups.href}">school festival in Carterton</a>, reusable dishes ran out and some cups were too small.</p>

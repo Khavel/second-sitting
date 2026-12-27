@@ -19,7 +19,7 @@ The planner and desk share validation, scheduling and stock calculations. The de
 
 ### Why the route matters
 
-A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 50,444 bytes and the planner is 843,069 bytes. The separate HTML response is about 94% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
+A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 50,444 bytes and the planner is 842,271 bytes. The separate HTML response is about 94% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
 
 The planner includes a filter index, the [early-count comparison](../src/timing.mjs) and the [search for flexible plans](../src/reserve.mjs). These stay on the planner side of the route. For a simulation it passes only a line number and type of incident in the fragment, for example [line 5403 on localhost](http://127.0.0.1:3201/desk#trial.5403.short1). The small page recovers the six numbers, recomputes the original accepted order and replays the incident itself. The build compares these inputs against every row of the study. For a volunteer's own plan, the fragment carries the necessary counts and times. The user must verify them before acting.
 
@@ -27,7 +27,7 @@ The planner includes a filter index, the [early-count comparison](../src/timing.
 
 The [planner](https://main.d1y5r7za0sxewu.amplifyapp.com/) and [desk](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1) went live on 27 December 2026. The project was on the AWS Free Plan. It had a zero app quota for Gen 3, so I used [Amplify Hosting’s manual deployment](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html) for the public site.
 
-I built the [application source](https://github.com/Khavel/second-sitting/tree/b8648a45156c75ec6016c8d4772d07f1a7f2237e) locally and put only `dist/index.html` and `dist/desk.html` at the ZIP root. Hosting serves them as a static website. There is no hosted build, automatic deployment from Git, database or account requirement for visitors. The Gen 3 configuration in this repository records the original build and routing choices. For the live site I set [Hosting rewrites](https://docs.aws.amazon.com/amplify/hosting/userguide/redirects.html) separately.
+I built the [application source](../src/) locally and put only `dist/index.html` and `dist/desk.html` at the ZIP root. Hosting serves them as a static website. There is no hosted build, automatic deployment from Git, database or account requirement for visitors. The Gen 3 configuration in this repository records the original build and routing choices. For the live site I set [Hosting rewrites](https://docs.aws.amazon.com/amplify/hosting/userguide/redirects.html) separately.
 
 | Request | Target | Status |
 | --- | --- | --- |
@@ -35,14 +35,16 @@ I built the [application source](https://github.com/Khavel/second-sitting/tree/b
 | `/desk/` | `/desk.html` | 200 |
 | `/<*>` | `/index.html` | 404-200 |
 
-The deployment and verification steps both succeeded. An Astra reviewer fetched all four paths below without a login. None redirected. Each decompressed response matched its file from the release ZIP.
+The combined-risk update was deployed to the same main branch using the manual ZIP upload. All four public paths returned HTTP 200 without a login or redirect. Each response matched its file from the release ZIP.
 
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `/` | 843,069 | `4cac42d87994f73f5b7072c8366df46d0a68443fd7a592449be7844cb2e157b3` |
+| `/` | 842,271 | `eefab5b0cfc37127a3ca997b2a1b21e262bc02a24e7c5d48864da43b834f1825` |
 | `/desk`, `/desk/`, `/desk.html` | 50,444 | `34c208a445ed8b06699efe930699b49abb19fb755932cda25198d8ea7c76ddc9` |
 
-A second Astra reviewer used Chrome on the live site to try the one-minute delay, the [last-crate choice](https://main.d1y5r7za0sxewu.amplifyapp.com/#last), the 60-versus-59 spare plates and the [no-spares shift](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#swap). These checks establish behaviour in simulated scenarios. They do not measure results for a real tableware bank.
+On the updated site, the [combined-risk example](https://main.d1y5r7za0sxewu.amplifyapp.com/#both) opened a desk checklist for 59 sets at 14:00 with 180 still booked for 15:45. The phone needs no copy of the experimental grid or reserve search. It reads the resulting revised schedule and quantity.
+
+For the original release, an Astra reviewer used Chrome on the live site to try the one-minute delay, the [last-crate choice](https://main.d1y5r7za0sxewu.amplifyapp.com/#last), the 60-versus-59 spare plates and the [no-spares shift](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#swap). These checks establish behaviour in simulated scenarios. They do not measure results for a real tableware bank.
 
 ## Optional verification
 

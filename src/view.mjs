@@ -116,13 +116,20 @@ export function callText(v){
   if(r.max<0)return {heading:'Booking at risk',key:'Stop · No new loan',body:p.jobs.length?'Even without the new request, no order of these crates covers the confirmed pickups. Check stock and arrival times.':'The ready stock cannot cover the confirmed pickups. No incoming stock is listed.',action:'edit',cta:'Review the counts'}
   if(mode==='later')return {heading:'Offer '+hh(when),key:'First full alternative',body:'Keep the original pickups. Offer all '+word(p.qty)+' at '+hh(when)+', once the pieces have cleared.',action:'desk',cta:'Open desk slip'}
   if(full){
-    if(isWait(p))return {heading:qty+' if on time.',key:'Forecast · No time to spare',body:'Pause at 14:40. The tumblers must arrive by 14:50 to keep all 180 sets for 15:30.',action:'stress',cta:'Test 14:51 arrival'}
+    if(atReturnLimit(v)){
+      const by=hh(v.mixDeadline??limit.time),labels=group.map(i=>tag(p,i)).join(', ')
+      const school=isWait(p)&&group.length===3&&group.every(i=>p.jobs[i].type==='b')
+      const body=school?'The tumblers must arrive by '+by+'. Pause at 14:40 to keep all 180 sets for 15:30.':
+        labels+' must arrive by '+by+' to release '+pieces(p,draw.a,draw.b)+'. If later, replan before lending.'
+      return {heading:qty+' if on time.',key:'Forecast · No time to spare',body,
+        action:showCutoff?'stress':'desk',cta:showCutoff?'Test '+hh(limit.time+1)+' arrival':'Open desk slip'}
+    }
     let body='Release '+pieces(p,draw.a,draw.b)+'. The confirmed pickups still fit.'
     if(total&&p.orders.length===1&&p.need==='pair')body='Lend '+word(p.qty)+' now and keep all '+due.a+' for '+clock+'.'
     if(v.mixDeadline!=null)body+=' For this mix, '+group.map(i=>tag(p,i)).join(', ')+' must arrive by '+hh(v.mixDeadline)+'. If later, replan before lending.'
     else if(showCutoff)body+=isExample(p)?' The '+piece(p,p.jobs[group[0]].type,2)+' must arrive by '+hh(limit.time)+'.':' Latest return for '+group.map(i=>tag(p,i)).join(', ')+' is '+hh(limit.time)+' if you replan.'
     else body+=' Check every release.'
-    return {heading:'Yes, all '+p.qty+'.',key:atReturnLimit(v)?'Forecast · No time to spare':'Forecast · All pickups fit',body,action:showCutoff?'stress':'desk',cta:showCutoff?'Test '+hh(limit.time+1)+' arrival':'Open desk slip'}
+    return {heading:'Yes, all '+p.qty+'.',key:'Forecast · All pickups fit',body,action:showCutoff?'stress':'desk',cta:showCutoff?'Test '+hh(limit.time+1)+' arrival':'Open desk slip'}
   }
   if(possible||early||safeOrder)return {heading:plan.max<0?'Booking at risk':word(p.qty-qty)+' short',key:plan.max<0?'Check existing pickups':'If you lend '+p.qty+' now',body:plan.max<0?'This queue misses a confirmed pickup before adding the request. Another order covers the booking.':reason+(isWait(p)?' The third plate crate blocks the tumblers.':isExample(p)&&p.kind==='sets'?' The last tumblers clear at 15:45.':''),action:'best',cta:'Reorder the crates'}
   let body=qty?'At most '+word(qty)+' can leave now. ':'Keep the ready stock for the confirmed pickup'+(p.orders.length===1?'':'s')+'. '

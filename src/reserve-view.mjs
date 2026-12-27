@@ -28,7 +28,7 @@ export function fifthView(c){
     <details><summary>Why wait ${gap} minutes?</summary>
     <p>At ${hh(work[1].time)} a third plate crate is ready. Start it and you can check only two tumbler crates before pickup. If either is short, the booking fails.</p>
     <p>Wait for the tumblers at ${hh(work[2].start)}. Check two crates of each kind first. Now the last check can go to whichever item is short. A fixed order protects ${report.fixedQty} sets for the school. Keeping that choice open protects ${report.flexQty}.</p></details>
-    <div class="actions">${button('auditFifth','Test all '+report.rows.length+' shortages '+icon('arrow'),'solid')}${button('close','Back to the planner','textbutton')}</div>
+    <div class="actions">${button('both','Driver five minutes late too','outline')}${button('auditFifth','Test all '+report.rows.length+' shortages '+icon('arrow'),'solid')}${button('close','Back to the planner','textbutton')}</div>
   </div>`
 }
 
@@ -59,6 +59,6 @@ export function reserveView(r,fromGame=false){
     <div class="reserve-legend">${amount(n)} out · Test each row separately</div>
     <ol class="reserve-list">${losses}</ol>
     <p class="small">Each row shows the usable count, finish time and response. ${note} All times must hold. No extra stock or later pickups.${fromGame?' The slip starts this practice shift at 14:00.':''}</p>
-    <div class="actions">${flexQty?button('reserveSlip','Make '+flexQty+'-set slip '+icon('arrow'),'solid'):''}${button(fromGame?'backFifth':'margin',fromGame?'Try the last check':'Back to the margin','textbutton')}</div>
+    <div class="actions">${fromGame?button('both','Driver five minutes late too','outline'):''}${flexQty?button('reserveSlip','Make '+flexQty+'-set slip '+icon('arrow'),'solid'):''}${button(fromGame?'backFifth':'margin',fromGame?'Try the last check':'Back to the margin','textbutton')}</div>
   </div>`
 }

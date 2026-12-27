@@ -12,6 +12,14 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 ![A third plate crate blocks the tumblers, leaving the pickup 60 sets short](docs/initial.jpg)
 
+## Would you promise 60 if two things went wrong?
+
+[Take the driver’s call](https://main.d1y5r7za0sxewu.amplifyapp.com/#both). This is a different afternoon, with 180 sets due at 15:45. A five-minute delay alone still allows 60 to go. A missing piece alone also allows 60. Together they can leave 179 tumblers for 180 people. Choose **Make 59-set slip** to see how keeping one back protects the booking. Try a 30-minute delay and the slip disappears.
+
+For your own paired loan, choose **Use my counts**, enter a delivery and a booking, then **Allow for a delay** and **What if one piece is missing too?**. Choose a delay before starting. If the school has already left, use [the desk](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#drill) so the issued dishes stay off the shelf.
+
+Of 2,882 feasible synthetic shifts, 1,699 passed both checks separately and 1,643 passed them together. [Reproduce the 56 differences](docs/Combined.md). These are simulation results. We have no measurements of volunteer time saved.
+
 ## Run locally
 
 Use Node.js 22 or newer and npm. The release was checked with Node 24. A network connection is needed for the initial package install. No account, API key, database or external feed is needed to run the planner.
@@ -21,6 +29,7 @@ npm ci --include=dev --ignore-scripts --no-audit --no-fund
 npm test
 npm run replay
 npm run benchmark
+npm run combined
 npm run build
 npm start
 ```

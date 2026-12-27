@@ -32,6 +32,16 @@ function exposedCrates(p,orders,ids,n){
 export function planReserve(p,n){
   validatePlan(p)
   if(p.need!=='pair'||!Number.isInteger(n)||n<1||n>p.qty||n>Math.min(p.a,p.b))throw Error('Choose a feasible immediate set offer.')
+  return reserveSearch(p,n)
+}
+
+// With no surplus left, check whether even the original commitments
+// survive one loss. Nothing is issued in this branch.
+export function bookingExposed(p){
+  validatePlan(p)
+  return reserveSearch(p,0).best.uncovered.length>0
+}
+function reserveSearch(p,n){
   const orders=p.orders.slice().sort((x,y)=>x.time-y.time)
   const safe=new Set(),feasible=[]
   const tried=ordersFor(p,(ids,swaps)=>{
