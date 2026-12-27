@@ -1,20 +1,24 @@
 # Second Sitting
 
-**[Open the live planner](https://main.d1y5r7za0sxewu.amplifyapp.com/)** · [Choose the last crate](https://main.d1y5r7za0sxewu.amplifyapp.com/#last) · [Try Shift Takeover](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover)
-
-**One-minute demo.** [The next volunteer](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) counts 59 tumblers against 60 on the slip. Compare the shelf and confirm the recount. At 14:15, put T3 ahead of P3 to supply all 180 guests. Tap **What if the recount takes a minute?** At 14:16 the same promise needs a spare tumbler, 60 spare plates to free a check, or a call to agree to 15:16. Changing an unchecked count never reissues the 30 sets already out.
-
-[Replay the handovers and inspect all 48 answers](docs/Takeover.md). A matched decision test tied at 23/24 exact in each condition. The test used AI operators with prepared inputs. We have no measured volunteer time savings.
-
 Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy tableware bank, the answer can depend on whether a volunteer starts a crate at 14:40.
+
+**One-minute demo.** [Open the school pickup](https://main.d1y5r7za0sxewu.amplifyapp.com/). Choose **Reorder the crates**. Waiting ten minutes lets the school take 60 sets now and keeps the other group’s 15:30 pickup. Choose **Test 14:51 arrival**. Hold the loan. The school can come back at 15:31 and the booking stays at 15:30.
+
+[Now try a late return after the school leaves](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#drill). Choose **Pause · 5 min late**. The school already has its sets. Count 60 spare tumblers or ask the other group to agree to 15:35.
 
 **Second Sitting** checks an extra request against confirmed collections. It tests the order in which returned crates clear one station, shows the stock after every handover and gives a volunteer a checklist. If a driver is late after the dishes leave, the checklist keeps what already happened and tries every remaining queue. Every calculation runs in the browser. The opening story is simulated.
 
 **[AWS Amplify skill installation and use](evidence/Amplify.md)** · [MIT licence](LICENSE) · [Decision method](docs/Method.md)
 
-[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 57 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
-
 ![A third plate crate blocks the tumblers, leaving the pickup 60 sets short](docs/initial.jpg)
+
+## What if the next volunteer counts 59?
+
+On a separate shift, [the next volunteer](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) counts 59 tumblers against 60 on the slip. Compare the shelf and confirm the recount. At 14:15, put T3 ahead of P3 to supply all 180 guests. Tap **What if the recount takes a minute?** At 14:16 the same promise needs a spare tumbler, 60 spare plates to free a check, or a call to agree to 15:16. The 30 sets already collected stay on the record.
+
+[Replay the handovers and inspect all 48 answers](docs/Takeover.md). A matched decision test tied at 23/24 exact in each condition. The test used AI operators with prepared inputs. We have no measured volunteer time savings.
+
+[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 57 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
 
 ## Would you promise 60 if two things went wrong?
 
