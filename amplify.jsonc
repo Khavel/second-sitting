@@ -1,0 +1,12 @@
+{
+  "name": "second-sitting",
+  "deploy": {
+    "install": "npm ci --ignore-scripts --include=dev",
+    "build": "npm test && npm run replay && npm run build",
+    "output_directory": "dist"
+  },
+  "routes": {
+    "/desk": { "to": "/desk.html" }
+  },
+  "spa_fallback": "/index.html"
+}

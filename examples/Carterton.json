@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "kind": "cups",
+  "now": 720,
+  "a": 20,
+  "b": 30,
+  "qty": 40,
+  "need": "either",
+  "orders": [
+    {
+      "time": 750,
+      "a": 0,
+      "b": 30
+    }
+  ],
+  "jobs": [
+    {
+      "type": "a",
+      "qty": 20,
+      "at": 720,
+      "mins": 12,
+      "held": 0
+    },
+    {
+      "type": "a",
+      "qty": 20,
+      "at": 720,
+      "mins": 12,
+      "held": 0
+    },
+    {
+      "type": "b",
+      "qty": 20,
+      "at": 730,
+      "mins": 12,
+      "held": 0
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+v24.19.0
+11.17.0
+
+> second-sitting@1.0.0 test
+> node --test test/*.test.mjs
+
+✔ a flexible return can wait only after changing the displayed mix (4.9232ms)
+✔ the earliest full collection requires a different queue and no partial loan (0.8296ms)
+✔ the rejected scenario and the safe desk offer have separate exports (4.365ms)
+✔ saved JSON restores the offer and selected delivery, including a subset of a group (8.1519ms)
+✔ two deliveries reproduce the seven-crate decision, pause, uncertainty and one-piece allowance (12.3591ms)
+✔ each counted crate can move, lose a piece or be held independently (21.8031ms)
+✔ shelf-only, one to eight, overflow and out-of-day deliveries have explicit bounds (0.7825ms)
+✔ a later arrival tolerance removes the zero-margin warning on a custom plan (3.4302ms)
+✔ new plans preserve entry order and accept non-consecutive delivery and booking fields (3.0886ms)
+✔ Bengaluru: one minute late changes the offer, not the booking (10.2635ms)
+✔ Carterton: the listed queue and reordered queue issue different slips (1.8444ms)
+✔ flexible quantities respect separate minima and tied releases precede both pickups (0.84ms)
+✔ unfillable opening bookings never produce a slip (0.3411ms)
+✔ plan links preserve held items and reject malformed or extended payloads (0.7181ms)
+✔ 120 seeded decisions reconcile all desk modes and cutoff boundaries (95.3872ms)
+✔ a late driver before handover and the cost of committing early are different questions (13.0157ms)
+✔ the delayed queue covers every earlier arrival with a single fixed offer (8.1775ms)
+✔ minimum replacement count for an irreversible issue matches explicit stock top-ups (2.3994ms)
+✔ the 100-glass case covers three groups of 30 with no return credits (4.6148ms)
+✔ the hypothetical fourth request fails by one and the slip releases exactly ten (0.9865ms)
+✔ the single-supplier festival scenario excludes all post-event returns (0.6833ms)
+✔ editing counts, hours or reservations removes a historical case label (8.0241ms)
+✔ spare plate practice preserves the alternate queue across an active and a paused handover (5.9522ms)
+✔ line 5403 can trade one spare tumbler for sixty spare plates and keep 15:00 (5.0838ms)
+✔ the same forecast supports two different interventions with the correct locked prefix (3.2165ms)
+✔ a preview has the right counts and times without issuing a slip or accepting spares (0.7144ms)
+✔ the incident browser presents every checked line and keeps overlapping filters separate (27.2993ms)
+✔ unavailable shifts, lines outside the grid and incomplete links cannot open as a trial (8.4528ms)
+✔ one minute of extra work on T1 moves T2 without restarting T1 (6.6549ms)
+✔ a late crate with 59 tumblers counts once and survives both handover choices (4.6875ms)
+✔ an unchecked pickup in the finish minute is possible, a missed one needs consent (0.7185ms)
+✔ finish requires the next crate, whole minutes and an actual cleared count (1.8288ms)
+✔ reject a finish or downstream release after the second day (1.4436ms)
+✔ real loan sizes, hypothetical overlap. Keep 600 plates and 150 water tumblers back (27.3203ms)
+✔ new tab reconstructs late driver, revised pickup, cleared pieces, and zero remaining stock (11.8242ms)
+✔ confirmed spares, changed opening count and two corrections survive a shift change (2.4702ms)
+✔ row 7536. A swap alone covers the missing tumbler without moving the collection (4.3039ms)
+✔ a different plan, unconfirmed opening or out-of-range resume point cannot be used as a drill (4.6196ms)
+✔ every release in a transferable partial or flexible offer is replayed with exact original pieces (2.4673ms)
+✔ 60 becomes 59 in the fixed wait queue, with all seven losses replayable (12.3525ms)
+✔ listed order stays fixed even when a better one exists (0.7545ms)
+✔ an already infeasible booking has no newly threatening losses (0.3353ms)
+✔ zero shelf stock can protect bookings without offering a loan (1.2679ms)
+✔ one remaining set can shrink to zero, never producing a zero slip (0.2544ms)
+✔ a partially held crate can lose another piece, a fully held one cannot (0.6131ms)
+✔ request cap and shelf-only offers need no artificial reserve (0.5303ms)
+✔ independent enumeration checks unsorted pickups, ties and distinct bottlenecks (15.3619ms)
+✔ reject flexible cups, single-item loans and malformed queues (1.1379ms)
+✔ a split now must protect both withdrawals at the completion minute (3.6334ms)
+✔ waiting for the urgent job beats processing the available job first (4.7098ms)
+✔ seeded small instances match exhaustive schedules and allocations (52.2163ms)
+✔ issued sets stay out and a short final crate cannot be processed again (5.0995ms)
+✔ fixed partial cup mix cannot switch to spare large cups after a short count (1.0447ms)
+✔ a late start can push the only replacement pickup past midnight (0.4722ms)
+✔ reordering remaining crates can avoid backup after the first short count (0.677ms)
+✔ 100 seeded shifts each with a delayed start and a short count (29.4469ms)
+✔ the checklist distinguishes the ten-minute wait, work interval and actual release (9.0856ms)
+✔ after the school leaves only the pending group can change its pickup (4.8271ms)
+✔ a short crate stays counted exactly once in both recovery paths (1.9474ms)
+✔ one volunteer can count spares, then correct a second check without undoing the first (2.865ms)
+✔ a time already missed cannot be rescued by creating stock (1.2442ms)
+✔ actual cup types handed over stay fixed even when another split would work (1.6245ms)
+✔ the ten-minute pause is a computed result of the same seven crates (10.6786ms)
+✔ all generated rows match a separate capacity bound and all exceptions replay (468.6137ms)
+✔ all 21 exceptions require deliberate waiting even with a perfect choice among ready crates (20.6911ms)
+✔ a published catering example with no incoming stock retains the 50-plate shortfall (18.2911ms)
+✔ independent QR reader recovers the packing list and the link without network access (244.7705ms)
+✔ input limits reject oversized counts, duplicate crate IDs, invalid times and corrupt plans (0.4746ms)
+✔ the fifth check goes to a different crate for each short count (9.2459ms)
+✔ no fixed order covers 60 on line 5512, both conditional branches do (24.1913ms)
+✔ the actual desk honours all seven counts and passes on the confirmed working order (4.8257ms)
+✔ no false flexibility when both remaining checks are needed in the school example (1.8625ms)
+✔ one piece, zero spare sets and a crate with everything held back (0.6264ms)
+✔ a different fixed start can sometimes avoid all replanning (0.9331ms)
+✔ eight distinct crates and simultaneous bookings keep exact counts (43.2671ms)
+✔ complete enumeration on 160 mixed orders agrees with the prefix and desk tests (48.0973ms)
+✔ a completed pickup cannot silently return to the shelf (5.9664ms)
+✔ unresolved holds round-trip even before the opening count (2.7651ms)
+✔ reloading a paused delay preserves the options, never invents agreement (3.2847ms)
+✔ a correction can be passed on while the next crate is unresolved (2.0792ms)
+✔ restoring an opening recount never confirms the original count (0.7466ms)
+✔ margin copy distinguishes late delivery from an on-time missing piece (3.1576ms)
+✔ checking tumblers first keeps 14:40 with spare plates alone (11.8066ms)
+✔ insufficient, invalid and overdue supplies cannot authorise an on-time slip (1.8715ms)
+✔ equal totals favour the printed order, duplicate and dominated mixes disappear (1.6065ms)
+✔ equal totals and swaps keep the first feasible queue encountered (0.3963ms)
+✔ seeded opening recounts match exhaustive supply and queue searches (28.658ms)
+✔ a report before work and a recount at 14:30 differ only in which work is locked (7.4898ms)
+✔ the comparison can also show no gain, enough time to reorder or unavoidable shortages (21.0416ms)
+✔ the mobile case index is reversible and every early-only case is available on the desk (18.7616ms)
+✔ an opening shortage is not attributed to an unrelated pickup (6.9669ms)
+✔ an alternative time can precede a later commitment (27.485ms)
+✔ the last possible arrival can require changing the queue (2.7377ms)
+✔ the return dial keeps its exact set of crates when times coincide (4.6789ms)
+✔ a failed existing pickup is isolated from the proposed loan (22.3924ms)
+ℹ tests 95
+ℹ suites 0
+ℹ pass 95
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1158.0423
+
+> second-sitting@1.0.0 replay
+> node scripts/replay.mjs && node scripts/shift-replay.mjs && node scripts/check-reserve.mjs
+
+
+Bengaluru — ten-minute pause | 35 distinct orders | 0 as listed | 60 best now | latest return 14:50
+P1 > P2 > T1 > T2 > P3 > T3 > P4
+SECOND SITTING | PLAN ONLY
+Offer 60 sets at 14:00
+Verify each release. Times are local.
+14:40-14:50 WAIT for T1
+14:00 Ready stock IN 120 plates + 120 tumblers
+14:00 New pickup OUT 60 plates + 60 tumblers
+14:00-14:20 Check P1 READY 60 plates
+14:20-14:40 Check P2 READY 60 plates
+14:50-15:10 Check T1 READY 60 tumblers
+15:10-15:30 Check T2 READY 60 tumblers
+15:30 Booking 1 OUT 180 plates + 180 tumblers
+15:30-15:50 Check P3 READY 60 plates
+15:50-16:10 Check T3 READY 60 tumblers
+16:10-16:30 Check P4 READY 60 plates
+Stop on delay or mismatch. Check with the desk.
+
+Bengaluru — one minute too late | 35 distinct orders | 0 as listed | 0 best now | latest return 14:50
+P1 > P2 > T1 > T2 > P3 > T3 > P4
+SECOND SITTING | PLAN ONLY
+Offer 60 sets at 15:31
+Verify each release. Times are local.
+14:40-14:51 WAIT for T1
+14:00 Ready stock IN 120 plates + 120 tumblers
+14:00-14:20 Check P1 READY 60 plates
+14:20-14:40 Check P2 READY 60 plates
+14:51-15:11 Check T1 READY 60 tumblers
+15:30 Booking 1 OUT 180 plates + 180 tumblers
+15:11-15:31 Check T2 READY 60 tumblers
+15:31 New pickup OUT 60 plates + 60 tumblers
+15:31-15:51 Check P3 READY 60 plates
+15:51-16:11 Check T3 READY 60 tumblers
+16:11-16:31 Check P4 READY 60 plates
+Stop on delay or mismatch. Check with the desk.
+
+Bengaluru | 35 distinct orders | 0 as listed | 60 best now | latest return 14:45
+P1 > P2 > P3 > T1 > T2 > T3 > P4
+SECOND SITTING | PLAN ONLY
+Offer 60 sets at 14:00
+Verify each release. Times are local.
+14:00 Ready stock IN 120 plates + 120 tumblers
+14:00 New pickup OUT 60 plates + 60 tumblers
+14:00-14:15 Check P1 READY 60 plates
+14:15-14:30 Check P2 READY 60 plates
+14:30-14:45 Check P3 READY 60 plates
+14:45-15:00 Check T1 READY 60 tumblers
+15:00-15:15 Check T2 READY 60 tumblers
+15:15-15:30 Check T3 READY 60 tumblers
+15:30 Booking 1 OUT 240 plates + 240 tumblers
+15:30-15:45 Check P4 READY 60 plates
+Stop on delay or mismatch. Check with the desk.
+
+Bengaluru delay | 35 distinct orders | 0 as listed | 0 best now | latest return 14:45
+P1 > P2 > P3 > T1 > T2 > T3 > P4
+SECOND SITTING | PLAN ONLY
+Offer 60 sets at 15:31
+Verify each release. Times are local.
+14:45-14:46 WAIT for T1
+14:00 Ready stock IN 120 plates + 120 tumblers
+14:00-14:15 Check P1 READY 60 plates
+14:15-14:30 Check P2 READY 60 plates
+14:30-14:45 Check P3 READY 60 plates
+14:46-15:01 Check T1 READY 60 tumblers
+15:01-15:16 Check T2 READY 60 tumblers
+15:30 Booking 1 OUT 240 plates + 240 tumblers
+15:16-15:31 Check T3 READY 60 tumblers
+15:31 New pickup OUT 60 plates + 60 tumblers
+15:31-15:46 Check P4 READY 60 plates
+Stop on delay or mismatch. Check with the desk.
+
+Carterton | 3 distinct orders | 20 as listed | 40 best now | latest return 12:18
+S1 > L1 > S2
+SECOND SITTING | PLAN ONLY
+Offer 40 cups at 12:00
+Verify each release. Times are local.
+12:00 Ready stock IN 20 small cups + 30 large cups
+12:00 New pickup OUT 20 small cups + 20 large cups
+12:00-12:12 Check S1 READY 20 small cups
+12:12-12:24 Check L1 READY 20 large cups
+12:30 Booking 1 OUT 30 large cups
+12:24-12:36 Check S2 READY 20 small cups
+Stop on delay or mismatch. Check with the desk.
+Two separate stress tests. No frequencies are inferred.
+{
+  "late5": {
+    "checked": 2882,
+    "unchanged": 2172,
+    "reordered": 0,
+    "needsHelp": 710,
+    "canDefer": 710,
+    "needsStock": 0,
+    "alternativeMix": 273,
+    "largerAlternative": 0
+  },
+  "short1": {
+    "checked": 2882,
+    "unchanged": 1702,
+    "reordered": 64,
+    "needsHelp": 1116,
+    "canDefer": 180,
+    "needsStock": 936,
+    "alternativeMix": 18,
+    "largerAlternative": 18
+  }
+}
+Same missing piece, by time of discovery { unchanged: 1702, either: 64, earlyOnly: 180, neither: 936 }
+shift-replay.csv: 5764 records
+spare-options.csv: 582 records
+early-count.csv: 2882 records
+One missing piece in any crate, all releases on schedule {
+  plans: 2882,
+  losses: 20174,
+  originalFixed: 1702,
+  anyFixed: 1704,
+  originalReactive: 1766,
+  bestReactive: 1777,
+  improveStart: 11,
+  mustChoose: 73
+}
+11 improvements over the usual start. Of these, 9 need a conditional response and 2 can also use a better fixed order.
+
+> second-sitting@1.0.0 benchmark
+> node scripts/benchmark.mjs
+
+Synthetic grid only. One row per parameter combination.
+{
+  "cells": 9600,
+  "firmImpossible": 3168,
+  "shelfYes": 7800,
+  "shelfFalse": 4918,
+  "listedYes": 2127,
+  "balancedYes": 2861,
+  "searchYes": 2882,
+  "vsListed": 755,
+  "vsBalanced": 21
+}
+
+> second-sitting@1.0.0 build
+> node scripts/build.mjs
+
+Portable build: dist/index.html, 843069 bytes
+Portable build: dist/desk.html, 50444 bytes

@@ -1,0 +1,67 @@
+{
+  "v": 1,
+  "kind": "sets",
+  "now": 840,
+  "a": 120,
+  "b": 120,
+  "qty": 60,
+  "need": "pair",
+  "orders": [
+    {
+      "time": 930,
+      "a": 180,
+      "b": 180
+    }
+  ],
+  "jobs": [
+    {
+      "type": "a",
+      "qty": 60,
+      "at": 840,
+      "mins": 20,
+      "held": 0
+    },
+    {
+      "type": "a",
+      "qty": 60,
+      "at": 840,
+      "mins": 20,
+      "held": 0
+    },
+    {
+      "type": "a",
+      "qty": 60,
+      "at": 840,
+      "mins": 20,
+      "held": 0
+    },
+    {
+      "type": "b",
+      "qty": 60,
+      "at": 891,
+      "mins": 20,
+      "held": 0
+    },
+    {
+      "type": "b",
+      "qty": 60,
+      "at": 891,
+      "mins": 20,
+      "held": 0
+    },
+    {
+      "type": "b",
+      "qty": 60,
+      "at": 891,
+      "mins": 20,
+      "held": 0
+    },
+    {
+      "type": "a",
+      "qty": 60,
+      "at": 840,
+      "mins": 20,
+      "held": 0
+    }
+  ]
+}

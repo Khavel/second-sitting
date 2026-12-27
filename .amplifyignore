@@ -1,0 +1,10 @@
+.git/
+.agents/
+.amplify/
+node_modules/
+dist/
+.env*
+.secrets/
+evidence/*.md
+evidence/*.txt
+docs/

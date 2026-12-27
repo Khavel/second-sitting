@@ -1,0 +1,118 @@
+# Second Sitting
+
+Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy tableware bank, the answer can depend on whether a volunteer starts a crate at 14:40.
+
+**Second Sitting** checks an extra request against confirmed collections. It tests the order in which returned crates clear one station, shows the stock after every handover and gives a volunteer a checklist. If a driver is late after the dishes leave, the checklist keeps what already happened and tries every remaining queue. Every calculation runs in the browser. The opening story is simulated.
+
+**[AWS Amplify skill installation and use](evidence/Amplify.md)** · [MIT licence](LICENSE) · [Decision method](docs/Method.md)
+
+After starting the local server, [open a shift in a second tab](http://127.0.0.1:3201/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [Amplify route](amplify.jsonc) serves a separate desk page of about 50 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
+
+![A third plate crate blocks the tumblers, leaving the pickup 60 sets short](docs/initial.jpg)
+
+## Run locally
+
+Use Node.js 22 or newer and npm. The release was checked with Node 24. A network connection is needed for the initial package install. No account, API key, database or external feed is needed to run the planner.
+
+```sh
+npm ci --include=dev --ignore-scripts --no-audit --no-fund
+npm test
+npm run replay
+npm run benchmark
+npm run build
+npm start
+```
+
+Open [the local planner](http://127.0.0.1:3201/). The server binds to loopback. You can also open `dist/index.html` directly, or copy that single file to another device. It includes the art, fonts, QR generator, solver and desk page.
+
+## Try it in under a minute
+
+1. Select **Reorder the crates**. Wait ten minutes after the second plate crate. Two tumbler crates now clear by 15:30 and the original booking still fits.
+2. Select **Test 14:51 arrival**. A one-minute change removes the entire offer at 14:00. **See 15:31 offer** keeps the original booking and moves only the school pickup.
+3. Go back to the [on-time plan](http://127.0.0.1:3201/#reordered) and select **Allow 5 min**. With five minutes of uncertainty, compare waiting until 15:35 against the cost of sending 60 sets anyway.
+4. Use **Stock ledger** to audit the arithmetic or **Desk slip** to check each movement. Never combine a partial loan now and a full loan later.
+
+![The desk pauses at 14:40 and uses the next 40 minutes for tumblers](docs/pause.jpg)
+
+| Local example | What to check |
+| --- | --- |
+| [14:51 return](http://127.0.0.1:3201/#late) and [the later offer](http://127.0.0.1:3201/#offer) | The first full alternative follows the second tumbler release. |
+| [One missing piece in any crate](http://127.0.0.1:3201/#margin) | On the reordered day, lend 59 of the requested 60 to tolerate one missing piece anywhere in the seven on-time crates. Make the 59-set slip and test it. |
+| [Return uncertainty](http://127.0.0.1:3201/#buffer) | Select +5 minutes, then +30. At 15:20 even the original booking needs help. |
+| [One missing tumbler](http://127.0.0.1:3201/#classic) | Reorder, select T3, hold one piece and save. Only 59 sets fit now. |
+| [Carterton festival](http://127.0.0.1:3201/#cups) | A drinks stall can use either cup size. Preserve the 30 large cups promised to the smoothie stall. |
+| [Three groups in Gurugram](http://127.0.0.1:3201/#glasses) | Try the 100 steel glasses and three groups of 30 described in [a founder interview](https://changestarted.com/crockery-bank-for-everyone-a-free-initiative-by-sameera-satija/). With no intervening returns, [a hypothetical fourth group](http://127.0.0.1:3201/#fourth) asking for 11 can collect ten. |
+| [Sunday in Manly](http://127.0.0.1:3201/#manly) | A [festival report](https://www.goulburn.nsw.gov.au/files/content/public/v/28/services/waste-management/commercial-event-waste/wastewise-events-guide-nsw.pdf#page=66) separates 2,386 washed plates from 8,115 that returned after the event. Isolate that first batch. In a made-up request for 400 after reserving 2,000, only 386 fit. |
+| [Replay a counterexample](http://127.0.0.1:3201/#compare) | Choose any of the 21 situations where no continuously busy queue can serve the extra request in full now. |
+
+## One check left
+
+[Choose the fifth crate](http://127.0.0.1:3201/#last). This time the pickup is at **15:45**. Select **Check T3**, then switch to **Missing plate** and keep your choice. Now select **Check P3**. The first four checks stay in the same order. The missing piece determines what the volunteer does next.
+
+![The desk has 180 plates and 179 tumblers, with time to check just one more crate](docs/lastCheck.jpg)
+
+**Test all 7 shortages** compares the best fixed order with a plan that allows a change only after the actual count. A fixed sequence can protect a loan of 59 sets. The [conditional plan](docs/reservePlan.jpg) protects all 60, as long as every time holds and at most one usable piece is missing. To rehearse it, make the slip, follow the order and at T2 choose **Delay or count mismatch**. Enter 59 cleared at 15:25. The [desk moves T3 ahead of P3](docs/reserveDesk.jpg).
+
+For your own immediate paired offer, use **Check the margin → Test other orders**. The tighter [15:30 example](http://127.0.0.1:3201/#margin) still protects only 59. In [73 of the 2,882 initially feasible simulations](evidence/last-check.csv) a response to the count could cover every possible single loss where no fixed order could. These are counts from a designed grid.
+
+## When the first group has already left
+
+| Local practice shift | Try this |
+| --- | --- |
+| [Late driver](http://127.0.0.1:3201/desk#drill) | Choose **Pause · 5 min late**. Four completed lines stay fixed. Keeping 15:30 needs 60 extra tumblers. If the second group agrees, select 15:35 and inspect the new running order. |
+| [No spares](http://127.0.0.1:3201/desk#swap) | Count 59 tumblers in T1. The original queue gives 239 by a pickup for 240. Move T3 ahead of P3 and keep the pickup. No extra pieces are required. |
+| [Spare plates](http://127.0.0.1:3201/desk#spares) | One check fits. Can plates help with a tumbler shortage? Try 59 spare plates and no spare tumblers, then 60 plates. Now add 30 spare tumblers. Check which crate moves first in each case. |
+| [A shelf with no returns](http://127.0.0.1:3201/#shelf) | Try a hypothetical overlap of [two reported loans](https://timesofindia.indiatimes.com/city/bengaluru/no-to-plasic-these-banks-lend-steel-cutlery-to-reduce-waste/articleshow/65447000.cms). Of 450 requested sets, only 400 fit. Choose **Use my counts** to start with a blank form. |
+
+![A practice shift leaves the volunteer two ways to cover a late return](docs/drillHold.jpg)
+
+The [5,764 incident replays](evidence/shift-replay.csv) cover two independent changes to the 2,882 successful forecasts. In 64 missing-tumbler cases, changing the queue alone rescued a pickup the original sequence would miss. These are counts from a fixed test grid. There are no measured field outcomes.
+
+### What difference does a phone call make?
+
+[Compare the same missing tumbler at two times](http://127.0.0.1:3201/#timing). In this simulation, the school takes 60 sets either way. A driver who identifies the short crate at 14:00 gives the volunteer time to check two full tumbler crates before the next pickup. Find out at 14:30 and one of those checks is already spent. Choose **Take over the desk** to find a way out.
+
+![A 15:00 pickup needs 180 sets. An accurate warning leaves 180 tumblers. Counting at the desk leaves 179.](docs/timing.jpg)
+
+Of the same 2,882 forecasts, 1,702 needed no change. A different order saved 64 more even after the count. In [another 180 simulations](evidence/early-count.csv) a reorder worked only with reliable advance information. Neither approach saved the remaining 936 without help. There is no assumption that a driver can always supply that count.
+
+### Can a spare plate help someone who needs a tumbler?
+
+[Open the replay browser](http://127.0.0.1:3201/#replay) or go straight to [line 5403 with one tumbler missing](http://127.0.0.1:3201/desk#trial.5403.short1). The group needs 180 sets in half an hour. You have 120 plates and 119 tumblers. Each remaining crate takes 15 minutes.
+
+* **One extra tumbler** lets you check a plate crate and a tumbler crate.
+* **Sixty extra plates** let you check two tumbler crates instead. Try entering 60 and 0. The proposed order shows the resulting 180 plates and 239 tumblers. The decision stays on hold until confirmed.
+* **Neither available?** The desk can suggest 15:15. Ask the group first.
+
+![The desk previews the two tumbler checks made possible by spare plates](docs/spares.jpg)
+
+There are [582 distinct choices in 291 simulations](evidence/spare-options.csv) where two spare combinations work. In 18 of them, using more of the other item makes the difference when the smallest option is unavailable. The [case picker](docs/replayPhone.jpg) can open **any of the 5,764 incidents**. The desk reconstructs the six inputs from the grid line and runs the solver again. The URL contains no preselected answer.
+
+## Bring your own counts
+
+[Start from a blank plan](http://127.0.0.1:3201/#new) or [use two cup sizes](http://127.0.0.1:3201/#new-cups). For the school example, start at 14:00 with 120 plates and 120 tumblers. Request 60 sets now. Enter a pickup of 180 plates and 180 tumblers at 15:30. Add just [two delivery rows](docs/deliveriesPhone.jpg).
+
+| Incoming crates | Arrival | Crates | Usable pieces each | Minutes per crate |
+| --- | --- | ---: | ---: | ---: |
+| Plate crates | 14:00 | 4 | 60 | 20 |
+| Tumbler crates | 14:50 | 3 | 60 | 20 |
+
+Choose **Check this plan**. The seven checks take 140 minutes in all, plus any waits. Only four checks are needed by pickup. The best plan pauses at 14:40 and allows the full loan with no time to spare. All crates stay individually editable. Leave the deliveries empty to count only what is ready.
+
+Use **Edit numbers** for ready stock, up to three booked pickups and up to eight incoming crates. Select a crate to change its arrival, position, check time or held count. Use times that include everything required to place usable pieces at the counter. Earlier pickup times can represent a packing deadline.
+
+**Share plan** can save a link or a JSON snapshot with the inputs, queue view and selected return group. Older input files still load. The CSV labels identify the forecast or offer being exported. A rejected request and an accepted partial offer have different balances. Anyone holding a link or file can read the plan. The [examples](examples) include [one missing tumbler](examples/Missing.json) already held and a [published catering calculation](examples/Catering.json) with no returns. No changes are synced. Export before closing or switching examples.
+
+**Desk slip** presents one feasible offer. Under local hosting or a file URL the QR contains a plain text list. On a public host the QR opens `/desk` with the plan in its URL fragment. **Save offline** creates a self-contained HTML checklist. If a count or time changes, use **Delay or count mismatch** at the first unchecked step. If work has yet to start, enter the new start time as minutes late. If the crate has finished, enter how late it finished and its actual cleared quantity together. Check the other inputs still match. Only confirm spare pieces you have counted or a change that the affected group agreed to. The slip cannot reserve stock or confirm hygiene.
+
+**Pass to the next volunteer** saves the active shift separately. To resume, use **Open shift file** on a fresh desk slip or open a handover link on the same host. Verify the date, completed handovers and shelf counts together, then retire the previous copy. If the browser allows it, the current page’s history entry keeps checked lines, unresolved holds and recalculated options through a reload. [Restoring a paused check](docs/restored.jpg) requires verification and keeps the hold. Fields still being typed must be re-entered. No changes are synced. Export before closing or switching devices. Use an appropriate device for these readable counts and times.
+
+Correct a marked pickup only if the pieces never left. The action shows the resulting shelf balance and requires a second confirmation. Lines verified on handover stay locked. The checklist can replay up to twelve agreed revisions. Use printed notes for longer shifts.
+
+## Evidence and limits
+
+Read the [method, assumptions and sources](docs/Method.md), [phone delay check](docs/delayPhone.jpg), [recorded tests and replays](evidence/build.txt), [9,600-row grid](evidence/grid.csv) and [Amplify skill record](evidence/Amplify.md). Run `npm run benchmark -- --csv` only when deliberately refreshing the reference grid. The build rejects a grid mismatch. The replay command independently checks the remaining work, compares interruption, spare, advance-count and last-check results against four saved replay tables alongside the original grid and verifies that the example slips reconcile.
+
+One station works on whole crates. A release in the pickup minute counts. Lent pieces stay out. There is no live inventory, guarantee of an on-time return, estimate of waste avoided or measured field impact. This is a decision rehearsal. Actual releases require a person.
+
+The [Amplify configuration](amplify.jsonc) builds and serves `dist`. It gives the checklist its own route. [The build](scripts/bundle.mjs) inlines and compacts local modules with Terser. The small desk page works without the planner artwork, web fonts, QR library or study index. The [development skill](evidence/Amplify.md) was installed separately, so a clean checkout runs the documented build without that skill. Only local execution is documented here. Review the [MIT licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution.

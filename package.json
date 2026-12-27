@@ -1,0 +1,26 @@
+{
+  "name": "second-sitting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check new requests against the next tableware pickup",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "benchmark": "node scripts/benchmark.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "replay": "node scripts/replay.mjs && node scripts/shift-replay.mjs && node scripts/check-reserve.mjs",
+    "check:skill": "node scripts/check-skill.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "terser": "5.51.4"
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Second Sitting · Desk slip</title><meta name="theme-color" content="#fcf8ed">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#13244b;--blue:#16399f;--cream:#fcf8ed;--red:#ac3215;--green:#095940;--yellow:#ffda50;--line:#dbd9cc}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body:before{content:'';display:block;height:8px;background:repeating-linear-gradient(90deg,#f35639a0 0 11px,transparent 11px 22px),linear-gradient(#f3563980 50%,transparent 50%)}
+main{width:min(100%,1040px);margin:auto;padding:0 26px 36px}
+header,footer,.row,.stock,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0 17px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brand,h1,h2,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.04em;line-height:1.04}
+.brand{font-size:clamp(23px,3vw,30px);color:var(--blue);font-weight:bold;display:flex;align-items:center;gap:7px}
+.brand svg{flex-shrink:0;width:1.25em;height:1.12em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,47px);margin-bottom:7px}
+h2{font-size:clamp(29px,3.8vw,40px);margin:7px 0}
+h3{font-size:25px}p+p{margin-top:7px}
+a,button,input,textarea{font:inherit}
+button,input,textarea{min-width:0;max-width:100%;border-radius:8px;padding:12px 14px;border:1px solid #b5c5e1;color:var(--ink);background:white;line-height:1.24}
+button{color:var(--blue);font-weight:680;cursor:pointer;min-height:44px}
+button:active{transform:translateY(1px)}button:hover{filter:brightness(.96)}
+:focus-visible{outline:3px solid #ef592e;outline-offset:3px}#task:focus,#mainTitle:focus{outline:none}
+small,.over{font-size:12px;font-weight:760;text-transform:uppercase;letter-spacing:.085em}
+.over{color:var(--red)}.tag{font-size:11px;display:inline-block;background:#ffe585;color:#3a310b;padding:5px 10px;border-radius:20px;text-align:center}
+.small{color:#495979;font-size:14px;line-height:1.45}
+.split{display:grid;grid-template-columns:1.08fr 1fr;gap:42px;align-items:start}
+.subject{margin-bottom:19px}
+.stock{margin:15px 0;background:#f0edde;padding:12px 16px;border-radius:10px;font-size:15px;font-weight:650;flex-wrap:wrap;gap:4px 14px}
+.stock small{letter-spacing:.04em}
+#task{padding:22px;border-radius:17px;color:white;background:var(--blue);position:relative;margin:14px 0}
+#task:after{content:'';position:absolute;bottom:-1px;left:12px;right:12px;height:7px;background:radial-gradient(7px at 50% 100%,var(--cream) 97%,transparent 100%) 0 0/19px 7px repeat-x}
+#task p{font-size:16px}
+#task .quiet{font-size:14px;color:#ebefff}
+#task small,#task strong{color:#ffeb9c}
+#task button{display:block;width:100%;margin-top:12px}
+#task button.minor{background:transparent;color:inherit;border:1px solid #bdcff1}
+#task button.main{color:var(--ink);background:var(--yellow);border-color:transparent;margin-top:18px}
+#task.done,#task.changed{background:var(--green)}
+#task.hold{background:#172952}
+#task label{display:block;margin:10px 0 4px;font-size:14px;font-weight:bold}
+#task input{width:100%;margin-top:4px;font-size:18px}
+#task .one{display:flex;align-items:center;gap:10px;margin-top:12px}
+#task .one button{margin:0;width:auto;flex-shrink:0}
+#task .one input{margin:0}
+#task hr{border:0;border-top:1px solid #ffffff44;margin:16px 0}
+#task .option{margin-top:15px;background:white;color:var(--ink);border-radius:12px;padding:14px 16px}
+#task .option p{font-size:15px}
+#task .option h3{margin:0 0 5px}
+#task .option button{font-size:15px;border-color:#95b0d6;margin-top:10px}
+#task .option:last-of-type button{background:var(--yellow);border-color:transparent;color:var(--ink)}
+#task .option em{color:var(--green);font-style:normal}
+.spares{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#mix{margin-top:8px;background:#eef5ff;padding:11px 12px;border-radius:10px}
+#mix b{color:var(--blue)}
+#task #mix button{background:var(--yellow);color:var(--ink);border-color:transparent}
+#task:has(#keepMix) .option:last-of-type button:not(#keepMix){border-color:#95b0d6;background:white;color:var(--ink)}
+.timing{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:17px 0 12px}
+.timing span{background:#ffffff14;padding:9px 13px;border-radius:9px}
+.timing time{display:block;font:700 29px/1.1 Georgia,serif;margin-top:4px}
+#task .wait{padding:10px 12px;background:#10276c;border-left:3px solid var(--yellow);font-size:15px;margin-top:10px}
+#problem{font-size:15px;font-weight:bold;background:#fff0d6;padding:10px;color:#7a2c04;border-radius:9px;margin:10px 0}
+.sheet{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 0 #e7e5d8;padding:22px 23px}
+.sheet h2{font-size:30px}
+.sheet .row{margin-bottom:12px}
+#proposal li.conditional{background:#fff5da;border-left:3px solid #e4a834;padding-left:9px}
+#proposal .summary{margin-bottom:14px}
+#proposal .row small{color:#8f3508;font-weight:700}
+.track{height:6px;border-radius:7px;background:#e6e9f1;margin:7px 0 16px;overflow:hidden}
+.track i{display:block;height:100%;background:#167451}
+ul{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:minmax(100px,.85fr) minmax(0,1.3fr) auto;gap:8px;padding:10px 2px;align-items:baseline;font-size:14px;border-top:1px dashed #cbd0d9}
+li time{font-weight:bold}li span{font-size:14px}li span>b{display:block}li i{font-style:normal;font-weight:700;font-size:12px}
+li.done{color:#38664f}li.next{color:#153a9d;background:#edf3ff;margin-inline:-9px;padding-inline:11px;border-radius:5px}
+li.pause{color:#923411;background:#fff5da;padding:5px;grid-template-columns:minmax(100px,.85fr) 1.5fr;font-weight:600}
+li small{font-size:10px;display:block}li .was{color:var(--red)}
+.summary{padding:10px 14px;border:1px solid #e8c196;border-radius:9px;color:#743207;background:#fff6e3;font-size:15px}
+.log{font-size:14px;border-left:3px solid #148055;padding:6px 12px;margin:10px 0;background:#e5f3e8}
+.toolbar{margin:12px 0;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.toolbar button,.plain{padding:9px 11px;font-size:14px}
+.plain{background:none;border:none;text-decoration:underline;text-underline-offset:3px}
+footer{align-items:flex-start;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+details{font-size:14px;margin:15px 0}
+summary{cursor:pointer;color:var(--blue);font-weight:700;padding:8px 0}
+textarea{width:100%;font-size:14px;line-height:1.45}
+#message{font-size:14px;color:var(--green);font-weight:bold}
+@media(max-width:850px){main{max-width:575px;padding:0 16px 28px}.split{display:block}.sheet{margin-top:18px;padding:15px 16px}header{margin-bottom:18px;padding:14px 0}.subject{margin-bottom:12px}.stock{margin:10px 0}.tag{font-size:10px}#task{padding:18px;margin-top:13px}#task h2{margin-bottom:8px}#task .option{margin-top:11px;padding:12px}footer{display:block}}
+@media(max-width:380px){main{padding-inline:11px}.brand{font-size:22px;gap:4px}.brand svg{width:25px}#task{padding:15px}li{font-size:13px;gap:4px;grid-template-columns:90px minmax(0,1fr) auto}li span{font-size:13px}.sheet{padding:12px}.timing{gap:9px}.timing time{font-size:25px}#task p{font-size:15px}}
+@media print{body{background:white;color:black}body:before,#task:after,button,a,footer,details,.track,.toolbar{display:none!important}.split{display:block}.sheet,#task{padding:0!important;border:none;box-shadow:none;background:white!important;color:black!important}#task *{color:black!important;background:white!important}#task .timing, #task .one, #task input, #task label{display:none}header{margin-bottom:8px}li{break-inside:avoid;padding:3px;grid-template-columns:160px 1fr 65px}li:not(.done,.pause) i:after{content:" [   ]"}h1,h2,h3,.sheet h2{font-size:22px}#task .option{padding:6px 0;margin-top:2px}.subject{margin-bottom:5px}}
+</style></head>
+<body><main id="slip"><h1>Second Sitting</h1><p>Open a plan from the tableware desk.</p></main>
+<script>/* DESK */</script></body></html>

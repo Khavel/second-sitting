@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.amplify/
+.agents/
+.env*
+.secrets/
+.DS_Store
+Thumbs.db

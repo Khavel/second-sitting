@@ -1,0 +1,7 @@
+Installation (verified UTC) 2026-12-27T11:01:45.4865460Z
+Repository https://github.com/aws/agent-toolkit-for-aws.git
+Commit 554ab0a7d67c5f12181c09873c1cf19afa3b270a
+Source plugins/aws-core/skills/aws-amplify
+Project location .agents/skills/aws-amplify
+Files 99
+SKILL.md SHA256 A8363F570D7A59E9E2D8A22CD27ABEFBBC981F142ED408AC5B3BEA0F7DF06663

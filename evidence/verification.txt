@@ -1,0 +1,27 @@
+v24.19.0
+11.17.0
+
+> second-sitting@1.0.0 check:skill
+> node scripts/check-skill.mjs
+
+Skill file count: 99
+SKILL.md SHA-256 (LF) 38837c007b7da897c8f87b6e5fddc9a0ae2149aeace2c375c3843be6e60ed1cd
+references/getting-started.md SHA-256 (LF) ef1862ef6bd7ac6f24010cec5852d20ea7a4238ffe25b71d7e74cc7b76d6a3a9
+references/core-app.md SHA-256 (LF) 1f918b9c945faa71b8ca9ea9fea18facff3043f1f7c824a03cbfbd9541a268b0
+references/core-routes.md SHA-256 (LF) 3cf7ba876cfe8200eb6682f42b08944dd8d6b1914c873295ac9b203798a873a9
+references/deployment-deploy.md SHA-256 (LF) a4e350386eaeadffafb207e286a830ccdd5f62e385757e9fd759b32ea10551a5
+Local configuration matches the documented design.
+{
+  "name": "second-sitting",
+  "deploy": {
+    "install": "npm ci --ignore-scripts --include=dev",
+    "build": "npm test && npm run replay && npm run build",
+    "output_directory": "dist"
+  },
+  "routes": {
+    "/desk": {
+      "to": "/desk.html"
+    }
+  },
+  "spa_fallback": "/index.html"
+}
