@@ -1,12 +1,14 @@
 # Second Sitting
 
+**[Open the live planner](https://main.d1y5r7za0sxewu.amplifyapp.com/)** · [Choose the last crate](https://main.d1y5r7za0sxewu.amplifyapp.com/#last) · [Take over a shift](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1)
+
 Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy tableware bank, the answer can depend on whether a volunteer starts a crate at 14:40.
 
 **Second Sitting** checks an extra request against confirmed collections. It tests the order in which returned crates clear one station, shows the stock after every handover and gives a volunteer a checklist. If a driver is late after the dishes leave, the checklist keeps what already happened and tries every remaining queue. Every calculation runs in the browser. The opening story is simulated.
 
 **[AWS Amplify skill installation and use](evidence/Amplify.md)** · [MIT licence](LICENSE) · [Decision method](docs/Method.md)
 
-After starting the local server, [open a shift in a second tab](http://127.0.0.1:3201/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [Amplify route](amplify.jsonc) serves a separate desk page of about 50 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
+[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 50 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
 
 ![A third plate crate blocks the tumblers, leaving the pickup 60 sets short](docs/initial.jpg)
 
@@ -115,4 +117,4 @@ Read the [method, assumptions and sources](docs/Method.md), [phone delay check](
 
 One station works on whole crates. A release in the pickup minute counts. Lent pieces stay out. There is no live inventory, guarantee of an on-time return, estimate of waste avoided or measured field impact. This is a decision rehearsal. Actual releases require a person.
 
-The [Amplify configuration](amplify.jsonc) builds and serves `dist`. It gives the checklist its own route. [The build](scripts/bundle.mjs) inlines and compacts local modules with Terser. The small desk page works without the planner artwork, web fonts, QR library or study index. The [development skill](evidence/Amplify.md) was installed separately, so a clean checkout runs the documented build without that skill. Only local execution is documented here. Review the [MIT licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution.
+The [live release](evidence/Amplify.md#live-release) runs on AWS Amplify Hosting. Both files in `dist` were built locally and deployed together as a static ZIP. The [Gen 3 configuration](amplify.jsonc) documents the equivalent build and desk route for that service. [The build](scripts/bundle.mjs) inlines and compacts local modules with Terser. The small desk page works without the planner artwork, web fonts, QR library or study index. The [development skill](evidence/Amplify.md) was installed separately, so a clean checkout runs the documented build without that skill. Review the [MIT licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution.
