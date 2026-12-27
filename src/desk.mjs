@@ -1,6 +1,6 @@
-import {hh,kinds,piece,unit,tag} from './model.mjs'
+import {parseClock,hh,kinds,piece,unit,tag} from './model.mjs'
 import {unpackDesk,taskName,countDesk,pieces} from './handoff.mjs'
-import {recover,revise,fitSpares,proposedOrder,shiftNote} from './recovery.mjs'
+import {shelfBrief,recover,revise,fitSpares,proposedOrder,shiftNote} from './recovery.mjs'
 import {drillToken,practiceStart,carryShift,receiveShift,correctCheck,trialShift} from './checkpoint.mjs'
 
 const seed='__SEED__'
@@ -15,6 +15,7 @@ const swapDrill=m=>practice===true&&m.key===drillToken('swap')
 const spareDrill=m=>practice===true&&m.key===drillToken('spares')
 const study=()=>typeof practice==='string'
 const openFile='<input id="shiftFile" type="file" accept=".json,application/json" hidden>'+act('openShift','Open shift file')
+let counting=false,adjust=null
 let restored=false,undoPending=false
 const entry=()=>seed||location.hash.slice(1)
 const packCurrent=()=>carryShift(manifest,done,practice,paused?(preview?.change||true):null)
@@ -23,7 +24,7 @@ function remember(){
   // stay unchanged. A manual handover still requires the latest copy.
   try{
     const active=paused||verify||done>practiceStart(manifest,practice)||manifest.notes?.length
-    if(active)history.replaceState({slip:entry(),record:packCurrent()},'')
+    if(active)history.replaceState({slip:entry(),recount:counting,record:packCurrent()},'')
     else if(history.state?.slip===entry())history.replaceState(null,'')
     return active?'This tab can restore checked lines and holds on reload. Save a shift file before leaving.':'Checked lines and holds will be saved in this tab’s history.'
   }catch{
@@ -33,19 +34,30 @@ function remember(){
 }
 function acceptCopy(code,local=false){
   const saved=receiveShift(code)
+  counting=false;adjust=null
   manifest=saved.manifest;done=saved.done;practice=saved.practice
   preview=saved.preview;paused=saved.paused;verify=true;restored=local;undoPending=false
   drawSlip(false)
 }
 function loadSlip(restart=false){
   try{
-    restored=false;undoPending=false
+    restored=false;undoPending=false;counting=false;adjust=null
     const reset=typeof restart==='string'
     let key=reset?restart:entry()
     let last
     try{last=history.state}catch{}
-    if(!reset&&last?.slip===key&&last.record){acceptCopy(last.record,true);return}
+    if(!reset&&last?.slip===key&&last.record){
+      acceptCopy(last.record,true)
+      if(last.recount&&paused&&!preview){verify=false;counting=true;drawSlip(false)}
+      return
+    }
     if(key.startsWith('carry=')){acceptCopy(key.slice(6));return}
+    if(key==='takeover'){
+      const d=trialShift('trial.2433.short1')
+      manifest=d.manifest;done=d.done;practice=key;verify=false;paused=true;preview=null;counting=true
+      drawSlip(false)
+      return
+    }
     if(key.startsWith('trial.')){
       const trial=trialShift(key)
       practice=key;verify=false
@@ -97,6 +109,38 @@ function nextCard(m,i,r){
     ${act('pause',label?'Enter a different change':'Delay or count mismatch','minor')}`
 }
 const box=(id,label,v,max)=>`<label>${label}<input id="${id}" type="number" step="1" min="0" max="${max}" required inputmode="numeric" value="${v}"></label>`
+function handoverCard(m){
+  const k=kinds[m.p.kind],prev=m.events[done-1]
+  const demo=practice==='takeover'&&!m.notes&&done===3
+  const at=adjust?.at??prev.time
+  const a=adjust?.a??(demo?120:''),b=adjust?.b??(demo?59:'')
+  return `<small>Shift Takeover · Before the next check</small>
+    <h2>Does the shelf match?</h2>
+    <p>${demo?'You count 120 plates and <strong>59 tumblers</strong>. The slip says 60. Can you still serve 180 at 15:15?':'Confirm the latest copy and completed pickups. Retire the old slip. Count only ready pieces.'}</p>
+    <div class="spares">${box('shelfA','Counted '+k.a,a,999999)}${box('shelfB','Counted '+k.b,b,999999)}</div>
+    <label>Station free after recount<input id="shelfTime" type="time" required value="${hh(at).slice(0,5)}"></label>
+    <label class="tick"><input id="nextDay" type="checkbox" ${at>=1440?'checked':''}> Following day</label>
+    <p class="quiet">Last confirmed at ${hh(prev.time)}. No crate may be in progress. Check the time before continuing.</p>
+    ${act('checkShelf','Compare with the slip →','main')}
+    <div id="differences" aria-live="polite"></div>
+    ${act('exitShelf','Cancel recount · Keep on hold','minor')}`
+}
+function compareShelf(){
+  const m=manifest,{a,b}=countDesk(m,done)
+  const x=num('shelfA'),y=num('shelfB')
+  const at=parseClock(el('shelfTime').value)+(el('nextDay').checked?1440:0)
+  const change={kind:'shelf',a:x,b:y,at}
+  const target=el('differences')
+  target.innerHTML=''
+  el('problem').hidden=true
+  const s=recover(m,done,change)
+  const missing=a-x+b-y
+  target.innerHTML=`<div class="option"><h3>${missing?'Short by '+pieces(m.p,a-x,b-y):'Both counts match'}</h3>
+    <p>${missing?'Recount before changing the slip. Completed pickups stay locked.':'Keep all completed lines.'} Confirm the station is free at ${hh(at)}.</p>
+    ${act('applyShelf',missing?'Recount confirmed · Check pickup':'Confirm time and check pickup')}</div>`
+  adjust=change
+  el('applyShelf').focus()
+}
 function pauseCard(m,r){
   let body=''
   if(r.why==='opening'){
@@ -150,22 +194,26 @@ function sparePanel(m,s,timing){
 }
 function decisionCard(m,s){
   const {p}=m,{onTime:o,later:l}=s
+  const brief=s.change.kind==='shelf'?shelfBrief(s):null
+  const demoTime=brief&&practice==='takeover'&&!m.notes&&s.stock.a===120&&s.stock.b===59&&[855,856].includes(s.from)
   const gap=o&&(o.backup.a+o.backup.b)
   const oldGap=s.printed.backup
   const diff=o?.steps.findIndex((r,i)=>r.id!==s.ids[i])??-1
   const rescued=!gap&&o&&diff>=0&&oldGap.a+oldGap.b>0
-  const headline=o?gap?'Two ways forward':rescued?'Swap the crates':'Keep every pickup':'Original time missed'
+  const headline=brief?brief[0]:o?gap?'Two ways forward':rescued?'Swap the crates':'Keep every pickup':'Original time missed'
   const reorder=rescued?'The original order is short by '+textFor(p,oldGap)+'. Check <b>'+tag(p,o.steps[diff].id)+' before '+tag(p,s.ids[diff])+'</b>. No extra stock needed.':''
   const steps=choice=>choice.steps.slice(0,2).map(r=>tag(p,r.id)+' '+hh(r.start)+'–'+hh(r.time)).join('  ·  ')
   const instructions=o?gap?'To keep every time, count these extra pieces before continuing.':'No extra pieces needed. Use the revised running order.':'A time has passed. Extra stock can’t restore it.'
   const timing=o&&s.pickups.length===1?'Keep '+hh(s.pickups[0].time):'Keep all times'
   const panel=(name,note,cta,choice)=>`<div class="option"><h3>${name}</h3><p>${note}</p>${steps(choice)?'<p class="small">'+steps(choice)+'</p>':''}${cta}</div>`
   return `<small>On hold · ${s.tried} crate ${s.tried===1?'sequence':'sequences'} checked</small>
-    <h2>${s.options.length>1?'Which spares do you have?':gap&&!l?'Extra stock needed':headline}</h2><p class="quiet">${s.note}</p>
-    ${s.options.length>1?sparePanel(m,s,timing):o?panel(timing,gap?'You need <b>'+textFor(p,o.backup)+'</b> extra, ready now.':reorder||instructions,act('keep',gap?'I counted the extra stock':'Use revised queue'),o):'<p>'+instructions+'</p>'}
+    <h2>${brief?brief[0]:s.options.length>1?'Which spares do you have?':gap&&!l?'Extra stock needed':headline}</h2><p class="quiet">${s.note}</p>
+    ${brief?'<div class="proof">'+brief.slice(1).map(l=>'<p>'+l+'</p>').join('')+'</div>':''}
+    ${s.options.length>1?sparePanel(m,s,timing):o?panel(timing,gap?'You need <b>'+textFor(p,o.backup)+'</b> extra, ready now.':reorder||instructions,act('keep',gap?'I counted the extra stock':brief?.[0]==='Keep the order'?'Confirm · Keep the order':'Use revised queue'),o):'<p>'+instructions+'</p>'}
     ${l?panel('Ask for <em>'+hh(l.time)+'</em>',taskName(p,l.pickup)+' moves '+l.delay+' min from '+hh(l.oldTime)+'. No extra pieces.',act('agree','They agreed to '+hh(l.time)+' →'),l):
       !o||gap?'<p>One pickup change alone cannot solve this. Ask the organiser.</p>':''}
     <p class="quiet" style="margin-top:12px">${practice?'Practice only. ':''}Nothing changes until you confirm. Recheck if the station can’t start at ${hh(s.from)}.</p>
+    ${demoTime?act('minuteRecount',s.from===855?'What if the recount takes a minute?':'Compare the 14:15 start','minor'):''}
     ${act('back','Change the details','minor')}`
 }
 function runningOrder(m,i,draft=false){
@@ -176,8 +224,8 @@ function runningOrder(m,i,draft=false){
     const range=(release?hh(r.start)+'–':'')+hh(r.time)
     const before=wait?`<li class="pause ${j<i?'done':''}"><time>${hh(wait.from)}–${hh(wait.until)}</time><span>Wait for ${tag(p,r.id)}</span></li>`:''
     return before+`<li class="${j<i?'done':draft&&r.why==='backup'?'conditional':!draft&&j===i?'next':''}" ${!draft&&j===i?'aria-current="step"':''}><time>${range}${r.was!==undefined?'<small class="was">Was '+hh(r.was)+'</small>':''}</time>
-      <span><b>${taskName(p,r)}${r.corrected?' · recounted':''}</b>${textFor(p,r)}</span>
-      <i>${j<i?'<span aria-label="Checked">✓</span>':out?'Out':'In'}</i></li>`
+      <span><b>${taskName(p,r)}${r.corrected?' · recounted':''}</b>${r.why==='shelf'&&!r.a&&!r.b?'No change':textFor(p,r)}</span>
+      <i>${j<i?'<span aria-label="Checked">✓</span>':r.why==='shelf'?'Count':out?'Out':'In'}</i></li>`
   }).join('')
 }
 function showProposal(){
@@ -204,19 +252,21 @@ function drawSlip(focus=true){
   const {a,b,next}=countDesk(m,done)
   const issued=events.slice(0,done).some(r=>r.why==='extra')
   const offer=n+' '+unit(p,n)
-  const heading=issued?offer+' already out.':offer+' at '+hh(time)
-  const sub=issued?'The new pickup left at '+hh(time)+'. Its pieces stay out of stock.':n!==p.qty?'Partial offer. The request was for '+p.qty+'.':'Confirm the collection before handing anything over.'
+  const heading=counting?'Can you keep the pickup?':issued?offer+' already out.':offer+' at '+hh(time)
+  const sub=counting&&issued?offer+' already out at '+hh(time)+'.':issued?'The new pickup left at '+hh(time)+'. Its pieces stay out of stock.':n!==p.qty?'Partial offer. The request was for '+p.qty+'.':'Confirm the collection before handing anything over.'
   const memory=remember()
-  const action=verify?`<small>${restored?'Shift restored':'Handover'} · Check before continuing</small><h2>${done} ${done===1?'line':'lines'} recorded</h2>
-    <p>${paused?'<b>Still on hold. Do not hand over any pieces.</b> ':''}Confirm the day, shelf and checked pickups. ${restored?'Use only the latest copy.':'Check with the last volunteer and retire the older copy.'} No changes are synced.</p>${act('accept',restored?'I checked the saved shift':'I verified the handover','main')}`:
+  const eligible=(m.journal?.length||0)<12&&done>0&&events.slice(done).some(goingOut)&&!paused&&!undoPending
+  const takeover=eligible?act('takeover','Shift Takeover · Check shelf'):''
+  const action=counting?handoverCard(m):verify?`<small>${restored?'Shift restored':'Handover'} · Check before continuing</small><h2>${done} ${done===1?'line':'lines'} recorded</h2>
+    <p>${paused?'<b>Still on hold. Do not hand over any pieces.</b> ':''}Confirm the day, shelf and checked pickups. ${restored?'Use only the latest copy.':'Check with the last volunteer and retire the older copy.'} No changes are synced.</p>${takeover}${act('accept',restored?'I checked the saved shift':'I verified the handover','main')}`:
     undoPending?checkBack(m):preview?decisionCard(m,preview):paused?pauseCard(m,next):nextCard(m,done,next)
   const inv=preview?.stock??{a,b}
   const pending=(preview?.pickups??events.slice(done)).filter(goingOut)
   const due=pending.length===1?`<p class="small"><b>${taskName(p,pending[0])} at ${hh(pending[0].time)}</b> · ${textFor(p,pending[0])}</p>`:''
-  const intro=study()?'Grid line '+practice.split('.')[1]+' · Simulation':practice?'Bengaluru · Simulation':m.notes?'Revised slip':'Tableware bank'
+  const intro=practice==='takeover'?'Shift Takeover · Simulation':study()?'Grid line '+practice.split('.')[1]+' · Simulation':practice?'Bengaluru · Simulation':m.notes?'Revised slip':'Tableware bank'
   const note=(practice?'PRACTICE ONLY\n':'')+(study()?intro+'\n':'')+(verify?'UNVERIFIED COPY\n':'')+(paused&&!preview?'ON HOLD / DO NOT HAND OVER\n':'')+shiftNote(m,done,preview)
   const links=location.protocol.startsWith('http')
-  const transfer=verify||undoPending?'':!done&&!paused?openFile:
+  const transfer=verify||undoPending||counting?'':!done&&!paused?openFile:
    `<details><summary>Pass to the next volunteer</summary><p>Save the checked lines, holds and agreed changes. Open the file in a fresh desk slip. ${links?'A link also works on the same host. ':''}Anyone with a copy can read the counts and times. Retire the old copy after handover.</p>
    <div class="toolbar">${act('saveShift','Save shift file')}${links?act('carryLink','Copy handover link'):''}</div><input aria-label="Handover link" readonly id="carryURL" hidden></details>`
   slip.innerHTML=`<header><div class="brand">${logo}Second Sitting</div><small class="${practice?'tag':''}">${practice?'Practice shift':'Desk slip'}</small></header>
@@ -224,15 +274,15 @@ function drawSlip(focus=true){
     <div class="subject"><div class="over">${intro}</div>
     <h1 id="mainTitle" tabindex="-1">${heading}</h1><p>${practice&&issued?(study()||swapDrill(m)?'The first group':'The school')+' collected at '+hh(time)+'. Its sets can’t be counted again.':sub}</p>${due}</div>
     ${m.notes?.length?'<div class="log">'+m.notes.map(t=>'<p>'+t+'</p>').join('')+'</div>':''}
-    <div class="stock" role="status"><small>${preview?'Revised count':'On shelf'}</small><b>${done||preview?pieces(p,inv.a,inv.b):'Not counted yet'}</b></div>
+    <div class="stock" role="status"><small>${counting?'Expected on shelf':preview?'Revised count':'On shelf'}</small><b>${done||preview?pieces(p,inv.a,inv.b):'Not counted yet'}</b></div>
     <section id="task" class="${paused||undoPending?'hold':next?m.notes?'changed':'':'done'}" tabindex="-1">${action}<p id="problem" role="alert" hidden></p></section>
-    <div class="toolbar">${act('copy','Copy shift notes')}${act('print','Print slip')}
+    <div class="toolbar">${verify?'':takeover}${act('copy','Copy shift notes')}${act('print','Print slip')}
       ${done>Math.max(practiceStart(m,practice),m.floor||0)&&!paused&&!verify&&!undoPending?act('undo',goingOut(events[done-1])?'Correct pickup':'Undo last check','plain'):''}
       ${practice?act('restart','Restart drill','plain'):''}</div>
     <p id="message" role="status"></p>
     <details id="notes"><summary>Read shift notes</summary><textarea rows="7" readonly aria-label="Shift notes">${note}</textarea></details>
     ${transfer}
-    <p class="small">${study()?'Training example. All lines before the first tumbler crate are pre-checked.':practice?spareDrill(m)?'Training example. The first handover is pre-checked.':'Training example. The first handover, P1 and P2 are pre-checked.':'Check the date and latest copy with the team.'} Local times. +1 means tomorrow. ${memory} Re-enter unconfirmed inputs.</p>
+    <p class="small">${practice==='takeover'?'Practice shift. The loan and P1 are complete.':study()?'Training example. All lines before the first tumbler crate are pre-checked.':practice?spareDrill(m)?'Training example. The first handover is pre-checked.':'Training example. The first handover, P1 and P2 are pre-checked.':'Check the date and latest copy with the team.'} Local times. +1 means tomorrow. ${memory} Re-enter unconfirmed inputs.</p>
     ${practice?act('other','Try another shift · '+(swapDrill(m)?'Spare plates':spareDrill(m)?'Late driver':'No spares')+' →','plain'):''}
    </section>
    <section class="sheet"><div id="proposal" hidden></div><div id="printed"><div class="row"><h2>${paused?'Original order':'Running order'}</h2><small>${done} / ${events.length}</small></div>
@@ -240,6 +290,14 @@ function drawSlip(focus=true){
    <div class="track"><i style="width:${100*done/events.length}%"></i></div><ul>${runningOrder(m,done,paused)}</ul></div></section></div>
    <footer class="small"><span>One station. Nothing clears automatically. Stop for a recount if the work or the stock differs.</span>${!seed?'<a href="/" target="_blank" rel="noopener">Open planner</a>':''}</footer>`
   if(el('spareA'))showProposal()
+  else if(preview?.change.kind==='shelf'){
+    const order=proposedOrder(preview,{a:0,b:0})
+    if(order){
+      const target=el('proposal')
+      target.innerHTML='<div class="row"><h2>Proposed order</h2><small>Check first</small></div><p class="summary">The shelf check is pending. Confirm before continuing.</p><ul>'+runningOrder(order,done,true)+'</ul>'
+      target.hidden=false;el('printed').hidden=true
+    }
+  }
   if(focus){
     const t=el('task')
     t.focus({preventScroll:true})
@@ -257,6 +315,7 @@ function recalc(change){
 }
 slip.addEventListener('input',e=>{
   const f=e.target,n=f.valueAsNumber
+  if(counting){adjust=null;el('differences').innerHTML='';el('problem').hidden=true;return}
   if(f.id==='spareA'||f.id==='spareB'){
     el('mix').innerHTML=spareAdvice(preview,el('spareA').valueAsNumber,el('spareB').valueAsNumber)
     showProposal()
@@ -298,6 +357,16 @@ slip.addEventListener('click',async e=>{
         scrollTo(0,0)
       }return
       case 'accept':verify=false;restored=false;break
+      case 'takeover':verify=false;restored=false;counting=true;paused=true;adjust=null;break
+      case 'minuteRecount':
+        if(practice==='takeover'&&preview?.change.kind==='shelf')recalc({...preview.change,at:preview.from===855?856:855})
+        break
+      case 'exitShelf':counting=false;adjust=null;break
+      case 'checkShelf':compareShelf();return
+      case 'applyShelf':
+        if(!adjust||num('shelfA')!==adjust.a||num('shelfB')!==adjust.b||
+          parseClock(el('shelfTime').value)+(el('nextDay').checked?1440:0)!==adjust.at)throw Error('Check the shelf first.')
+        recalc(adjust);counting=false;adjust=null;break
       case 'saveShift':{
         const file=new Blob([JSON.stringify({shift:packCurrent()})],{type:'application/json'})
         const a=document.createElement('a')
@@ -333,7 +402,10 @@ slip.addEventListener('click',async e=>{
       }
       case 'cancelUndo':undoPending=false;break
       case 'neverLeft':if(undoPending)done=correctCheck(manifest,done,practice,true);undoPending=false;break
-      case 'pause':case 'back':preview=null;paused=true;break
+      case 'back':
+        if(preview?.change.kind==='shelf'){adjust=preview.change;counting=true}
+        preview=null;paused=true;break
+      case 'pause':preview=null;paused=true;break
       case 'resume':preview=null;paused=false;break
       case 'drillDelay':if(practice)recalc({kind:'delay',at:895});break
       case 'drillSpares':if(spareDrill(manifest))recalc({kind:'delay',at:845});break

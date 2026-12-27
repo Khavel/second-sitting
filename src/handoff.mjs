@@ -25,6 +25,7 @@ export function unpackDesk(token){
 export const pieces=(p,a,b)=>[a&&a+' '+piece(p,'a',a),b&&b+' '+piece(p,'b',b)].filter(Boolean).join(' + ')||'No pieces'
 export function taskName(p,r){
   if(r.why==='opening')return 'Ready stock'
+  if(r.why==='shelf')return r.a||r.b?'Shelf shortage':'Shelf verified'
   if(r.why==='backup')return 'Spare stock'
   if(r.why==='release')return 'Check '+tag(p,r.id)
   return (r.why==='extra'?'New pickup':'Booking '+(r.id+1))
@@ -35,7 +36,7 @@ export function paperText(m){
     'Offer '+n+' '+unit(p,n)+' at '+hh(time),
     'Verify each release. Times are local.',
     ...m.waits.map(w=>hh(w.from)+'-'+hh(w.until)+' WAIT for '+tag(p,w.id)),
-    ...events.map(r=>(r.why==='release'?hh(r.start)+'-':'')+hh(r.time)+' '+taskName(p,r)+' '+(r.why==='release'?'READY ':r.why==='opening'||r.why==='backup'?'IN ':'OUT ')+pieces(p,Math.abs(r.a),Math.abs(r.b))),
+    ...events.map(r=>(r.why==='release'?hh(r.start)+'-':'')+hh(r.time)+' '+taskName(p,r)+' '+(r.why==='shelf'?'RECOUNT ':r.why==='release'?'READY ':r.why==='opening'||r.why==='backup'?'IN ':'OUT ')+pieces(p,Math.abs(r.a),Math.abs(r.b))),
     'Stop on delay or mismatch. Check with the desk.'].join('\n')
 }
 // To issue a pickup, all its pieces must actually have been checked. A check

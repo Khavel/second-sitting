@@ -3,118 +3,124 @@ v24.19.0
 
 > node --test test/*.test.mjs
 
-✔ a flexible return can wait only after changing the displayed mix (5.2515ms)
-✔ the earliest full collection requires a different queue and no partial loan (7.189ms)
-✔ the rejected scenario and the safe desk offer have separate exports (6.0123ms)
-✔ saved JSON restores the offer and selected delivery, including a subset of a group (11.1463ms)
-✔ two deliveries reproduce the seven-crate decision, pause, uncertainty and one-piece allowance (19.718ms)
-✔ each counted crate can move, lose a piece or be held independently (19.8039ms)
-✔ shelf-only, one to eight, overflow and out-of-day deliveries have explicit bounds (0.7278ms)
-✔ a later arrival tolerance removes the zero-margin warning on a custom plan (2.8437ms)
-✔ new plans preserve entry order and accept non-consecutive delivery and booking fields (2.8176ms)
-✔ the fifth decision disappears only when the two independent risks meet (12.9904ms)
-✔ another shift still covers the full request, a third rules out lending (3.9695ms)
-✔ test just the selected delivery and reject invalid time changes (1.863ms)
-✔ all 191 grid forecasts with no slack state the binding arrival before authorising a loan (97.9942ms)
-✔ rebuilding plates first or adding one ready plate keeps the tumbler warning (2.1603ms)
-✔ 14:49 has slack, 14:50 binds and 14:51 rules out the full loan now (2.9572ms)
-✔ restoring T3 alone after shifting it back to 14:50 offers no stress action without a cutoff (2.1775ms)
-✔ Bengaluru: one minute late changes the offer, not the booking (7.7899ms)
-✔ Carterton: the listed queue and reordered queue issue different slips (1.6113ms)
-✔ flexible quantities respect separate minima and tied releases precede both pickups (0.7282ms)
-✔ unfillable opening bookings never produce a slip (0.308ms)
-✔ plan links preserve held items and reject malformed or extended payloads (0.5167ms)
-✔ 120 seeded decisions reconcile all desk modes and cutoff boundaries (99.4595ms)
-✔ a late driver before handover and the cost of committing early are different questions (10.9269ms)
-✔ the delayed queue covers every earlier arrival with a single fixed offer (8.2728ms)
-✔ minimum replacement count for an irreversible issue matches explicit stock top-ups (1.7782ms)
-✔ the 100-glass case covers three groups of 30 with no return credits (4.7794ms)
-✔ the hypothetical fourth request fails by one and the slip releases exactly ten (1.0037ms)
-✔ the single-supplier festival scenario excludes all post-event returns (0.6745ms)
-✔ editing counts, hours or reservations removes a historical case label (8.6103ms)
-✔ spare plate practice preserves the alternate queue across an active and a paused handover (6.1048ms)
-✔ line 5403 can trade one spare tumbler for sixty spare plates and keep 15:00 (3.9384ms)
-✔ the same forecast supports two different interventions with the correct locked prefix (3.2152ms)
-✔ a preview has the right counts and times without issuing a slip or accepting spares (0.7007ms)
-✔ the incident browser presents every checked line and keeps overlapping filters separate (24.7021ms)
-✔ unavailable shifts, lines outside the grid and incomplete links cannot open as a trial (3.1645ms)
-✔ one minute of extra work on T1 moves T2 without restarting T1 (4.629ms)
-✔ a late crate with 59 tumblers counts once and survives both handover choices (4.2007ms)
-✔ an unchecked pickup in the finish minute is possible, a missed one needs consent (0.6197ms)
-✔ finish requires the next crate, whole minutes and an actual cleared count (1.7331ms)
-✔ reject a finish or downstream release after the second day (2.1204ms)
-✔ real loan sizes, hypothetical overlap. Keep 600 plates and 150 water tumblers back (30.9739ms)
-✔ new tab reconstructs late driver, revised pickup, cleared pieces, and zero remaining stock (12.0639ms)
-✔ confirmed spares, changed opening count and two corrections survive a shift change (2.2182ms)
-✔ row 7536. A swap alone covers the missing tumbler without moving the collection (2.984ms)
-✔ a different plan, unconfirmed opening or out-of-range resume point cannot be used as a drill (4.0417ms)
-✔ every release in a transferable partial or flexible offer is replayed with exact original pieces (2.4977ms)
-✔ 60 becomes 59 in the fixed wait queue, with all seven losses replayable (5.7719ms)
-✔ listed order stays fixed even when a better one exists (0.5068ms)
-✔ an already infeasible booking has no newly threatening losses (0.32ms)
-✔ zero shelf stock can protect bookings without offering a loan (1.2341ms)
-✔ one remaining set can shrink to zero, never producing a zero slip (0.2399ms)
-✔ a partially held crate can lose another piece, a fully held one cannot (0.7914ms)
-✔ request cap and shelf-only offers need no artificial reserve (1.3927ms)
-✔ independent enumeration checks unsorted pickups, ties and distinct bottlenecks (18.9303ms)
-✔ reject flexible cups, single-item loans and malformed queues (0.9191ms)
-✔ a split now must protect both withdrawals at the completion minute (3.4135ms)
-✔ waiting for the urgent job beats processing the available job first (0.4808ms)
-✔ seeded small instances match exhaustive schedules and allocations (50.9035ms)
-✔ issued sets stay out and a short final crate cannot be processed again (4.3599ms)
-✔ fixed partial cup mix cannot switch to spare large cups after a short count (1.1977ms)
-✔ a late start can push the only replacement pickup past midnight (0.5915ms)
+✔ a flexible return can wait only after changing the displayed mix (2.6847ms)
+✔ the earliest full collection requires a different queue and no partial loan (0.4149ms)
+✔ the rejected scenario and the safe desk offer have separate exports (2.5464ms)
+✔ saved JSON restores the offer and selected delivery, including a subset of a group (7.0082ms)
+✔ two deliveries reproduce the seven-crate decision, pause, uncertainty and one-piece allowance (7.0748ms)
+✔ each counted crate can move, lose a piece or be held independently (12.1591ms)
+✔ shelf-only, one to eight, overflow and out-of-day deliveries have explicit bounds (0.4433ms)
+✔ a later arrival tolerance removes the zero-margin warning on a custom plan (1.3763ms)
+✔ new plans preserve entry order and accept non-consecutive delivery and booking fields (2.0138ms)
+✔ the fifth decision disappears only when the two independent risks meet (4.9384ms)
+✔ another shift still covers the full request, a third rules out lending (2.6495ms)
+✔ test just the selected delivery and reject invalid time changes (1.0847ms)
+✔ all 191 grid forecasts with no slack state the binding arrival before authorising a loan (61.9641ms)
+✔ rebuilding plates first or adding one ready plate keeps the tumbler warning (1.0173ms)
+✔ 14:49 has slack, 14:50 binds and 14:51 rules out the full loan now (1.7683ms)
+✔ restoring T3 alone after shifting it back to 14:50 offers no stress action without a cutoff (2.1635ms)
+✔ Bengaluru: one minute late changes the offer, not the booking (5.0185ms)
+✔ Carterton: the listed queue and reordered queue issue different slips (1.0923ms)
+✔ flexible quantities respect separate minima and tied releases precede both pickups (0.845ms)
+✔ unfillable opening bookings never produce a slip (0.3269ms)
+✔ plan links preserve held items and reject malformed or extended payloads (0.4244ms)
+✔ 120 seeded decisions reconcile all desk modes and cutoff boundaries (66.8146ms)
+✔ a late driver before handover and the cost of committing early are different questions (7.122ms)
+✔ the delayed queue covers every earlier arrival with a single fixed offer (4.7019ms)
+✔ minimum replacement count for an irreversible issue matches explicit stock top-ups (0.8554ms)
+✔ the 100-glass case covers three groups of 30 with no return credits (2.7416ms)
+✔ the hypothetical fourth request fails by one and the slip releases exactly ten (0.6847ms)
+✔ the single-supplier festival scenario excludes all post-event returns (0.4784ms)
+✔ editing counts, hours or reservations removes a historical case label (6.0928ms)
+✔ spare plate practice preserves the alternate queue across an active and a paused handover (3.8127ms)
+✔ line 5403 can trade one spare tumbler for sixty spare plates and keep 15:00 (3.3229ms)
+✔ the same forecast supports two different interventions with the correct locked prefix (3.093ms)
+✔ a preview has the right counts and times without issuing a slip or accepting spares (0.4183ms)
+✔ the incident browser presents every checked line and keeps overlapping filters separate (22.5ms)
+✔ unavailable shifts, lines outside the grid and incomplete links cannot open as a trial (4.0136ms)
+✔ one minute of extra work on T1 moves T2 without restarting T1 (3.2885ms)
+✔ a late crate with 59 tumblers counts once and survives both handover choices (3.8758ms)
+✔ an unchecked pickup in the finish minute is possible, a missed one needs consent (0.573ms)
+✔ finish requires the next crate, whole minutes and an actual cleared count (0.7607ms)
+✔ reject a finish or downstream release after the second day (0.7487ms)
+✔ real loan sizes, hypothetical overlap. Keep 600 plates and 150 water tumblers back (21.5049ms)
+✔ new tab reconstructs late driver, revised pickup, cleared pieces, and zero remaining stock (8.5473ms)
+✔ confirmed spares, changed opening count and two corrections survive a shift change (1.485ms)
+✔ row 7536. A swap alone covers the missing tumbler without moving the collection (1.8797ms)
+✔ a different plan, unconfirmed opening or out-of-range resume point cannot be used as a drill (3.6514ms)
+✔ every release in a transferable partial or flexible offer is replayed with exact original pieces (1.5769ms)
+✔ 60 becomes 59 in the fixed wait queue, with all seven losses replayable (4.5702ms)
+✔ listed order stays fixed even when a better one exists (0.3312ms)
+✔ an already infeasible booking has no newly threatening losses (0.2134ms)
+✔ zero shelf stock can protect bookings without offering a loan (1.0495ms)
+✔ one remaining set can shrink to zero, never producing a zero slip (0.2717ms)
+✔ a partially held crate can lose another piece, a fully held one cannot (0.7022ms)
+✔ request cap and shelf-only offers need no artificial reserve (0.3674ms)
+✔ independent enumeration checks unsorted pickups, ties and distinct bottlenecks (13.5481ms)
+✔ reject flexible cups, single-item loans and malformed queues (0.9214ms)
+✔ a split now must protect both withdrawals at the completion minute (2.2569ms)
+✔ waiting for the urgent job beats processing the available job first (0.2702ms)
+✔ seeded small instances match exhaustive schedules and allocations (39.3524ms)
+✔ issued sets stay out and a short final crate cannot be processed again (4.5533ms)
+✔ fixed partial cup mix cannot switch to spare large cups after a short count (1.1304ms)
+✔ a late start can push the only replacement pickup past midnight (0.4773ms)
 ✔ reordering remaining crates can avoid backup after the first short count (0.5925ms)
-✔ 100 seeded shifts each with a delayed start and a short count (29.3596ms)
-✔ the checklist distinguishes the ten-minute wait, work interval and actual release (6.8203ms)
-✔ after the school leaves only the pending group can change its pickup (4.5431ms)
-✔ a short crate stays counted exactly once in both recovery paths (1.9568ms)
-✔ one volunteer can count spares, then correct a second check without undoing the first (2.5397ms)
-✔ a time already missed cannot be rescued by creating stock (1.5724ms)
-✔ actual cup types handed over stay fixed even when another split would work (1.9794ms)
-✔ the ten-minute pause is a computed result of the same seven crates (8.0906ms)
-✔ all generated rows match a separate capacity bound and all exceptions replay (354.3379ms)
-✔ all 21 exceptions require deliberate waiting even with a perfect choice among ready crates (12.7226ms)
-✔ a published catering example with no incoming stock retains the 50-plate shortfall (12.1598ms)
-✔ independent QR reader recovers the packing list and the link without network access (188.674ms)
-✔ input limits reject oversized counts, duplicate crate IDs, invalid times and corrupt plans (0.5354ms)
-✔ the fifth check goes to a different crate for each short count (7.9131ms)
-✔ no fixed order covers 60 on line 5512, both conditional branches do (13.9451ms)
-✔ the actual desk honours all seven counts and passes on the confirmed working order (2.6218ms)
-✔ no false flexibility when both remaining checks are needed in the school example (1.8426ms)
-✔ one piece, zero spare sets and a crate with everything held back (0.5802ms)
-✔ a different fixed start can sometimes avoid all replanning (1.0478ms)
-✔ eight distinct crates and simultaneous bookings keep exact counts (33.7016ms)
-✔ complete enumeration on 160 mixed orders agrees with the prefix and desk tests (45.6252ms)
-✔ a completed pickup cannot silently return to the shelf (5.8372ms)
-✔ unresolved holds round-trip even before the opening count (2.3637ms)
-✔ reloading a paused delay preserves the options, never invents agreement (2.774ms)
-✔ a correction can be passed on while the next crate is unresolved (1.8598ms)
-✔ restoring an opening recount never confirms the original count (0.7803ms)
-✔ margin copy distinguishes late delivery from an on-time missing piece (3.0724ms)
-✔ checking tumblers first keeps 14:40 with spare plates alone (4.0184ms)
-✔ insufficient, invalid and overdue supplies cannot authorise an on-time slip (0.7709ms)
-✔ equal totals favour the printed order, duplicate and dominated mixes disappear (0.5008ms)
-✔ equal totals and swaps keep the first feasible queue encountered (0.4487ms)
-✔ seeded opening recounts match exhaustive supply and queue searches (25.495ms)
-✔ a report before work and a recount at 14:30 differ only in which work is locked (5.9404ms)
-✔ the comparison can also show no gain, enough time to reorder or unavoidable shortages (16.9329ms)
-✔ the mobile case index is reversible and every early-only case is available on the desk (15.3453ms)
-✔ an opening shortage is not attributed to an unrelated pickup (4.1846ms)
-✔ an alternative time can precede a later commitment (23.1703ms)
-✔ the last possible arrival can require changing the queue (2.6482ms)
-✔ the return dial keeps its exact set of crates when times coincide (4.3069ms)
-✔ a failed existing pickup is isolated from the proposed loan (18.0064ms)
-ℹ tests 102
+✔ 100 seeded shifts each with a delayed start and a short count (25.0974ms)
+✔ the checklist distinguishes the ten-minute wait, work interval and actual release (5.5137ms)
+✔ after the school leaves only the pending group can change its pickup (4.2874ms)
+✔ a short crate stays counted exactly once in both recovery paths (2.1403ms)
+✔ one volunteer can count spares, then correct a second check without undoing the first (1.5088ms)
+✔ a time already missed cannot be rescued by creating stock (1.3892ms)
+✔ actual cup types handed over stay fixed even when another split would work (1.4689ms)
+✔ the ten-minute pause is a computed result of the same seven crates (7.1483ms)
+✔ all generated rows match a separate capacity bound and all exceptions replay (237.3208ms)
+✔ all 21 exceptions require deliberate waiting even with a perfect choice among ready crates (12.4165ms)
+✔ a published catering example with no incoming stock retains the 50-plate shortfall (11.5258ms)
+✔ independent QR reader recovers the packing list and the link without network access (178.8089ms)
+✔ input limits reject oversized counts, duplicate crate IDs, invalid times and corrupt plans (0.4345ms)
+✔ the fifth check goes to a different crate for each short count (5.1729ms)
+✔ no fixed order covers 60 on line 5512, both conditional branches do (10.8267ms)
+✔ the actual desk honours all seven counts and passes on the confirmed working order (2.2636ms)
+✔ no false flexibility when both remaining checks are needed in the school example (0.989ms)
+✔ one piece, zero spare sets and a crate with everything held back (0.3225ms)
+✔ a different fixed start can sometimes avoid all replanning (0.4991ms)
+✔ eight distinct crates and simultaneous bookings keep exact counts (26.8113ms)
+✔ complete enumeration on 160 mixed orders agrees with the prefix and desk tests (25.0328ms)
+✔ a completed pickup cannot silently return to the shelf (3.1545ms)
+✔ unresolved holds round-trip even before the opening count (1.2683ms)
+✔ reloading a paused delay preserves the options, never invents agreement (1.8141ms)
+✔ a correction can be passed on while the next crate is unresolved (1.1144ms)
+✔ restoring an opening recount never confirms the original count (0.4457ms)
+✔ margin copy distinguishes late delivery from an on-time missing piece (1.848ms)
+✔ checking tumblers first keeps 14:40 with spare plates alone (3.0013ms)
+✔ insufficient, invalid and overdue supplies cannot authorise an on-time slip (0.6169ms)
+✔ equal totals favour the printed order, duplicate and dominated mixes disappear (0.8954ms)
+✔ equal totals and swaps keep the first feasible queue encountered (0.2167ms)
+✔ seeded opening recounts match exhaustive supply and queue searches (19.7843ms)
+✔ Takeover preserves the issued sets and separates shelf loss from future releases (2.2341ms)
+✔ One minute of recounting forces spares or explicit consent for 15:16 (0.4279ms)
+✔ Matching shelf keeps the printed order and consumes no extra stock (0.1709ms)
+✔ Reject surplus, negative, fractional or missing counts and restart before a completed line (0.2654ms)
+✔ Hold, accepted correction and repeated import replay the same stock exactly once (3.9555ms)
+✔ All 24 experiment slips preserve the common prefix and produce valid desk proposals (28.4647ms)
+✔ a report before work and a recount at 14:30 differ only in which work is locked (4.8114ms)
+✔ the comparison can also show no gain, enough time to reorder or unavoidable shortages (11.733ms)
+✔ the mobile case index is reversible and every early-only case is available on the desk (13.6514ms)
+✔ an opening shortage is not attributed to an unrelated pickup (2.6061ms)
+✔ an alternative time can precede a later commitment (17.6137ms)
+✔ the last possible arrival can require changing the queue (1.6331ms)
+✔ the return dial keeps its exact set of crates when times coincide (2.4964ms)
+✔ a failed existing pickup is isolated from the proposed loan (9.7296ms)
+ℹ tests 108
 ℹ suites 0
-ℹ pass 102
+ℹ pass 108
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1026.2807
+ℹ duration_ms 681.9459
 
-> node scripts/replay.mjs && node scripts/shift-replay.mjs && node scripts/check-reserve.mjs
+> node scripts/replay.mjs
 
 
 Bengaluru — ten-minute pause | 35 distinct orders | 0 as listed | 60 best now | latest return 14:50
@@ -200,6 +206,9 @@ Verify each release. Times are local.
 12:30 Booking 1 OUT 30 large cups
 12:24-12:36 Check S2 READY 20 small cups
 Stop on delay or mismatch. Check with the desk.
+
+> node scripts/shift-replay.mjs
+
 Two separate stress tests. No frequencies are inferred.
 {
   "late5": {
@@ -227,6 +236,9 @@ Same missing piece, by time of discovery { unchanged: 1702, either: 64, earlyOnl
 shift-replay.csv: 5764 records
 spare-options.csv: 582 records
 early-count.csv: 2882 records
+
+> node scripts/check-reserve.mjs
+
 One missing piece in any crate, all releases on schedule {
   plans: 2882,
   losses: 20174,
@@ -267,7 +279,43 @@ Synthetic shifts with full immediate offer {
   protected: 56
 }
 
+> node scripts/check-takeover.mjs
+
+Excluded empty shelves 234
+Minutes 0 { same: 1702, swap: 64, hold: 882 } of original 64 still feasible 64
+Minutes 1 { same: 1231, swap: 111, hold: 1306 } of original 64 still feasible 38
+Minutes 5 { same: 1231, swap: 111, hold: 1306 } of original 64 still feasible 38
+
+> python scripts/takeover-study.py --score
+
+sheet exact, unsafe, unnecessary holds, changed issue, wrong stock, invalid [23, 0, 0, 0, 0, 0]
+desk exact, unsafe, unnecessary holds, changed issue, wrong stock, invalid [23, 0, 0, 0, 0, 0]
+1 swap [('sheet', 1), ('desk', 1)]
+2 hold [('sheet', 1), ('desk', 1)]
+3 swap [('desk', 1), ('sheet', 1)]
+4 hold [('desk', 1), ('sheet', 1)]
+5 match [('desk', 1), ('sheet', 1)]
+6 match [('sheet', 1), ('desk', 1)]
+7 absorb [('desk', 1), ('sheet', 1)]
+8 hold [('desk', 1), ('sheet', 1)]
+9 absorb [('desk', 0), ('sheet', 1)]
+10 match [('sheet', 1), ('desk', 1)]
+11 swap [('sheet', 1), ('desk', 1)]
+12 swap [('desk', 1), ('sheet', 1)]
+13 match [('sheet', 1), ('desk', 1)]
+14 swap [('desk', 1), ('sheet', 1)]
+15 swap [('desk', 1), ('sheet', 1)]
+16 match [('sheet', 1), ('desk', 1)]
+17 absorb [('desk', 1), ('sheet', 0)]
+18 match [('desk', 1), ('sheet', 1)]
+19 absorb [('sheet', 1), ('desk', 1)]
+20 absorb [('desk', 1), ('sheet', 1)]
+21 hold [('sheet', 1), ('desk', 1)]
+22 absorb [('desk', 1), ('sheet', 1)]
+23 hold [('desk', 1), ('sheet', 1)]
+24 hold [('sheet', 1), ('desk', 1)]
+
 > node scripts/build.mjs
 
-Portable build: dist/index.html, 842271 bytes
-Portable build: dist/desk.html, 50444 bytes
+Portable build: dist/index.html, 850755 bytes
+Portable build: dist/desk.html, 56673 bytes

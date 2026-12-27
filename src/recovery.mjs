@@ -15,7 +15,16 @@ function lockPrefix(m,done,change){
   let from=r.time
   const prefix=m.events.slice(0,done)
   let note
-  if(change.kind==='delay'&&r.why==='release'){
+  if(change.kind==='shelf'){
+    if(!done||!m.events.slice(done).some(isPickup))throw Error('Use an open shift with a pickup remaining.')
+    if(!checkedInt(change.at,prefix.at(-1).time,2879))throw Error('Use the actual restart, after the last completed line.')
+    if(![change.a,change.b].every(n=>checkedInt(n,0,999999)))throw Error('Enter two whole shelf counts.')
+    if(change.a>check.a||change.b>check.b)throw Error('Surplus on shelf. Verify the copy and set unexpected pieces aside. Count only known stock.')
+    from=change.at
+    const a=change.a-check.a,b=change.b-check.b
+    prefix.push({why:'shelf',a,b,time:from,leftA:change.a,leftB:change.b})
+    note=hh(from)+' · '+(a||b?'Shelf short by '+pieces(m.p,-a,-b)+'.':'Shelf matches.')+' Counted '+pieces(m.p,change.a,change.b)+'.'
+  }else if(change.kind==='delay'&&r.why==='release'){
     const earliest=Math.max(r.start,prefix.at(-1)?.time??m.p.now)
     if(!checkedInt(change.at,earliest,Math.max(1439,earliest+90))||change.at>=2160)throw Error('Choose a valid time when the station is free.')
     from=change.at
@@ -39,7 +48,7 @@ function lockPrefix(m,done,change){
   }else throw Error('Stop for a recount. Only stock checks and unstarted crates can be recalculated here.')
   let a=0,b=0
   for(const row of prefix){a+=row.a;b+=row.b}
-  const rest=m.events.slice(prefix.length)
+  const rest=m.events.slice(change.kind==='shelf'?done:prefix.length)
   const ids=rest.filter(x=>x.why==='release').map(x=>x.id)
   const pickups=rest.filter(isPickup)
   return {prefix,from,stock:{a,b},ids,pickups,note}
@@ -154,7 +163,7 @@ export function revise(result,choice,available=undefined){
   const message=choice==='later'?namedPickup(m.p,pick.pickup)+' agreed to '+hh(pick.time)+' instead of '+hh(pick.oldTime)+'.':
     totalStock(pick.backup)?receipt(m.p,pick.backup)+' counted as extra ready stock at '+hh(from)+'.':'All pickup times kept.'
   const notes=[...(m.notes||[]),note+' '+message]
-  const c=result.change,values=c.kind==='opening'?[0,c.a,c.b]:c.kind==='delay'?[1,c.at]:c.kind==='finish'?[3,c.at,c.qty]:[2,c.qty]
+  const c=result.change,values=c.kind==='shelf'?[4,c.a,c.b,c.at]:c.kind==='opening'?[0,c.a,c.b]:c.kind==='delay'?[1,c.at]:c.kind==='finish'?[3,c.at,c.qty]:[2,c.qty]
   // Preserve the original journal format for the preferred plan and
   // deferrals. An alternative stores only the two actual counted additions.
   const decision=choice==='later'?1:pick===result.onTime?0:[pick.backup.a,pick.backup.b]
@@ -188,4 +197,22 @@ export function shiftNote(m,done,result=null){
     lines.push('Next: '+taskName(p,s.next)+' '+(s.next.why==='release'?hh(s.next.start)+'-':'')+hh(s.next.time)+' / '+receipt(p,s.next))
   }
   return lines.join('\n')
+}
+
+// This is also the plain-text decision aid used for the paired worksheet test.
+// Count only releases cleared at or before the first outstanding pickup.
+export function shelfBrief(s){
+  const p=s.original.p, due=s.pickups[0]
+  if(!due||s.change.kind!=='shelf')throw Error('Choose a shelf check with a pickup remaining.')
+  const safe=s.onTime&&!totalStock(s.onTime.backup)
+  const printed=runQueue({now:s.from,jobs:p.jobs},s.ids)
+  const totals=steps=>steps.reduce((stock,r)=>r.time<=due.time?{a:stock.a+r.a,b:stock.b+r.b}:stock,s.stock)
+  const before=totals(printed), sequence=safe?s.onTime.steps:printed
+  const label=steps=>steps.map(r=>tag(p,r.id)).join(' → ')
+  const counts=v=>pieces(p,v.a,v.b)
+  const same=label(printed)===label(sequence)
+  return [safe?same?'Keep the order':'Change the order':'Hold the pickup',
+    'Printed order at '+hh(due.time)+' · '+counts(before),
+    safe&&!same?'Revised order at '+hh(due.time)+' · '+counts(totals(sequence)):'',
+    safe?'From '+hh(s.from)+' · '+label(sequence):'Do not proceed without an agreed fix.'].filter(Boolean)
 }

@@ -163,6 +163,8 @@ The desk assumes the additional pieces are counted and ready at the restart. It 
 
 ### Passing on the shift
 
+[Shift Takeover](Takeover.md) compares a physical count to the saved balance between checks. A shortfall is a separate ledger entry. Unexplained surplus is outside the plan. The restarted queue uses the time after the recount. Before resuming, confirm the prior copy has been retired and no crate is in progress.
+
 A saved planner file describes a choice still under consideration. A [shift file](../src/checkpoint.mjs) carries a particular checklist, the number of completed steps and its agreed changes. A receiving browser reconstructs the schedule from the original inputs, replays the changes, compares the resulting rows and asks the person on duty to verify the handover. Earlier verified lines cannot be unchecked from that copy.
 
 If supported, the browser saves this same information in the current history entry. After a reload, [the restored view](restored.jpg) requires a person to confirm the copy. A pending delay or recount stays on hold and proposed actions still require confirmation. Typed form values that were never checked must be entered again. A pickup correction is separate from undoing a routine count. The pieces can only be restored after the volunteer confirms they never left. See the [restoration and correction tests](../test/restore.test.mjs).

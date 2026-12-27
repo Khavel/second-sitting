@@ -46,7 +46,7 @@ for(const [file,page] of [['index.html',html],['desk.html',desk.replace('__SEED_
   const scripts=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   if(scripts.length!==1)throw Error('Expected one script in '+file)
   new Script(scripts[0][1],{filename:file})
-  if(Buffer.byteLength(page)>(file==='desk.html'?58000:844000))throw Error('Page exceeds size budget')
+  if(Buffer.byteLength(page)>(file==='desk.html'?64000:855000))throw Error('Page exceeds size budget')
   await writeFile(new URL(file,out),page)
   console.log('Portable build: dist/'+file+', '+Buffer.byteLength(page)+' bytes')
 }

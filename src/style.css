@@ -371,3 +371,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 .tab,.link,.primary,.panel-action{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.own-counts{display:none}body{background:white;font-size:12pt}.gingham,header nav,.under,.art,.choices,.notebook,.dial,footer,button.link,.seg{display:none}header,.page{width:100%}.intro{min-height:0}.workbench{display:block}.ticket{background:white!important;color:var(--ink);box-shadow:none;padding:15px 0}.ticket h2,.ticket p,.stamp{color:inherit}.counter{box-shadow:none}.box{color:#222}h1{font-size:31px}#brief{width:auto}.risk{padding:15px}}
+
+.take{width:100%;display:flex;align-items:center;text-align:left;gap:12px 22px;flex-wrap:wrap;margin:22px 0 0;padding:16px 21px;border-radius:14px;background:#13244b;color:#fffdf5;border:0}
+.take span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffdf71}
+.take strong{flex:auto;font-weight:600}.take b{color:#ffdf71}.take:hover b{text-decoration:underline}
+@media print{.take{display:none}}

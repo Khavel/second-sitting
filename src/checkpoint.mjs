@@ -38,12 +38,14 @@ export function trialShift(code){
 const recordLines=m=>m.events.map(r=>[
   r.why[0],r.id??-1,r.start??-1,r.time,r.a,r.b,r.was??-1])
 function unpackChange(v){
-  if(!Array.isArray(v)||![0,1,2,3].includes(v[0]))throw Error('Check the recorded change.')
+  if(!Array.isArray(v)||![0,1,2,3,4].includes(v[0]))throw Error('Check the recorded change.')
   const [kind,n,b]=v
+  if(kind===4)return {kind:'shelf',a:n,b,at:v[3]}
   return kind===0?{kind:'opening',a:n,b}:kind===1?{kind:'delay',at:n}:kind===3?{kind:'finish',at:n,qty:b}:{kind:'count',qty:n}
 }
 function recordHold(c){
   if(c===true)return []
+  if(c.kind==='shelf')return [4,c.a,c.b,c.at]
   if(c.kind==='opening')return [0,c.a,c.b]
   if(c.kind==='delay')return [1,c.at]
   if(c.kind==='finish')return [3,c.at,c.qty]
@@ -65,7 +67,7 @@ export function receiveShift(code){
   const [v,key,demo,log,done,,draft]=JSON.parse(atob(code.replaceAll('-','+').replaceAll('_','/')))
   const trial=typeof demo==='string'
   guard([1,2].includes(v)&&(trial||[0,1].includes(demo))&&Array.isArray(log)&&log.length<=12)
-  if(trial)guard(trialShift(demo).manifest.key===key)
+  if(trial)guard(trialShift(demo==='takeover'?'trial.2433.short1':demo).manifest.key===key)
   else if(demo)guard(key===drillToken()||key===drillToken('swap')||key===drillToken('spares'))
   let m=unpackDesk(key)
   for(const [position,values,decision] of log){

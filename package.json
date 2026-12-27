@@ -12,6 +12,7 @@
     "benchmark": "node scripts/benchmark.mjs",
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
+    "takeover": "node scripts/check-takeover.mjs",
     "combined": "node scripts/check-combined.mjs",
     "replay": "node scripts/replay.mjs && node scripts/shift-replay.mjs && node scripts/check-reserve.mjs",
     "check:skill": "node scripts/check-skill.mjs",
