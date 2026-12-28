@@ -66,6 +66,7 @@ export function checkRegister(rows){
   return {issues,plan,listed:cap(inspect(plan).max),offer:cap(best.max),order:best.pick.ids.map(i=>i+1)}
 }
 
+import {tag} from './model.mjs'
 export const heldExample=`Row,Time,Plates,Tumblers,Sets,Held,Minutes
 Ready,13:00,118,85,52,,
 Pickup1,14:24,187,151,,,
@@ -113,11 +114,17 @@ export function openRegister(show,commit,challenge=false){
     <div role="status" id="regResult" class="regTry"></div>
     <div id="regTable" role="group" aria-label="Editable register">
     <div class="regLine regHead">${fields.map(f=>'<b>'+f+'</b>').join('')}</div></div>
-    <p class="small">Cell references use the column order shown here. Only you can spot a plausible wrong count or an omitted final row.</p>
+    <p class="small">Cell addresses use the columns shown. Match each C row to its desk label (P for plates, T for tumblers). Check for omissions.</p>
     <label class="attest"><input id="regConfirm" type="checkbox">I verified all rows, counts and times against the source.</label>
     <button class="solid" id="regUse" disabled>Open checked plan →</button>`
     const table=el('regTable'),result=el('regResult'),confirm=el('regConfirm'),use=el('regUse')
     let plan,timer
+    function verified(){
+      use.disabled=!plan||!confirm.checked
+      result.classList.toggle('regVerified',!use.disabled)
+      const label=result.querySelector('small')
+      if(label)label.textContent=use.disabled?'Unverified estimate · Check the source':'Source checked'
+    }
     function update(){
       plan=null;use.disabled=true;confirm.checked=false
       const checked=checkRegister(rows)
@@ -136,11 +143,11 @@ export function openRegister(show,commit,challenge=false){
         const say=x=>x===null?'Booking short':x+' sets now'
         const delta=revisit(original,checked)
         const changed=delta&&(delta.before!==delta.after||delta.same!==delta.after)
-        result.innerHTML='<b>'+(changed?'After correction · '+say(checked.offer):say(checked.listed)+' in row order → '+say(checked.offer)+' with planning')+'</b>'+
+        result.innerHTML='<small>Unverified estimate · Check the source</small><b>'+(changed?'After correction · '+say(checked.offer):say(checked.listed)+' in row order → '+say(checked.offer)+' with planning')+'</b>'+
           (changed?'<div>First estimate: '+delta.before+'. With the corrected counts, the original queue '+(delta.same===null?'misses a booking.':'allows '+delta.same+'.')+'</div>':'')+
-          '<div>'+plan.orders.length+(plan.orders.length===1?' pickup':' pickups')+' · '+plan.jobs.length+(plan.jobs.length===1?' crate':' crates')+(checked.order.length&&checked.offer!==null?' · '+checked.order.map(n=>'C'+n).join(' → '):'')+'</div>'
+          (checked.order.length&&checked.offer!==null?'<div class="regMap">Register / desk · '+checked.order.map(n=>'C'+n+'/'+tag(plan,n-1)).join(' → ')+'</div>':'')
       }
-      confirm.disabled=!plan
+      confirm.disabled=!plan;verified()
     }
     rows.forEach((row,i)=>{
       const line=document.createElement('div');line.className='regLine'
@@ -151,13 +158,13 @@ export function openRegister(show,commit,challenge=false){
         if(c>=2)input.inputMode='numeric'
         input.oninput=()=>{
           row[c]=input.value.trim();confirm.checked=false;confirm.disabled=true;use.disabled=true;plan=null
-          clearTimeout(timer);result.textContent='Checking…';timer=setTimeout(update,160)
+          clearTimeout(timer);result.textContent='Checking…';verified();timer=setTimeout(update,160)
         }
         label.append(input);line.append(label)
       })
       table.append(line)
     })
-    confirm.onchange=()=>{use.disabled=!plan||!confirm.checked}
+    confirm.onchange=verified
     use.onclick=()=>{if(plan&&confirm.checked)commit(plan)}
     el('regBack').onclick=()=>{clearTimeout(timer);review.hidden=true;start.hidden=false;paste.focus()}
     update();review.closest('dialog').scrollTop=0

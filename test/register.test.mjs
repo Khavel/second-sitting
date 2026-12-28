@@ -51,5 +51,5 @@ test('clerk correction reprices the old queue separately from replanning',async(
 })
 test('the frozen study validator and solver adapter are unchanged',()=>{
   const get=(p,end)=>readFileSync(new URL(p,import.meta.url),'utf8').split(end)[0].trim()
-  assert.equal(get('../src/register.mjs','export const heldExample'),get('../study/import/frozen-register.mjs','export function openRegister'))
+  assert.equal(get('../src/register.mjs','import {tag}'),get('../study/import/frozen-register.mjs','export function openRegister'))
 })

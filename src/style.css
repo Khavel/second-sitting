@@ -422,3 +422,13 @@ dialog.wide:has(.register){max-width:min(860px,100% - 24px)}
 #regHeld{color:var(--blue);text-decoration:underline;text-align:left}
 .register textarea[hidden]{display:none}
 @media(max-width:710px){.regLine{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:10px 0}.regHead{display:none}.regLine label{font-size:11px}.regLine label:first-child{grid-column:span 2}.regLine input{height:44px;padding:4px}.regTry b{font-size:19px}}
+
+#regResult:not(.regBad):not(.regVerified){color:var(--navy);background:#edf1fc;border-color:var(--blue)}
+#regResult small{display:block;font-weight:800;margin-bottom:4px}
+.regMap{font-size:13px;font-weight:700}
+@media(max-width:710px) and (min-height:620px){
+#regResult:not(.regBad){position:sticky;top:70px;z-index:1;padding:8px 10px;box-shadow:0 3px 4px #17254a15;font-size:13px}
+#regResult b{font-size:16px;margin:0}
+.regMap{font-size:12px}
+.regLine input{scroll-margin-block:235px 30px}
+}

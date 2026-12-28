@@ -422,5 +422,5 @@ case,raw,originalQueue,repairedSameQueue,replanned
 
 > node scripts/build.mjs
 
-Portable build: dist/index.html, 877662 bytes
+Portable build: dist/index.html, 878326 bytes
 Portable build: dist/desk.html, 61702 bytes
