@@ -1,4 +1,5 @@
 """Scan My Shift. Return only reviewed-shape draft fields. No raw image or prompt logging."""
+from itertools import permutations
 import base64
 import json
 import os
@@ -88,24 +89,105 @@ def scan(client, data):
         raise ValueError()
     return clean(''.join(x.get('text','') for x in r['output']['message']['content'])),r['usage']
 
+def numeric_sheet(data):
+    """Only numeric register inputs and a permutation. Never accept a claimed answer."""
+    def require(ok):
+        if not ok:
+            raise ValueError()
+    def number(x, low=0, high=9999):
+        require(type(x) is int and low <= x <= high)
+    def array(x, low, high):
+        require(type(x) is list and low <= len(x) <= high)
+    array(data,7,7)
+    now,a,b,request,orders,jobs,ids=data
+    number(now,0,1439)
+    number(a)
+    number(b)
+    number(request,1)
+    array(orders,1,3)
+    for row in orders:
+        array(row,3,3)
+        t,p,q=row
+        number(t,now,1439)
+        number(p)
+        number(q)
+        require(p+q>0)
+    array(jobs,0,8)
+    for row in jobs:
+        array(row,5,5)
+        k,n,held,t,d=row
+        number(k,0,1)
+        number(n,1)
+        number(held,0,n)
+        number(t,now,1439)
+        number(d,1,90)
+    array(ids,len(jobs),len(jobs))
+    for i in ids:
+        number(i,0,len(jobs)-1)
+    require(len(set(ids))==len(ids))
+    return data
+
+def verify(data):
+    """Count pieces available at each deadline independently of the JS event ledger."""
+    now,a,b,request,orders,jobs,ids=numeric_sheet(data)
+    deadlines=[]
+    for t in sorted({row[0] for row in orders}):
+        deadlines.append((t,a-sum(p for at,p,q in orders if at<=t),
+                            b-sum(q for at,p,q in orders if at<=t)))
+    def capacity(seq):
+        limit=min(a,b,request)
+        for t,p,q in deadlines:
+            clock=now
+            for i in seq:
+                kind,n,held,arrival,duration=jobs[i]
+                clock=max(clock,arrival)+duration
+                if clock>t:
+                    break
+                if kind==0:
+                    p+=n-held
+                else:
+                    q+=n-held
+            limit=min(limit,p,q)
+        return max(-1,limit)
+    best=-1
+    count=0
+    for seq in permutations(range(len(jobs))):
+        best=max(best,capacity(seq))
+        count+=1
+    return [capacity(ids),best,count]
+
 def handler(event, context):
     def reply(status, body):
         return {'statusCode':status,'headers':{'content-type':'application/json','cache-control':'no-store'},
                 'body':json.dumps(body,separators=(',',':'))}
     req=event.get('requestContext',{}).get('http',{})
     headers=event.get('headers') or {}
-    if req.get('method')!='POST' or event.get('rawPath')!='/scan' or headers.get('origin')!=os.environ['ORIGIN']:
+    path=event.get('rawPath')
+    if req.get('method')!='POST' or path not in ('/scan','/verify') or headers.get('origin')!=os.environ['ORIGIN']:
         return reply(403,{})
-    if headers.get('content-type')!='image/jpeg' or headers.get('x-shift-consent')!='review' or not event.get('isBase64Encoded'):
+    if path=='/verify':
+        if headers.get('content-type')!='application/json' or headers.get('x-shift-consent')!='verify':
+            return reply(415,{})
+        try:
+            raw=event['body']
+            if type(raw) is not str or len(raw)>2048:
+                return reply(413,{})
+            data=numeric_sheet(json.loads(base64.b64decode(raw,validate=True) if event.get('isBase64Encoded') else raw))
+        except (ValueError,TypeError,KeyError,RecursionError):
+            return reply(400,{})
+    elif headers.get('content-type')!='image/jpeg' or headers.get('x-shift-consent')!='review' or not event.get('isBase64Encoded'):
         return reply(415,{})
     try:
-        if len(event['body'])>1070000:
-            return reply(413,{})
-        data=base64.b64decode(event['body'],validate=True)
-        if not jpeg_ok(data):
-            return reply(400,{})
+        if path=='/scan':
+            if len(event['body'])>1070000:
+                return reply(413,{})
+            data=base64.b64decode(event['body'],validate=True)
+            if not jpeg_ok(data):
+                return reply(400,{})
         cfg=Config(connect_timeout=3, read_timeout=22, retries={'total_max_attempts':1})
         reserve(boto3.client('dynamodb',config=cfg),req['sourceIp'],int(time.time()))
+        if path=='/verify':
+            return reply(200,verify(data))
         draft,_=scan(boto3.client('bedrock-runtime',config=cfg),data)
         return reply(200,draft)
     except ClientError as err:

@@ -19,7 +19,7 @@ The planner and desk share validation, scheduling and stock calculations. The de
 
 ### Why the route matters
 
-A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 61,702 bytes and the planner is 878,326 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
+A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 61,702 bytes and the planner is 880,184 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
 
 The planner includes a filter index, the [early-count comparison](../src/timing.mjs) and the [search for flexible plans](../src/reserve.mjs). These stay on the planner side of the route. For a simulation it passes only a line number and type of incident in the fragment, for example [line 5403 on localhost](http://127.0.0.1:3201/desk#trial.5403.short1). The small page recovers the six numbers, recomputes the original accepted order and replays the incident itself. The build compares these inputs against every row of the study. For a volunteer's own plan, the fragment carries the necessary counts and times. The user must verify them before acting.
 
@@ -35,11 +35,11 @@ I built the [application source](../src/) locally and put only `dist/index.html`
 | `/desk/` | `/desk.html` | 200 |
 | `/<*>` | `/index.html` | 404-200 |
 
-The spreadsheet import release uses the same manual ZIP workflow on main. The table gives the expected responses for each public path. The fragment in [the new desk exercise](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) stays on the device. The desk also accepts the existing handover links and checks the recorded lines before applying a new shelf count.
+The register and AWS verification release uses the same manual ZIP workflow on main. On 28 December 2026 I fetched each of these five paths and compared the uncompressed bytes with the build. The optional [queue check](../scan/README.md) runs separately in Stockholm. I checked the live register against all 5,040 orders. The shared counter increased by one. The deployed CloudFormation template changed only the function code. The fragment in [the new desk exercise](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) stays on the device. The desk also accepts the existing handover links and checks the recorded lines before applying a new shelf count.
 
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `/` | 866,411 | `6baf3f3bc95a21e4c60e639f635cf426794902df247adc2fac23ea498dbcd05d` |
+| `/`, `/index.html` | 880,184 | `98ab907765a8839f12462df005abea667e3065bf453c424fcb23e0d6e347850b` |
 | `/desk`, `/desk/`, `/desk.html` | 61,702 | `9d68d99667b0c87b3ab001df195efd33f12a54b5815bae5c31cc4c2bf63dae78` |
 
 [Compare both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room) on the same standalone route. The phone enumerates 5,040 orders, previews the trade-off and replays the chosen order from the handover file. No inventory or model endpoint is required.

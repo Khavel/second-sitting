@@ -67,6 +67,21 @@ export function checkRegister(rows){
 }
 
 import {tag} from './model.mjs'
+import {scanEndpoint} from './scan.mjs'
+
+export function queueNumbers({plan:p,order}){
+  return [p.now,p.a,p.b,p.qty,p.orders.map(o=>[o.time,o.a,o.b]),
+    p.jobs.map(j=>[j.type==='a'?0:1,j.qty,j.held,j.at,j.mins]),order.map(i=>i-1)]
+}
+export async function compareQueue(checked,send=fetch){
+  const res=await send(scanEndpoint.replace(/scan$/,'verify'),{method:'POST',credentials:'omit',
+    referrerPolicy:'no-referrer',redirect:'error',headers:{'content-type':'application/json','x-shift-consent':'verify'},
+    body:JSON.stringify(queueNumbers(checked)),signal:AbortSignal.timeout(12000)})
+  if(!res.ok)throw Error('Unavailable')
+  const data=await res.json(),total=checked.order.reduce((n,_,i)=>n*(i+1),1)
+  if(!Array.isArray(data)||data.length!==3||!data.every(Number.isInteger))throw Error('Invalid response')
+  return data[2]===total&&data[0]===(checked.offer??-1)&&data[0]===data[1]?total:0
+}
 export const heldExample=`Row,Time,Plates,Tumblers,Sets,Held,Minutes
 Ready,13:00,118,85,52,,
 Pickup1,14:24,187,151,,,
@@ -88,7 +103,7 @@ export function openRegister(show,commit,challenge=false){
   show('Import a register',`<section class="register">
     <div id="regStart">
     <h3>Bring the counts you already have.</h3>
-    <p>Copy seven columns from Excel or Google Sheets, including the header. Everything stays on this device.</p>
+    <p>Copy seven columns from Excel or Google Sheets, including the header. Import runs on this device. An optional AWS check sends numbers only when requested.</p>
     <label for="regPaste">Paste cells or open a CSV or TSV file</label>
     <textarea id="regPaste" spellcheck="false" maxlength="32001" rows="5" wrap="off" placeholder="${registerExample.split('\n').slice(0,4).join('\n')}"></textarea>
     <div class="actions"><button class="solid" id="regCheck">Check pasted rows</button><button class="outline" id="regOpen">Open file</button><input type="file" id="regFile" accept=".csv,.tsv" hidden></div>
@@ -115,17 +130,22 @@ export function openRegister(show,commit,challenge=false){
     <div id="regTable" role="group" aria-label="Editable register">
     <div class="regLine regHead">${fields.map(f=>'<b>'+f+'</b>').join('')}</div></div>
     <p class="small">Cell addresses use the columns shown. Match each C row to its desk label (P for plates, T for tumblers). Check for omissions.</p>
+    <div id="regCross" hidden><button class="outline" id="regAWS">Check this queue on AWS</button>
+    <p class="small" role="status" id="regAnswer"></p></div>
     <label class="attest"><input id="regConfirm" type="checkbox">I verified all rows, counts and times against the source.</label>
     <button class="solid" id="regUse" disabled>Open checked plan →</button>`
     const table=el('regTable'),result=el('regResult'),confirm=el('regConfirm'),use=el('regUse')
-    let plan,timer
+    const cross=el('regCross'),check=el('regAWS'),answer=el('regAnswer')
+    const resetCheck=()=>{version++;cross.hidden=true;check.onclick=null}
+    let plan,timer,blocked=false
     function verified(){
-      use.disabled=!plan||!confirm.checked
+      use.disabled=blocked||!plan||!confirm.checked
       result.classList.toggle('regVerified',!use.disabled)
       const label=result.querySelector('small')
       if(label)label.textContent=use.disabled?'Unverified estimate · Check the source':'Source checked'
     }
     function update(){
+      resetCheck();blocked=false
       plan=null;use.disabled=true;confirm.checked=false
       const checked=checkRegister(rows)
       table.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))
@@ -140,6 +160,26 @@ export function openRegister(show,commit,challenge=false){
         }
       }else{
         plan=checked.plan
+        if(location.origin==='https://main.d1y5r7za0sxewu.amplifyapp.com'){
+          cross.hidden=false;check.disabled=false
+          answer.textContent='Optional. Send only counts, times, item types and queue positions to Stockholm for an independent calculation. No file or AI. Limited checks.'
+          check.onclick=async()=>{
+            const id=++version
+            check.disabled=true;blocked=true;confirm.disabled=true;verified()
+            answer.textContent='Checking every queue…'
+            try{
+              const n=await compareQueue(checked)
+              if(id!==version||!answer.isConnected)return
+              blocked=!n
+              answer.textContent=n?'AWS agrees · '+(checked.offer===null?'Booking short':checked.offer+' sets now')+' · '+n.toLocaleString('en-US')+' orders checked. Verify the source separately.':'Results differ. Stop and review the source before opening this plan.'
+            }catch{
+              if(id!==version||!answer.isConnected)return
+              blocked=false;check.disabled=false
+              answer.textContent='AWS check unavailable. Local estimate only. Verify the source before continuing.'
+            }
+            confirm.disabled=blocked;verified()
+          }
+        }
         const say=x=>x===null?'Booking short':x+' sets now'
         const delta=revisit(original,checked)
         const changed=delta&&(delta.before!==delta.after||delta.same!==delta.after)
@@ -157,7 +197,7 @@ export function openRegister(show,commit,challenge=false){
         input.setAttribute('aria-label',String.fromCharCode(65+c)+(i+2)+' '+fields[c])
         if(c>=2)input.inputMode='numeric'
         input.oninput=()=>{
-          row[c]=input.value.trim();confirm.checked=false;confirm.disabled=true;use.disabled=true;plan=null
+          resetCheck();row[c]=input.value.trim();confirm.checked=false;confirm.disabled=true;use.disabled=true;plan=null
           clearTimeout(timer);result.textContent='Checking…';verified();timer=setTimeout(update,160)
         }
         label.append(input);line.append(label)
@@ -165,8 +205,8 @@ export function openRegister(show,commit,challenge=false){
       table.append(line)
     })
     confirm.onchange=verified
-    use.onclick=()=>{if(plan&&confirm.checked)commit(plan)}
-    el('regBack').onclick=()=>{clearTimeout(timer);review.hidden=true;start.hidden=false;paste.focus()}
+    use.onclick=()=>{if(plan&&!blocked&&confirm.checked)commit(plan)}
+    el('regBack').onclick=()=>{resetCheck();clearTimeout(timer);review.hidden=true;start.hidden=false;paste.focus()}
     update();review.closest('dialog').scrollTop=0
     const focus=table.querySelector('[aria-invalid]')||(sample==='held'?table.querySelector('[aria-label="F7 Held"]'):el('regBack'))
     focus.focus({preventScroll:true})
