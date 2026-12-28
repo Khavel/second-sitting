@@ -1,0 +1,4 @@
+{"packet":"N","case":1,"id":4,"changes":"D2=106","result":[{"order":"6524137","offer":40,"plates":212,"tumblers":199,"finishes":[28,42,56,69,87,102,119]}]}
+{"packet":"N","case":1,"id":4,"changes":"D2=106","result":[{"order":"6514237","offer":46,"plates":212,"tumblers":231,"finishes":[28,42,60,73,87,102,119]}]}
+{"packet":"N","case":2,"id":5,"changes":"-","result":[{"order":"4762135","offer":37,"plates":219,"tumblers":211,"finishes":[19,34,50,66,81,97,111]}]}
+{"packet":"N","case":3,"id":10,"changes":"-","result":[{"order":"7143256","offer":43,"plates":206,"tumblers":225,"finishes":[18,34,51,66,86,104,116]}]}

@@ -1,0 +1,2 @@
+{"packet":"K","case":1,"id":1,"changes":"D3=157","result":[{"order":"7612345","offer":13,"plates":265,"tumblers":170,"finishes":[37,57,76,93,113,128,147]},{"order":"7162345","offer":13,"plates":265,"tumblers":170,"finishes":[37,56,76,93,113,128,147]}]}
+{"packet":"K","case":2,"id":6,"changes":"G5=14","result":[{"order":"5672413","offer":45,"plates":244,"tumblers":267,"finishes":[15,27,38,52,67,83,100]}]}

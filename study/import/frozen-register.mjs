@@ -1,0 +1,156 @@
+import {parseClock,validatePlan} from './model.mjs'
+import {solve,inspect} from './solver.mjs'
+
+export const registerExample=`Row,Time,Plates,Tumblers,Sets,Held,Minutes
+Ready,14:00,120,120,60,,
+Pickup1,15:30,180,180,,,
+C1,14:00,60,0,,0,20
+C2,14:00,60,0,,0,20
+C3,14:00,60,0,,0,20
+C4,14:50,0,60,,0,20
+C5,14:50,0,60,,0,20
+C6,14:50,0,60,,0,20
+C7,14:00,60,0,,0,20`
+const fields=registerExample.split('\n')[0].split(',')
+export function readRegister(text){
+  if(typeof text!=='string'||text.length>32000)throw Error('Use a UTF-8 register under 32 kB.')
+  const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n')
+  const delim=['\t',',',';'].find(c=>lines[0].includes(c))
+  if(!delim||lines.length<3||lines.length>13)throw Error('Include the header, Ready, 1–3 pickups and up to 8 crate rows.')
+  // The supported cells are single scalar values. No embedded separators or multiline strings.
+  const table=lines.map((line,i)=>{
+    const row=line.split(delim).map(s=>s.trim().replace(/^"([^"]*)"$/,'$1').trim())
+    if(row.length!==7||row.some(v=>v.includes('"')||v.length>48))throw Error('Line '+(i+1)+' needs seven short cells. Include empty columns. Remove embedded quotes or separators.')
+    return row
+  })
+  const head=table.shift().map(x=>x.toLowerCase())
+  const map=fields.map(x=>head.indexOf(x.toLowerCase()))
+  if(map.includes(-1))throw Error('Use each header once. '+fields.join(' · '))
+  return table.map(row=>map.map(i=>row[i]))
+}
+export function checkRegister(rows){
+  const issues=[],orders=[],jobs=[]
+  const fail=(r,c,msg)=>issues.push({r,c,msg: String.fromCharCode(65+c)+(r+2)+' · '+msg})
+  let now,a,b,qty
+  for(const [i,row] of rows.entries()){
+    const [id,clock]=row
+    const pickup=i>0&&/^pickup/i.test(id)
+    const expected=!i?'Ready':pickup||i===1?'Pickup'+(orders.length+1):'C'+(jobs.length+1)
+    if(id.toLowerCase()!==expected.toLowerCase())fail(i,0,'Expected '+expected+'. Check for a missing or repeated row.')
+    if(pickup&&(jobs.length||orders.length>=3))fail(i,0,'Put up to three pickups before the crates.')
+    if(i&&!pickup&&jobs.length>=8)fail(i,0,'Use up to eight crates.')
+    const time=parseClock(clock.padStart(5,'0'))
+    if(!/^\d{1,2}:\d\d$/.test(clock)||!Number.isInteger(time)||time<now)fail(i,1,'Use HH:MM on the same day, at or after the request.')
+    const num=(c,min=0,max=9999)=>{
+      const s=row[c],n=Number(s)
+      if(!/^\d+$/.test(s)||n<min||n>max){fail(i,c,'Enter '+fields[c].toLowerCase()+' as a whole number from '+min+' to '+max+'.');return NaN}
+      return n
+    }
+    const empty=(...cols)=>cols.forEach(c=>{if(row[c]!=='')fail(i,c,'Leave '+fields[c]+' empty here.')})
+    const p=num(2),t=num(3)
+    if(!i){now=time;a=p;b=t;qty=num(4,1);empty(5,6)}
+    else if(pickup){
+      if(p+t===0)fail(i,2,'A pickup needs at least one piece.')
+      orders.push({time,a:p,b:t});empty(4,5,6)
+    }else{
+      empty(4)
+      if(Number.isFinite(p+t)&&!!p===!!t)fail(i,3,'Use one type per crate. Enter zero for the other.')
+      const held=num(5)
+      if(held>p+t)fail(i,5,'Held exceeds the number of pieces.')
+      jobs.push({type:p?'a':'b',qty:p+t,held,at:time,mins:num(6,1,90)})
+    }
+  }
+  if(issues.length)return {issues}
+  const plan=validatePlan({v:1,kind:'sets',now,a,b,qty,need:'pair',orders,jobs})
+  const best=solve(plan),cap=x=>x<0?null:Math.min(qty,x)
+  return {issues,plan,listed:cap(inspect(plan).max),offer:cap(best.max),order:best.pick.ids.map(i=>i+1)}
+}
+
+export function openRegister(show,commit){
+  const el=id=>document.getElementById(id)
+  show('Import a register',`<section class="register">
+    <div id="regStart">
+    <h3>Bring the counts you already have.</h3>
+    <p>Copy seven columns from Excel or Google Sheets, including the header. Everything stays on this device.</p>
+    <label for="regPaste">Paste cells or open a CSV or TSV file</label>
+    <textarea id="regPaste" spellcheck="false" maxlength="32001" rows="5" wrap="off" placeholder="${registerExample.split('\n').slice(0,4).join('\n')}"></textarea>
+    <div class="actions"><button class="solid" id="regCheck">Check pasted rows</button><button class="outline" id="regOpen">Open file</button><input type="file" id="regFile" accept=".csv,.tsv" hidden></div>
+    <p id="regError" class="problem" role="alert" hidden></p>
+    <div class="regTry"><b>Can the school take all 60?</b><p>The booking slip says 181 tumblers. One cell went missing when the register was copied.</p>
+    <button class="outline" id="regSample">Try a damaged register</button></div>
+    <details><summary>Format and example rows</summary>
+    <p>Use the header below in any order. Start with Ready and the new request in Sets. Add Pickup1 through Pickup3 as needed, then C1 through C8 in queue order. Each crate has one type. Enter 0 for the other and for none held. Leave unused cells blank. Times use a single day and 24-hour HH:MM. Paste values only. Use UTF-8 below 32 kB.</p><pre></pre></details>
+    <a download="Register.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(registerExample)}">Download the school template</a>
+    </div><div id="regReview" hidden></div></section>`,true)
+  const start=el('regStart'),review=el('regReview'),error=el('regError'),paste=el('regPaste'),file=el('regFile')
+  start.querySelector('pre').textContent=registerExample
+  let version=0
+  function problem(msg){error.hidden=false;error.textContent=msg}
+  function load(text,sample=false){
+    version++
+    let rows
+    try{rows=readRegister(text)}catch(e){problem(e.message);return}
+    error.hidden=true;start.hidden=true;review.hidden=false
+    review.innerHTML=`<div class="regTop"><b>${sample?'Practice · Booking slip says 181 tumblers':'Review every row against your source'}</b><button class="link" id="regBack">Change source</button></div>
+    <div role="status" id="regResult" class="regTry"></div>
+    <div id="regTable" role="group" aria-label="Editable register">
+    <div class="regLine regHead">${fields.map(f=>'<b>'+f+'</b>').join('')}</div></div>
+    <p class="small">Cell references use the column order shown here. Only you can spot a plausible wrong count or an omitted final row.</p>
+    <label class="attest"><input id="regConfirm" type="checkbox">I verified all rows, counts and times against the source.</label>
+    <button class="solid" id="regUse" disabled>Open checked plan →</button>`
+    const table=el('regTable'),result=el('regResult'),confirm=el('regConfirm'),use=el('regUse')
+    let plan,timer
+    function update(){
+      plan=null;use.disabled=true;confirm.checked=false
+      const checked=checkRegister(rows)
+      table.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))
+      result.classList.toggle('regBad',!!checked.issues.length)
+      if(checked.issues.length){
+        result.innerHTML='<b>Check '+checked.issues.length+(checked.issues.length===1?' cell':' cells')+'</b>'
+        for(const issue of checked.issues){
+          const field=table.querySelectorAll('input')[issue.r*7+issue.c]
+          field.setAttribute('aria-invalid','true')
+          const button=document.createElement('button')
+          button.className='link';button.textContent=issue.msg;button.onclick=()=>field.focus();result.append(button)
+        }
+      }else{
+        plan=checked.plan
+        const say=x=>x===null?'Booking short':x+' sets now'
+        result.innerHTML='<b>'+say(checked.listed)+' in row order → '+say(checked.offer)+' with planning</b><div>'+plan.orders.length+' pickup(s) · '+plan.jobs.length+' crates'+(checked.order.length&&checked.offer!==null?' · '+checked.order.map(n=>'C'+n).join(' → '):'')+'</div>'
+      }
+      confirm.disabled=!plan
+    }
+    rows.forEach((row,i)=>{
+      const line=document.createElement('div');line.className='regLine'
+      row.forEach((v,c)=>{
+        const label=document.createElement('label'),input=document.createElement('input')
+        label.textContent=fields[c];input.value=v;input.maxLength=48
+        input.setAttribute('aria-label',String.fromCharCode(65+c)+(i+2)+' '+fields[c])
+        if(c>=2)input.inputMode='numeric'
+        input.oninput=()=>{
+          row[c]=input.value.trim();confirm.checked=false;confirm.disabled=true;use.disabled=true;plan=null
+          clearTimeout(timer);result.textContent='Checking…';timer=setTimeout(update,160)
+        }
+        label.append(input);line.append(label)
+      })
+      table.append(line)
+    })
+    confirm.onchange=()=>{use.disabled=!plan||!confirm.checked}
+    use.onclick=()=>{if(plan&&confirm.checked)commit(plan)}
+    el('regBack').onclick=()=>{clearTimeout(timer);review.hidden=true;start.hidden=false;paste.focus()}
+    update();review.closest('dialog').scrollTop=0
+    const focus=table.querySelector('[aria-invalid]')||el('regBack')
+    focus.focus({preventScroll:true})
+  }
+  el('regSample').onclick=()=>load(registerExample.replace('180,180','180,'),true)
+  el('regCheck').onclick=()=>load(paste.value)
+  el('regOpen').onclick=()=>file.click()
+  paste.oninput=()=>{version++;error.hidden=true}
+  file.onchange=async()=>{
+    const f=file.files[0];file.value=''
+    if(!f)return
+    const id=++version
+    if(f.size>32000||!/[.](csv|tsv)$/i.test(f.name))return problem('Use CSV or TSV under 32 kB, or paste the cells.')
+    try{const text=await f.text();if(id===version&&file.isConnected){paste.value=text;load(text)}}catch{if(id===version)problem('Cannot read this file. Paste the cells instead.')}
+  }
+}

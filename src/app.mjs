@@ -13,8 +13,12 @@ import {combinedRisk,combinedView} from './combined.mjs'
 import {fieldPlan} from './field.mjs'
 import {deskLink,planFragment,plannerLink,deskContent,shareView,csvFor,offerCsv,saveView,readView,methodView} from './share.mjs'
 
+import {openRegister,readRegister} from './register.mjs'
 import {openScan} from './scan.mjs'
 
+function registerShift(challenge=false){
+  openRegister(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},challenge)
+}
 function scanShift(){
   openScan(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},()=>modal('Start a new plan',quickView('sets'),true))
 }
@@ -98,7 +102,8 @@ function fromURL(){
       const match=hash.match(/^#plan=([A-Za-z0-9_-]+)\.(list|best|later)(?:\.(\d{0,8}))?$/)
       if(!match)throw Error('Missing view.')
       paint(decode(match[1]),match[2],'',match[3]?.split('').map(Number))
-    }else if(hash==='#scan'){paint(tenMinutes());scanShift()}
+    }else if(hash==='#register'||hash==='#register-case'){paint(tenMinutes());registerShift(hash==='#register-case')}
+    else if(hash==='#scan'){paint(tenMinutes());scanShift()}
     else if(hash==='#new'||hash==='#new-cups'){
       paint(hash==='#new'?tenMinutes():carterton())
       modal('Start a new plan',quickView(current.kind),true)
@@ -127,6 +132,7 @@ function examples(){
   ${button('classic','<span><b>Bengaluru · One missing tumbler</b><br>Reorder the crates, then hold one piece in T3.</span>'+icon('arrow'),'pick')}
   ${button('cups','<span><b>Carterton · School festival</b><br>Two sizes of cup. Smoothies need large ones.</span>'+icon('arrow'),'pick')}
   </div><div><h3>Practise at the desk</h3>
+  ${button('register','<span><b>Import a register</b><br>Paste cells or open CSV.</span>'+icon('arrow'),'pick')}
   ${button('scan','<span><b>Scan My Shift</b><br>Review a sheet before planning.</span>'+icon('arrow'),'pick')}
   ${button('five','<span><b>Five-minute buffer</b><br>Protect the next pickup with the fewest swaps.</span>'+icon('arrow'),'pick')}
   ${button('room','<span><b>Seven minutes to spare</b><br>Two orders for 187 people. Which one leaves a margin?</span>'+icon('arrow'),'pick')}
@@ -362,6 +368,7 @@ async function handle(command){
     case 'csv':download(view.full?'Projected-stock.csv':'Rejected-scenario.csv',csvFor(view),'text/csv;charset=utf-8');break
     case 'offerCsv':if(view.token)download('Desk-offer.csv',offerCsv(view),'text/csv;charset=utf-8');break
     case 'five':openDesk(false,{token:'five'});break
+    case 'register':registerShift();break
     case 'scan':scanShift();break
     case 'room':openDesk(false,{token:'room'});break
     case 'takeover':openDesk(false,{token:'takeover'});break
@@ -404,6 +411,18 @@ document.addEventListener('input',e=>{
   if(f?.id!=='quickForm')return
   f.querySelector('.problem').hidden=true
   if(e.target.name==='now'||e.target.closest('[data-pack]'))quickTotal(f)
+})
+// Act only on an explicit paste of a matching register outside editors.
+// Do not read the clipboard at startup, store its contents or replace the active plan.
+document.addEventListener('paste',event=>{
+  if(popup.open||event.defaultPrevented||event.target.isContentEditable||event.target.closest?.('input,textarea,select'))return
+  const cells=event.clipboardData?.getData('text/plain')
+  if(!cells)return
+  try{readRegister(cells)}catch{return}
+  event.preventDefault()
+  registerShift()
+  $('regPaste').value=cells
+  $('regCheck').click()
 })
 document.addEventListener('submit',e=>{
   e.preventDefault()

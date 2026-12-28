@@ -4,6 +4,10 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 **One-minute demo.** [Open the school pickup](https://main.d1y5r7za0sxewu.amplifyapp.com/). Choose **Reorder the crates**. Waiting ten minutes lets the school take 60 sets now and keeps the other group’s 15:30 pickup. Choose **Test 14:51 arrival**. Hold the loan. The school can come back at 15:31 and the booking stays at 15:30.
 
+**[A wrong count that looks right](https://main.d1y5r7za0sxewu.amplifyapp.com/#register-case).** The register says 45 sets can leave. The clerk has held nine tumblers back in C4. Type **9** in **F7**. The first queue can now spare only 36. A different order recovers eight of those sets. [Import your own spreadsheet](https://main.d1y5r7za0sxewu.amplifyapp.com/#register) by pasting cells or opening a CSV or TSV. [Use this template](examples/Register.csv). Your rows stay in your browser.
+
+[Eight blind AI operators](study/import/README.md) reached the same 12 correct decisions with both tools. The importer caught six malformed records but accepted four plausible errors until checked against a clerk’s note. A well-configured spreadsheet can still take fewer actions.
+
 [Now try a late return after the school leaves](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#drill). Choose **Pause · 5 min late**. The school already has its sets. Count 60 spare tumblers or ask the other group to agree to 15:35.
 
 **[Protect five minutes](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#five).** A second swap buys eight minutes. Open the five-minute overrun. Across the [second set of simulations](validation/README.md), the buffer option kept 214 pickups on time with 695 adjacent swaps. Finishing as early as possible kept the same 214 with 1,660 swaps. The difference is in the written order. Volunteer effort remains unmeasured.

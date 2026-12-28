@@ -398,3 +398,27 @@ dialog.wide:has(.scan){max-width:min(1100px,100% - 24px)}
 .scanEntry{background:#e8f1ee;color:#164f42;margin-bottom:12px}
 @media(max-width:900px){.scanGrid{grid-template-columns:minmax(0,1fr);gap:12px}.scanPhoto{position:static}.scanPhoto canvas{max-height:43dvh}.scanRow input,.scanRow select{font-size:16px}.scan .actions{margin:8px 0}}
 @media(max-width:540px){.scanRow,.scanRow.crateScan{grid-template-columns:repeat(2,minmax(0,1fr))}.scanRow.crateScan label:first-child{grid-column:span 2}.scanRow.booked{grid-template-columns:1.6fr 1fr 1fr}}
+
+dialog.wide:has(.register){max-width:min(860px,100% - 24px)}
+.register textarea,.register pre{width:100%;display:block;overflow:auto;background:var(--paper);font:15px/1.65 monospace;padding:14px;border:1px solid #8794ab;border-radius:8px;color:var(--ink);margin:7px 0 14px}
+.register textarea:focus{outline:2px solid var(--blue)}
+.register .actions,.register details{margin:14px 0}
+.register summary,.register label{font-weight:750}
+.regTry{padding:16px 18px;background:#e8f4ec;border-left:5px solid var(--green);color:#144838;margin:12px 0 17px;border-radius:5px;font-size:14px}
+.regTry b{display:block;font:700 22px/1.2 var(--serif);margin-bottom:5px}
+.regBad{background:#fff3dc;border-color:var(--rust);color:#7b290e}
+.regBad .link{display:block;color:inherit;padding:5px 0;text-align:left;min-height:32px}
+.regTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.regLine{display:grid;grid-template-columns:1.28fr 1fr 1fr 1.07fr .86fr .86fr 1fr;gap:6px;padding:4px 0}
+.regLine label{font-size:0;min-width:0}
+.regLine input{padding:5px 6px;height:40px;border-radius:5px;font-size:16px}
+.regLine input[aria-invalid=true]{background:#fff1ce;border:2px solid var(--rust)}
+.regHead{font-size:13px;color:var(--navy)}
+.regLine:nth-child(2) input:first-child{background-color:#edf1fc}
+.regLine:nth-child(2) input[aria-invalid=true]{background-color:#fff1ce}
+#regTable{margin-bottom:12px}
+#regUse:disabled{opacity:.52}
+@media(min-width:711px){dialog:has(.register) .inside{padding-block:12px 16px}.regLine{padding-block:2px}.register .attest{margin:10px 0}.register .regTry{margin:7px 0 10px;padding-block:10px}}
+#regHeld{color:var(--blue);text-decoration:underline;text-align:left}
+.register textarea[hidden]{display:none}
+@media(max-width:710px){.regLine{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding:10px 0}.regHead{display:none}.regLine label{font-size:11px}.regLine label:first-child{grid-column:span 2}.regLine input{height:44px;padding:4px}.regTry b{font-size:19px}}
