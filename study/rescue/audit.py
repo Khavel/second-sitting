@@ -97,6 +97,7 @@ for line in (root/'freeze.sha256').read_text().splitlines():
     data=path.read_bytes()
     if '/dist/' in f:
         # The release hides two obsolete controls after a new count. Reconstruct the measured CSS.
+        data=data.replace('<a href="team.html" style="display:inline-block;font-weight:800;margin:0 0 16px">Two desks, one promise · Can both schools take 60? →</a>\\n '.replace('\\n','\n').encode(),b'')
         data=data.replace(b'#task button[hidden]{display:none}\n',b'').replace(b'#task button[hidden]{display:none}\\n',b'')
     assert hashlib.sha256(data).hexdigest()==h,f
 traces=json.loads((root/'traces.json').read_text(encoding='utf8'))

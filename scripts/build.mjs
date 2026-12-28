@@ -42,7 +42,10 @@ const html=(await read('src/index.html'))
   .replace('/* APP */',()=>portable)
   .replace('<!-- LICENSES -->',()=>notices.map(s=>'<!--\n'+s.replaceAll('--','- -')+'\n-->').join('\n'))
 if(/\/\* (APP|STYLE|DESK) \*\/|@art|@fraunces|@italic|@man/.test(html))throw Error('Build marker remains')
-for(const [file,page] of [['index.html',html],['desk.html',desk.replace('__SEED__','')]]){
+const teamStyle=await read('src/team.css')
+const teamCode=await compact(await read('src/team.mjs'),true)
+const team=(await read('src/team.html')).replace('/* TEAM STYLE */',()=>teamStyle).replace('/* TEAM APP */',()=>teamCode)
+for(const [file,page] of [['team.html',team],['index.html',html],['desk.html',desk.replace('__SEED__','')]]){
   const scripts=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   if(scripts.length!==1)throw Error('Expected one script in '+file)
   new Script(scripts[0][1],{filename:file})

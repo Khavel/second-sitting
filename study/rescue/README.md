@@ -2,7 +2,7 @@
 
 Four of six in each arm. Both teams kept all four feasible bookings at their original times using the minimum 79 extra pieces. Both stopped twice. Both took **111 actions**. The planner removed 12 manual queue entries without improving the rescue count. No people or physical loans were involved.
 
-[Watch the difference one tumbler makes](https://youtu.be/0dOCWOPiEC4?t=97) · [Results](results.csv) · [Inputs](cases.json) · [Protocol](Protocol.md) · [Chrome traces](traces.json) · [Independent check](audit.py)
+[Earlier film showing the one-tumbler difference](https://youtu.be/0dOCWOPiEC4?t=97) · [Results](results.csv) · [Inputs](cases.json) · [Protocol](Protocol.md) · [Chrome traces](traces.json) · [Independent check](audit.py)
 
 ## What happened on the desk
 
