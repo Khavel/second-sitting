@@ -67,6 +67,7 @@ export function checkRegister(rows){
 }
 
 import {tag} from './model.mjs'
+import {oneDesk} from './one.mjs'
 import {scanEndpoint} from './scan.mjs'
 
 export function queueNumbers({plan:p,order}){
@@ -130,13 +131,15 @@ export function openRegister(show,commit,challenge=false){
     <div id="regTable" role="group" aria-label="Editable register">
     <div class="regLine regHead">${fields.map(f=>'<b>'+f+'</b>').join('')}</div></div>
     <p class="small">Cell addresses use the columns shown. Match each C row to its desk label (P for plates, T for tumblers). Check for omissions.</p>
+    <button class="link" id="regOne" hidden>Two uncertain counts? Try One Check Left</button>
     <div id="regCross" hidden><button class="outline" id="regAWS">Check this queue on AWS</button>
     <p class="small" role="status" id="regAnswer"></p></div>
     <label class="attest"><input id="regConfirm" type="checkbox">I verified all rows, counts and times against the source.</label>
     <button class="solid" id="regUse" disabled>Open checked plan →</button>`
     const table=el('regTable'),result=el('regResult'),confirm=el('regConfirm'),use=el('regUse')
     const cross=el('regCross'),check=el('regAWS'),answer=el('regAnswer')
-    const resetCheck=()=>{version++;cross.hidden=true;check.onclick=null}
+    const one=el('regOne')
+    const resetCheck=()=>{one.hidden=true;version++;cross.hidden=true;check.onclick=null}
     let plan,timer,blocked=false
     function verified(){
       use.disabled=blocked||!plan||!confirm.checked
@@ -160,6 +163,18 @@ export function openRegister(show,commit,challenge=false){
         }
       }else{
         plan=checked.plan
+        one.hidden=plan.jobs.filter(j=>j.qty>j.held).length<2
+        one.onclick=()=>{
+          if(!plan||blocked)return
+          const body=review.closest('.inside'),slot=body.parentElement
+          const saved=[...slot.childNodes],dialog=body.closest('dialog')
+          const pos=dialog.scrollTop
+          oneDesk(show,plan)
+          const back=document.createElement('button')
+          back.className='link';back.textContent='Back to register'
+          back.onclick=()=>{slot.replaceChildren(...saved);dialog.scrollTop=pos;one.focus({preventScroll:true})}
+          slot.querySelector('.ocNav').append(back)
+        }
         if(location.origin==='https://main.d1y5r7za0sxewu.amplifyapp.com'){
           cross.hidden=false;check.disabled=false
           answer.textContent='Optional. Send only counts, times, item types and queue positions to Stockholm for an independent calculation. No file or AI. Limited checks.'

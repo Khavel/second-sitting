@@ -1,5 +1,11 @@
 # Check this queue on AWS and Scan My Shift
 
+## One Check Left
+
+In the [live challenge](https://main.d1y5r7za0sxewu.amplifyapp.com/#one-check), select **Check C2**, **Try all 55**, then **Verify on AWS**. [The live check](one-aws.png) agreed on 57. On the other practice shift the service agreed on skipping and offering 48. Both used 5,040 orders per scenario.
+
+This mode sends the numeric queue below plus two zero-based crate indices, their two maximum shortages, minutes charged, choice (−1, 0 or 1) and observed shortage. The Python handler returns four independently calculated offers, the capacity of the submitted queue, the best capacity for the selected outcome and the number of orders per scenario. The browser checks all seven integers. The check shares the existing limit, makes no inference call and cannot establish the truth of a bound. [Replay the study offline](../study/one/README.md).
+
 ## Independent queue check
 
 [Open the live register](https://main.d1y5r7za0sxewu.amplifyapp.com/#register-case), change F7 to 9 and choose **Check this queue on AWS**. On 28 December 2026 the live check returned 44 sets for the proposed queue and 44 as the maximum after 5,040 permutations. [See the captured result](queue-check.jpg). The source checkbox remained mandatory. Editing a cell cleared the result.

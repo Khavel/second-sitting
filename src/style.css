@@ -432,3 +432,36 @@ dialog.wide:has(.register){max-width:min(860px,100% - 24px)}
 .regMap{font-size:12px}
 .regLine input{scroll-margin-block:235px 30px}
 }
+
+/* A lending slip with a running offer and aligned count comparisons. */
+.oc{font-size:15px}
+.ocNav,.ocFields,.ocBill,.ocRow,#ocReveal{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ocNav,#ocReveal{flex-wrap:wrap}
+.ocBill{background:var(--blue);color:white;margin:15px 0;padding:18px 22px;border-radius:14px;line-height:1.45}
+.ocBill>div:first-child{min-width:42%;border-right:1px dashed #aec1ff}
+.ocBill>div+div{padding-left:12px}
+.ocBill strong{display:block;color:var(--gold);font:680 clamp(29px,4.4vw,47px)/1.2 var(--serif)}
+.ocBill h3:first-child{color:white;font:650 25px/1.1 var(--serif);margin-bottom:8px}
+.ocRow{display:grid;grid-template-columns:1.5fr 1fr 1fr;padding:12px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.ocRow strong{font:650 23px/1.2 var(--serif);color:var(--blue)}
+.ocHeader{background:var(--paper);font-size:13px;font-weight:800;padding-block:6px}
+.ocRow button{padding:10px 6px}
+.ocOrder{border-left:4px solid var(--green);padding:3px 12px;margin:17px 0;color:var(--green)}
+.ocFields{align-items:flex-end;margin-bottom:12px}
+.ocFields label{flex:1;min-width:0}
+.oc input,.oc select{display:block;width:100%;margin-top:5px;border:1px solid #939db2;border-radius:7px;background:white;padding:8px}
+#ocReveal:not(:empty){padding:12px;background:var(--paper)}
+#ocStatus{font-size:13px;margin:10px 0}
+#ocError,#ocNote{color:var(--rust);font-weight:760}
+.ocAgree{background:#e2f5e9;color:#064c32;font-weight:800;padding:10px}
+.oc details{border-top:1px solid var(--line)}
+@media(max-width:580px){
+.ocBill{display:block;padding:14px;font-size:14px}
+.ocBill>div:first-child{border:0;border-bottom:1px dashed #aec1ff;padding-bottom:9px}
+.ocBill>div+div{padding:9px 0 0}
+.ocBill h3:first-child{font-size:21px}
+.ocRow{gap:5px;font-size:12px;grid-template-columns:1.4fr 1fr 1fr}
+.ocRow strong{font-size:18px}
+.ocFields{align-items:stretch;flex-direction:column}
+.ocNav{gap:6px}.ocNav button{font-size:14px}
+}

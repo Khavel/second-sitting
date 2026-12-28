@@ -14,6 +14,7 @@ import {fieldPlan} from './field.mjs'
 import {deskLink,planFragment,plannerLink,deskContent,shareView,csvFor,offerCsv,saveView,readView,methodView} from './share.mjs'
 
 import {openRegister,readRegister} from './register.mjs'
+import {oneDesk} from './one.mjs'
 import {openScan} from './scan.mjs'
 
 function registerShift(challenge=false){
@@ -103,6 +104,7 @@ function fromURL(){
       if(!match)throw Error('Missing view.')
       paint(decode(match[1]),match[2],'',match[3]?.split('').map(Number))
     }else if(hash==='#register'||hash==='#register-case'){paint(tenMinutes());registerShift(hash==='#register-case')}
+    else if(hash==='#one-check'){paint(tenMinutes());oneDesk(modal)}
     else if(hash==='#scan'){paint(tenMinutes());scanShift()}
     else if(hash==='#new'||hash==='#new-cups'){
       paint(hash==='#new'?tenMinutes():carterton())
@@ -132,6 +134,7 @@ function examples(){
   ${button('classic','<span><b>Bengaluru · One missing tumbler</b><br>Reorder the crates, then hold one piece in T3.</span>'+icon('arrow'),'pick')}
   ${button('cups','<span><b>Carterton · School festival</b><br>Two sizes of cup. Smoothies need large ones.</span>'+icon('arrow'),'pick')}
   </div><div><h3>Practise at the desk</h3>
+  ${button('one-check','<span><b>One Check Left</b><br>Which record is worth five minutes?</span>'+icon('arrow'),'pick')}
   ${button('register','<span><b>Import a register</b><br>Paste cells or open CSV.</span>'+icon('arrow'),'pick')}
   ${button('scan','<span><b>Scan My Shift</b><br>Review a sheet before planning.</span>'+icon('arrow'),'pick')}
   ${button('five','<span><b>Five-minute buffer</b><br>Protect the next pickup with the fewest swaps.</span>'+icon('arrow'),'pick')}
@@ -368,6 +371,7 @@ async function handle(command){
     case 'csv':download(view.full?'Projected-stock.csv':'Rejected-scenario.csv',csvFor(view),'text/csv;charset=utf-8');break
     case 'offerCsv':if(view.token)download('Desk-offer.csv',offerCsv(view),'text/csv;charset=utf-8');break
     case 'five':openDesk(false,{token:'five'});break
+    case 'one-check':oneDesk(modal);break
     case 'register':registerShift();break
     case 'scan':scanShift();break
     case 'room':openDesk(false,{token:'room'});break

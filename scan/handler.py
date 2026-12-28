@@ -156,6 +156,43 @@ def verify(data):
         count+=1
     return [capacity(ids),best,count]
 
+def check_input(data):
+    if type(data) is not list or len(data)!=2:
+        return numeric_sheet(data)
+    original,meta=data
+    now,_,_,_,orders,jobs,_=numeric_sheet(original)
+    if type(meta) is not list or len(meta)!=7 or any(type(n) is not int for n in meta):
+        raise ValueError()
+    i,j,a,b,cost,choice,loss=meta
+    if not (0<=i<len(jobs) and 0<=j<len(jobs) and i!=j and
+            0<a<=jobs[i][1]-jobs[i][2] and 0<b<=jobs[j][1]-jobs[j][2] and
+            1<=cost<=90 and now+cost<=min(row[0] for row in orders) and
+            choice in (-1,0,1) and 0<=loss<=(0,a,b)[choice+1]):
+        raise ValueError()
+    return data
+
+def verify_options(data):
+    if len(data)!=2:
+        return verify(data)
+    (now,p,t,q,orders,jobs,ids),(i,j,a,b,cost,choice,loss)=data
+    def trial(delay,first,second):
+        # Each capacity is verified against every permutation, including
+        # alternative queues after time was spent obtaining information.
+        at=now+delay
+        adjusted=[[k,n,h+{i:first,j:second}.get(m,0),max(at,r),d]
+                  for m,(k,n,h,r,d) in enumerate(jobs)]
+        return verify([at,p,t,q,orders,adjusted,ids])
+    results=[trial(0,a,b),trial(cost,a,b),trial(cost,0,b),trial(cost,a,0)]
+    if choice<0:
+        actual=results[0]
+    elif not loss:
+        actual=results[choice+2]
+    elif loss==(a,b)[choice]:
+        actual=results[1]
+    else:
+        actual=trial(cost,loss if choice==0 else a,loss if choice==1 else b)
+    return [v[1] for v in results]+actual
+
 def handler(event, context):
     def reply(status, body):
         return {'statusCode':status,'headers':{'content-type':'application/json','cache-control':'no-store'},
@@ -172,7 +209,7 @@ def handler(event, context):
             raw=event['body']
             if type(raw) is not str or len(raw)>2048:
                 return reply(413,{})
-            data=numeric_sheet(json.loads(base64.b64decode(raw,validate=True) if event.get('isBase64Encoded') else raw))
+            data=check_input(json.loads(base64.b64decode(raw,validate=True) if event.get('isBase64Encoded') else raw))
         except (ValueError,TypeError,KeyError,RecursionError):
             return reply(400,{})
     elif headers.get('content-type')!='image/jpeg' or headers.get('x-shift-consent')!='review' or not event.get('isBase64Encoded'):
@@ -187,7 +224,7 @@ def handler(event, context):
         cfg=Config(connect_timeout=3, read_timeout=22, retries={'total_max_attempts':1})
         reserve(boto3.client('dynamodb',config=cfg),req['sourceIp'],int(time.time()))
         if path=='/verify':
-            return reply(200,verify(data))
+            return reply(200,verify_options(data))
         draft,_=scan(boto3.client('bedrock-runtime',config=cfg),data)
         return reply(200,draft)
     except ClientError as err:

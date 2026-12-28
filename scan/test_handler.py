@@ -102,4 +102,29 @@ class TestScan(unittest.TestCase):
         self.assertEqual(api.handler(e,None)['statusCode'],429)
         db.converse.assert_not_called()
 
+    @patch('handler.boto3.client')
+    def test_one_check(self,client):
+        sheet=[780,108,93,62,[[852,162,152]],[[1,51,6,805,15],[0,55,0,808,13],[0,40,5,813,12],[1,49,2,804,14],[0,62,6,783,17],[1,77,5,807,15],[1,74,5,784,20]],[4,6,1,3,0,2,5]]
+        e=self.queue()
+        e['body']=json.dumps([sheet,[1,5,9,9,5,0,0]])
+        self.assertEqual(json.loads(api.handler(e,None)['body']),[48,48,57,48,57,57,5040])
+        self.assertEqual(client.call_count,1)
+        self.assertEqual(client.return_value.transact_write_items.call_count,1)
+        client.return_value.converse.assert_not_called()
+        self.assertEqual(api.verify_options([sheet,[1,5,9,9,5,0,3]])[4:6],[54,54])
+        sheet[-1]=list(range(7))
+        wrong=api.verify_options([sheet,[1,5,9,9,5,0,0]])
+        self.assertLess(wrong[4],wrong[5])
+
+    @patch('handler.boto3.client')
+    def test_no_unbounded_checks(self,client):
+        e=self.queue()
+        sheet=[0,12,10,9,[[20,6,6]],[[0,9,1,0,10],[1,9,0,0,10]],[0,1]]
+        for k,bad in [(0,1),(1,3),(2,9),(3,0),(4,21),(5,2),(6,3),(6,False),(6,'2')]:
+            meta=[0,1,2,2,5,0,0]
+            meta[k]=bad
+            e['body']=json.dumps([sheet,meta])
+            self.assertEqual(api.handler(e,None)['statusCode'],400)
+        client.assert_not_called()
+
 if __name__=='__main__':unittest.main()
