@@ -1,0 +1,46 @@
+{
+  "seed": 827144,
+  "simulated": 240,
+  "disjoint_from": 24,
+  "permutations_per_case": 5040,
+  "holds": 16,
+  "recoverable": 224,
+  "choices": 209,
+  "feasible_above_252": 186,
+  "scenario": "Minutes overrun on last required release only, no replanning, ties meet deadline",
+  "swaps": "Adjacent swaps from printed queue, summed over recoverable cases",
+  "default_rule": "Use earliest if fewest has zero margin and an earlier option exists",
+  "fewest": {
+    "kept": {
+      "0": 224,
+      "1": 200,
+      "5": 92
+    },
+    "swaps": 502,
+    "extra_swaps": 0,
+    "cases_with_extra_swaps": 0,
+    "different_queue_from_fewest": 0
+  },
+  "default": {
+    "kept": {
+      "0": 224,
+      "1": 224,
+      "5": 113
+    },
+    "swaps": 625,
+    "extra_swaps": 123,
+    "cases_with_extra_swaps": 24,
+    "different_queue_from_fewest": 24
+  },
+  "earliest": {
+    "kept": {
+      "0": 224,
+      "1": 224,
+      "5": 209
+    },
+    "swaps": 1610,
+    "extra_swaps": 1108,
+    "cases_with_extra_swaps": 208,
+    "different_queue_from_fewest": 209
+  }
+}

@@ -8,6 +8,8 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 **One extra swap, seven minutes to spare.** [Compare two safe orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room). The printed order leaves 185 tumblers for 187 people. Switch between **Fewest changes** and **Most time to spare**, then open the one-minute overrun. Both protect the pickup as planned. Only one survives the delay.
 
+[Stress test on 240 fresh simulated handovers](validation/README.md). No queue worked for 16. Of the other 224, a one-minute overrun on the last required check left 200 bookings intact with fewest changes and 224 following the phone preview. With a five-minute overrun those figures fell to 92 and 113. Always choosing the earliest finish protected 209 at five minutes, at the cost of 985 more adjacent swaps than the preview across the sample. This tests schedules. Operator choices are reported separately.
+
 **Second Sitting** checks an extra request against confirmed collections. It tests the order in which returned crates clear one station, shows the stock after every handover and gives a volunteer a checklist. If a driver is late after the dishes leave, the checklist keeps what already happened and tries every remaining queue. Every calculation runs in the browser. The opening story is simulated.
 
 **[AWS Amplify skill installation and use](evidence/Amplify.md)** · [MIT licence](LICENSE) · [Decision method](docs/Method.md)
