@@ -1,0 +1,3 @@
+{"label":"K","id":5,"input":"13:15,55,45","seq":"1634752","result":[{"order":"1634752","plates":157,"tumblers":200,"finishes":[26,37,50,68,80,98,115],"fits":true}]}
+{"label":"K","id":7,"input":"13:11,49,61","seq":"6271345","result":[{"order":"6271345","plates":155,"tumblers":173,"finishes":[29,45,56,77,88,102,123],"fits":true}]}
+{"label":"K","id":8,"input":"13:20,53,50","seq":"1563247","result":[{"order":"1563247","plates":161,"tumblers":116,"finishes":[42,61,73,92,107,126,145],"fits":false}]}

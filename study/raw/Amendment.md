@@ -1,0 +1,5 @@
+# Handover rerun
+
+The first adapter in run.cjs used the presence of a faster alternative to decide whether any order worked. Production recover() suppresses that alternative when the primary order is just as fast. The adapter therefore returned false holds on shifts 9 and 12. The product checks that the primary order needs no extra pieces. The operator saw the wrong output. All original outcomes, including the two false holds, stay in the report.
+
+Before rerunning, lock the original answers, call logs, this note and repeat.cjs. Verify the corrected response against exhaustive enumeration on every handover. Repeat **all** handovers with six fresh sessions given only the original transfer packets. Retain the opening answers unchanged. No revised source records, additional hints or substitutions. Apply the original outcome and field rules. Report original and amended runs separately. The amendment follows inspection of the first results. The repeat is a correction on the same cases and cannot be considered a new independent test set.

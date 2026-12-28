@@ -1,0 +1,6 @@
+{"label":"L","id":9,"input":"13:12,38,45","seq":"2531746","result":[{"order":"2531746","plates":184,"tumblers":151,"finishes":[28,44,60,72,83,104,118],"fits":true}]}
+{"label":"L","id":10,"input":"13:14,79,55","seq":"5231467","result":[{"order":"5231467","plates":139,"tumblers":210,"finishes":[26,47,66,81,98,110,130],"fits":true}]}
+{"label":"L","id":11,"input":"13:12,69,44","seq":"2517364","result":[{"order":"2517364","plates":125,"tumblers":112,"finishes":[32,48,61,76,88,105,124],"fits":false}]}
+{"label":"L","id":12,"input":"13:21,67,33","seq":"7163245","result":[{"order":"7163245","plates":191,"tumblers":130,"finishes":[36,48,60,71,85,101,120],"fits":false}]}
+{"label":"L","id":11,"input":"13:12,69,44","seq":"3627154","result":[{"order":"3627154","plates":178,"tumblers":97,"finishes":[24,41,61,76,89,105,124],"fits":false}]}
+{"label":"L","id":12,"input":"13:21,67,33","seq":"7134265","result":[{"order":"7134265","plates":163,"tumblers":133,"finishes":[36,48,59,75,89,101,120],"fits":true}]}

@@ -1,0 +1,43 @@
+SHIFT 9 / 13:00 school collected 48 pairs. Original shelf 86 plates and 100 tumblers. No crate started.
+Due 14:28: 166 plates and 145 tumblers. Printed queue 2314567.
+C1 13:36/P/45/3/12
+C2 13:06/P/67/0/16
+C3 13:12/T/58/4/16
+C4 13:14/T/48/1/21
+C5 13:14/P/42/5/16
+C6 13:12/T/41/1/14
+C7 13:34/T/57/5/11
+Station reopened 13:12. New physical shelf after issue: 45 tumblers and 38 plates.
+
+SHIFT 10 / 13:00 school collected 36 pairs. Original shelf 118 plates and 98 tumblers. No crate started.
+Due 14:23: 130 plates and 161 tumblers. Printed queue 2134567.
+C1 13:41/T/39/1/15
+C2 13:18/P/64/4/21
+C3 13:35/T/65/0/19
+C4 13:40/P/52/4/17
+C5 13:07/T/52/0/12
+C6 13:26/T/31/3/12
+C7 13:17/P/57/5/20
+Station reopened 13:14. New physical shelf after issue: 55 tumblers and 79 plates.
+
+SHIFT 11 / 13:00 school collected 39 pairs. Original shelf 111 plates and 86 tumblers. No crate started.
+Due 14:15: 128 plates and 161 tumblers. Printed queue 2517346.
+C1 13:32/T/36/0/13
+C2 13:11/P/60/4/20
+C3 13:12/P/53/0/12
+C4 13:06/P/42/4/19
+C5 13:31/T/37/5/16
+C6 13:11/T/58/5/17
+C7 13:37/T/55/5/15
+Station reopened 13:12. New physical shelf after issue: 44 tumblers and 69 plates.
+
+SHIFT 12 / 13:00 school collected 50 pairs. Original shelf 119 plates and 89 tumblers. No crate started.
+Due 14:25: 151 plates and 131 tumblers. Printed queue 1234567.
+C1 13:13/T/54/2/12
+C2 13:33/P/33/5/14
+C3 13:38/P/61/5/11
+C4 13:36/T/52/4/16
+C5 13:17/T/51/1/19
+C6 13:26/T/48/3/12
+C7 13:10/P/42/2/15
+Station reopened 13:21. New physical shelf after issue: 33 tumblers and 67 plates.

@@ -1,0 +1,3 @@
+{"label":"N","id":5,"input":"13:15,55,45","seq":"","result":[{"order":"1236745","plates":211,"tumblers":134,"fits":true},{"order":"1367245","plates":211,"tumblers":134,"fits":true}]}
+{"label":"N","id":7,"input":"13:11,49,61","seq":"","result":[{"order":"2315467","plates":171,"tumblers":160,"fits":true},{"order":"6231547","plates":155,"tumblers":160,"fits":true}]}
+{"label":"N","id":8,"input":"13:20,53,50","seq":"","result":[{"action":"HOLD"}]}

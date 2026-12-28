@@ -1,0 +1,47 @@
+SHIFT 1
+Desk opens 13:00. Ready 105 plates and 86 tumblers. School asks for 65 sets now.
+Signed booking 14:25, 170 tumblers and 177 plates.
+C3 tumblers 53 gross, 1 held, van 13:17, station 18 min
+C1 tumblers 37 gross, 0 held, van 13:21, station 20 min
+C4 plates 32 gross, 1 held, van 13:22, station 16 min
+C7 plates 65 gross, 5 held, van 13:06, station 18 min
+C6 tumblers 52 gross, 1 held, van 13:09, station 14 min
+C2 plates 47 gross, ? held, van 13:22, station 21 min
+C5 tumblers 55 gross, 5 held, van 13:33, station 18 min
+Clerk addendum. C2 held count unreadable. No verified replacement available.
+
+SHIFT 2
+Desk opens 13:00. Ready 104 plates and 112 tumblers. School asks for 60 sets now.
+Signed booking 14:24, 131 tumblers and 155 plates.
+C3 tumblers 40 gross, 4 held, van 13:35, station 12 min
+C1 tumblers 52 gross, 3 held, van 13:10, station 19 min
+C4 plates 61 gross, 1 held, van 13:38, station 14 min
+C7 plates 58 gross, 4 held, van 13:26, station 18 min
+C6 tumblers 46 gross, 4 held, van 13:17, station 16 min
+C2 tumblers 37 gross, 2 held, van 13:17, station 13 min
+C5 plates 65 gross, 6 held, van 13:33, station 12 min
+Clerk addendum. C5 held count confirmed as 0.
+
+SHIFT 3
+Desk opens 13:00. Ready 97 plates and 110 tumblers. School asks for 65 sets now.
+Signed booking 14:15, 129 tumblers and 137 plates.
+C3 tumblers 54 gross, 5 held, van 13:25, station 21 min
+C1 plates 59 gross, ? held, van 13:24, station 11 min
+C4 plates 52 gross, 2 held, van 13:05, station 15 min
+C7 tumblers 52 gross, 0 held, van 13:23, station 21 min
+C6 plates 45 gross, 1 held, van 13:05, station 13 min
+C2 tumblers 34 gross, 2 held, van 13:34, station 18 min
+C5 tumblers 33 gross, 2 held, van 13:25, station 11 min
+Clerk addendum. C1 held count confirmed as 3.
+
+SHIFT 4
+Desk opens 13:00. Ready 109 plates and 86 tumblers. School asks for 64 sets now.
+Signed booking 14:22, 144 tumblers and 139 plates.
+C3 tumblers 64 gross, 0 held, van 13:30, station 17 min
+C1 tumblers 67 gross, 2 held, van 13:24, station 14 min
+C4 plates 62 gross, 8 held, van 13:05, station 16 min
+C7 tumblers 50 gross, 1 held, van 13:24, station 13 min
+C6 plates 57 gross, 2 held, van 13:20, station 18 min
+C2 plates 41 gross, 5 held, van 13:36, station 20 min
+C5 tumblers 54 gross, 5 held, van 13:25, station 21 min
+Clerk addendum. C4 held count confirmed as 2.
