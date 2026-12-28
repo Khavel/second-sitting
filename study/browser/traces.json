@@ -1,0 +1,7883 @@
+{
+ "P1": {
+  "actions": [
+   "o e333=csv",
+   "o e335",
+   "o e419=4",
+   "o e499",
+   "o e500",
+   "o e525",
+   "o e779",
+   "o e25",
+   "o e119",
+   "o e234",
+   "o e303",
+   "r e24",
+   "r e119=45",
+   "r e121=52",
+   "r e123=13:16",
+   "r e127",
+   "r e203",
+   "r e234",
+   "r e339",
+   "r e446",
+   "r e554",
+   "r e662",
+   "r e770",
+   "r e874",
+   "r e982",
+   "r e1088"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "regPaste",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,85,89,35,,\nPickup1,14:26,153,183,,,\nC1,13:37,0,47,,5,11\nC2,13:36,0,31,,,11\nC3,13:24,60,0,,5,16\nC4,13:14,52,0,,0,21\nC5,13:14,53,0,,0,14\nC6,13:22,0,62,,4,11\nC7,13:25,0,35,,1,14"
+   },
+   {
+    "kind": "activate",
+    "key": "regCheck",
+    "text": "Check pasted rows",
+    "id": "regCheck"
+   },
+   {
+    "kind": "after",
+    "id": "regCheck"
+   },
+   {
+    "kind": "entry",
+    "key": "F5 Held",
+    "value": "4"
+   },
+   {
+    "kind": "activate",
+    "key": "regConfirm",
+    "text": "",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "after",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "activate",
+    "key": "regUse",
+    "text": "Open checked plan →",
+    "id": "regUse"
+   },
+   {
+    "kind": "after",
+    "id": "regUse"
+   },
+   {
+    "kind": "activate",
+    "key": "Desk slip",
+    "text": "Desk slip",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "Open checklist",
+    "text": "Open checklist",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Count and time match",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "Pass to the next volunteer",
+    "text": "Pass to the next volunteer",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "carryLink",
+    "text": "Copy handover link",
+    "id": "carryLink"
+   },
+   {
+    "kind": "after",
+    "id": "carryLink",
+    "link": "WzEsIld6RXNJbk5sZEhNaUxEYzRNQ3c0TlN3NE9Td3pOU3dpY0dGcGNpSXNXMXM0TmpZc01UVXpMREU0TTExZExGdGJJbUlpTERRM0xEVXNPREUzTERFeFhTeGJJbUlpTERNeExEUXNPREUyTERFeFhTeGJJbUVpTERZd0xEVXNPREEwTERFMlhTeGJJbUVpTERVeUxEQXNOemswTERJeFhTeGJJbUVpTERVekxEQXNOemswTERFMFhTeGJJbUlpTERZeUxEUXNPREF5TERFeFhTeGJJbUlpTERNMUxERXNPREExTERFMFhWMWQuMzQwNTYxMi43ODAuMzUiLDAsW10sMixbWyJvIiwtMSwtMSw3ODAsODUsODksLTFdLFsiZSIsLTEsLTEsNzgwLC0zNSwtMzUsLTFdLFsiciIsMyw3OTQsODE1LDUyLDAsLTFdLFsiciIsNCw4MTUsODI5LDUzLDAsLTFdLFsiciIsMCw4MjksODQwLDAsNDIsLTFdLFsiciIsNSw4NDAsODUxLDAsNTgsLTFdLFsiciIsNiw4NTEsODY1LDAsMzQsLTFdLFsiZiIsMCwtMSw4NjYsLTE1MywtMTgzLC0xXSxbInIiLDEsODY1LDg3NiwwLDI3LC0xXSxbInIiLDIsODc2LDg5Miw1NSwwLC0xXV1d"
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "takeover",
+    "text": "Shift Takeover · Check shelf",
+    "id": "takeover"
+   },
+   {
+    "kind": "after",
+    "id": "takeover"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfA",
+    "value": "45"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfB",
+    "value": "52"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfTime",
+    "value": "13:16"
+   },
+   {
+    "kind": "activate",
+    "key": "checkShelf",
+    "text": "Compare with the slip →",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "after",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "activate",
+    "key": "applyShelf",
+    "text": "Recount confirmed · Check pickup",
+    "id": "applyShelf"
+   },
+   {
+    "kind": "after",
+    "id": "applyShelf",
+    "view": "Second Sitting\nDESK SLIP\nTABLEWARE BANK\n35 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:26 · 153 plates + 183 tumblers\n\nREVISED COUNT\n45 plates + 52 tumblers\nON HOLD · 5040 CRATE SEQUENCES CHECKED\nChange the order\n\n13:16 · Shelf short by 5 plates + 2 tumblers. Counted 45 plates + 52 tumblers.\n\nFive-minute target unavailable. Best finish · 14:22 · 4 min spare.\n\nPrinted order at 14:26 · 150 plates + 152 tumblers\n\nRevised order at 14:26 · 153 plates + 186 tumblers\n\nFrom 13:16 · P3 → T3 → T1 → T4 → P1 → P2 → T2\n\nKeep 14:26\n\nThe original order is short by 3 plates + 31 tumblers. Check P3 before P2. No extra stock needed.\n\nP3 13:16–13:30 · T3 13:30–13:41\n\nUse revised queue\n\nNothing changes until you confirm. Recheck if the station can’t start at 13:16.\n\nChange the details\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nProposed order\nPREVIEW\n\nThe shelf check is pending. Confirm before continuing.\n\n13:00\nReady stock\n85 plates + 89 tumblers\n✓\n13:00\nNew pickup\n35 plates + 35 tumblers\n✓\n13:16\nShelf shortage\n5 plates + 2 tumblers\nCount\n13:16–13:30\nCheck P3\n53 plates\nIn\n13:30–13:41\nCheck T3\n58 tumblers\nIn\n13:41–13:52\nCheck T1\n42 tumblers\nIn\n13:52–14:06\nCheck T4\n34 tumblers\nIn\n14:06–14:22\nCheck P1\n55 plates\nIn\n14:26\nBooking 1\n153 plates + 183 tumblers\nOut\n14:22–14:43\nCheck P2\n52 plates\nIn\n14:43–14:54\nCheck T2\n27 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "keep",
+    "text": "Use revised queue",
+    "id": "keep"
+   },
+   {
+    "kind": "after",
+    "id": "keep",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n35 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:26 · 153 plates + 183 tumblers\n\n13:16 · Shelf short by 5 plates + 2 tumblers. Counted 45 plates + 52 tumblers. All pickup times kept.\n\nON SHELF\n45 plates + 52 tumblers\nSTEP 4 OF 11 · 14 MIN\nCheck P3\n\n53 plates\n\nSTART\n13:16\nREADY BY\n13:30\n\nConfirm only when all listed pieces have cleared and reached the counter.\n\nReady at 13:30\nDelay or count mismatch\nShift Takeover · Check shelf\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n3 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n85 plates + 89 tumblers\n✓\n13:00\nNew pickup\n35 plates + 35 tumblers\n✓\n13:16\nShelf shortage\n5 plates + 2 tumblers\n✓\n13:16–13:30\nCheck P3\n53 plates\nIn\n13:30–13:41\nCheck T3\n58 tumblers\nIn\n13:41–13:52\nCheck T1\n42 tumblers\nIn\n13:52–14:06\nCheck T4\n34 tumblers\nIn\n14:06–14:22\nCheck P1\n55 plates\nIn\n14:26\nBooking 1\n153 plates + 183 tumblers\nOut\n14:22–14:43\nCheck P2\n52 plates\nIn\n14:43–14:54\nCheck T2\n27 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:30",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:41",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:52",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:06",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:22",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:43",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:54",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n35 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\n13:16 · Shelf short by 5 plates + 2 tumblers. Counted 45 plates + 52 tumblers. All pickup times kept.\n\nON SHELF\n52 plates + 30 tumblers\nCOMPLETE\nAll lines checked\n\nKeep this summary with the shift notes.\n\nCopy shift notes\nPrint slip\nUndo last check\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n11 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n85 plates + 89 tumblers\n✓\n13:00\nNew pickup\n35 plates + 35 tumblers\n✓\n13:16\nShelf shortage\n5 plates + 2 tumblers\n✓\n13:16–13:30\nCheck P3\n53 plates\n✓\n13:30–13:41\nCheck T3\n58 tumblers\n✓\n13:41–13:52\nCheck T1\n42 tumblers\n✓\n13:52–14:06\nCheck T4\n34 tumblers\n✓\n14:06–14:22\nCheck P1\n55 plates\n✓\n14:26\nBooking 1\n153 plates + 183 tumblers\n✓\n14:22–14:43\nCheck P2\n52 plates\n✓\n14:43–14:54\nCheck T2\n27 tumblers\n✓\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   }
+  ]
+ },
+ "P2": {
+  "actions": [
+   "o e333=csv",
+   "o e335",
+   "o e465=3",
+   "o e501",
+   "o e502",
+   "o e523",
+   "o e779",
+   "o e25",
+   "o e119",
+   "o e234",
+   "o e303",
+   "r e24",
+   "r e119=72",
+   "r e121=59",
+   "r e123=13:12",
+   "r e127",
+   "r e203",
+   "r e252",
+   "r e361",
+   "r e471",
+   "r e582",
+   "r e693",
+   "r e800",
+   "r e911",
+   "r e1020",
+   "r e1129"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "regPaste",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,122,107,43,,\nPickup1,14:16,163,130,,,\nC1,13:15,0,50,,0,13\nC2,13:39,54,0,,1,19\nC3,13:40,0,41,,5,13\nC4,13:24,44,0,,0,12\nC5,13:10,64,0,,9,13\nC6,13:08,0,36,,4,16\nC7,13:26,0,49,,3,21"
+   },
+   {
+    "kind": "activate",
+    "key": "regCheck",
+    "text": "Check pasted rows",
+    "id": "regCheck"
+   },
+   {
+    "kind": "after",
+    "id": "regCheck"
+   },
+   {
+    "kind": "entry",
+    "key": "F8 Held",
+    "value": "3"
+   },
+   {
+    "kind": "activate",
+    "key": "regConfirm",
+    "text": "",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "after",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "activate",
+    "key": "regUse",
+    "text": "Open checked plan →",
+    "id": "regUse"
+   },
+   {
+    "kind": "after",
+    "id": "regUse"
+   },
+   {
+    "kind": "activate",
+    "key": "Open desk slip",
+    "text": "Open desk slip",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "Open checklist",
+    "text": "Open checklist",
+    "id": ""
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Count and time match",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "Pass to the next volunteer",
+    "text": "Pass to the next volunteer",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "carryLink",
+    "text": "Copy handover link",
+    "id": "carryLink"
+   },
+   {
+    "kind": "after",
+    "id": "carryLink",
+    "link": "WzEsIld6RXNJbk5sZEhNaUxEYzRNQ3d4TWpJc01UQTNMRFF6TENKd1lXbHlJaXhiV3pnMU5pd3hOak1zTVRNd1hWMHNXMXNpWWlJc05UQXNNQ3czT1RVc01UTmRMRnNpWVNJc05UUXNNU3c0TVRrc01UbGRMRnNpWWlJc05ERXNOU3c0TWpBc01UTmRMRnNpWVNJc05EUXNNQ3c0TURRc01USmRMRnNpWVNJc05qUXNNeXczT1RBc01UTmRMRnNpWWlJc016WXNOQ3czT0Rnc01UWmRMRnNpWWlJc05Ea3NNeXc0TURZc01qRmRYVjAuMDMxMjQ1Ni43ODAuNDMiLDAsW10sMixbWyJvIiwtMSwtMSw3ODAsMTIyLDEwNywtMV0sWyJlIiwtMSwtMSw3ODAsLTQzLC00MywtMV0sWyJyIiwwLDc5NSw4MDgsMCw1MCwtMV0sWyJyIiwzLDgwOCw4MjAsNDQsMCwtMV0sWyJyIiwxLDgyMCw4MzksNTMsMCwtMV0sWyJyIiwyLDgzOSw4NTIsMCwzNiwtMV0sWyJmIiwwLC0xLDg1NiwtMTYzLC0xMzAsLTFdLFsiciIsNCw4NTIsODY1LDYxLDAsLTFdLFsiciIsNSw4NjUsODgxLDAsMzIsLTFdLFsiciIsNiw4ODEsOTAyLDAsNDYsLTFdXV0"
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "takeover",
+    "text": "Shift Takeover · Check shelf",
+    "id": "takeover"
+   },
+   {
+    "kind": "after",
+    "id": "takeover"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfA",
+    "value": "72"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfB",
+    "value": "59"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfTime",
+    "value": "13:12"
+   },
+   {
+    "kind": "activate",
+    "key": "checkShelf",
+    "text": "Compare with the slip →",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "after",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "activate",
+    "key": "applyShelf",
+    "text": "Recount confirmed · Check pickup",
+    "id": "applyShelf"
+   },
+   {
+    "kind": "after",
+    "id": "applyShelf",
+    "view": "Second Sitting\nDESK SLIP\nTABLEWARE BANK\n43 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:16 · 163 plates + 130 tumblers\n\nREVISED COUNT\n72 plates + 59 tumblers\nON HOLD · 5,040 ORDERS CHECKED\nWhich order for 14:16?\n\n13:12 · Shelf short by 7 plates + 5 tumblers. Counted 72 plates + 59 tumblers. Printed order at 14:16 · 169 plates + 145 tumblers for 163 plates + 130 tumblers. All options keep every booking.\n\nAt least 5 min spare with the fewest swaps. Five-minute buffer leaves 10 min.\n\nFewest changes\n4 min spare\nReady 14:12 · 0 adjacent swaps\nT1 → P2 → P1 → T2 → P3 → T3 → T4\n169 plates + 145 tumblers at 14:16\nMost time to spare\n13 min spare\nReady 14:03 · 5 adjacent swaps\nP3 → T1 → P2 → T2 → P1 → T3 → T4\n177 plates + 145 tumblers at 14:16\nFive-minute buffer\n10 min spare\nReady 14:06 · 2 adjacent swaps\nT1 → P2 → T2 → P3 → P1 → T3 → T4\n177 plates + 145 tumblers at 14:16\nWhat if the last required check takes five more minutes?\nWhat if the last required check takes one more minute?\nConfirm · Fewest changes\n\nTimes assume a 13:12 restart. Verify before confirming.\n\nChange the details\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nFewest changes\nPREVIEW\n\nReady at 14:12 · 4 min to spare. Confirm before continuing.\n\n13:00\nReady stock\n122 plates + 107 tumblers\n✓\n13:00\nNew pickup\n43 plates + 43 tumblers\n✓\n13:12\nShelf shortage\n7 plates + 5 tumblers\nCount\n13:12–13:15\nWait for T1\n13:15–13:28\nCheck T1\n50 tumblers\nIn\n13:28–13:40\nCheck P2\n44 plates\nIn\n13:40–13:59\nCheck P1\n53 plates\nIn\n13:59–14:12\nCheck T2\n36 tumblers\nIn\n14:16\nBooking 1\n163 plates + 130 tumblers\nOut\n14:12–14:25\nCheck P3\n61 plates\nIn\n14:25–14:41\nCheck T3\n32 tumblers\nIn\n14:41–15:02\nCheck T4\n46 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "keep",
+    "text": "Confirm · Fewest changes",
+    "id": "keep"
+   },
+   {
+    "kind": "after",
+    "id": "keep",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n43 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:16 · 163 plates + 130 tumblers\n\n13:12 · Shelf short by 7 plates + 5 tumblers. Counted 72 plates + 59 tumblers. All pickup times kept. Fewest changes · Ready 14:12 for 14:16.\n\nON SHELF\n72 plates + 59 tumblers\nSTEP 4 OF 11 · 13 MIN\nCheck T1\n\n50 tumblers\n\nWait until 13:15 for T1. Keep the station free.\n\nSTART\n13:15\nREADY BY\n13:28\n\nConfirm only when all listed pieces have cleared and reached the counter.\n\nReady at 13:28\nDelay or count mismatch\nShift Takeover · Check shelf\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n3 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n122 plates + 107 tumblers\n✓\n13:00\nNew pickup\n43 plates + 43 tumblers\n✓\n13:12\nShelf shortage\n7 plates + 5 tumblers\n✓\n13:12–13:15\nWait for T1\n13:15–13:28\nCheck T1\n50 tumblers\nIn\n13:28–13:40\nCheck P2\n44 plates\nIn\n13:40–13:59\nCheck P1\n53 plates\nIn\n13:59–14:12\nCheck T2\n36 tumblers\nIn\n14:16\nBooking 1\n163 plates + 130 tumblers\nOut\n14:12–14:25\nCheck P3\n61 plates\nIn\n14:25–14:41\nCheck T3\n32 tumblers\nIn\n14:41–15:02\nCheck T4\n46 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:28",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:40",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:59",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:12",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:25",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:41",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 15:02",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n43 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\n13:12 · Shelf short by 7 plates + 5 tumblers. Counted 72 plates + 59 tumblers. All pickup times kept. Fewest changes · Ready 14:12 for 14:16.\n\nON SHELF\n67 plates + 93 tumblers\nCOMPLETE\nAll lines checked\n\nKeep this summary with the shift notes.\n\nCopy shift notes\nPrint slip\nUndo last check\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n11 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n122 plates + 107 tumblers\n✓\n13:00\nNew pickup\n43 plates + 43 tumblers\n✓\n13:12\nShelf shortage\n7 plates + 5 tumblers\n✓\n13:12–13:15\nWait for T1\n13:15–13:28\nCheck T1\n50 tumblers\n✓\n13:28–13:40\nCheck P2\n44 plates\n✓\n13:40–13:59\nCheck P1\n53 plates\n✓\n13:59–14:12\nCheck T2\n36 tumblers\n✓\n14:16\nBooking 1\n163 plates + 130 tumblers\n✓\n14:12–14:25\nCheck P3\n61 plates\n✓\n14:25–14:41\nCheck T3\n32 tumblers\n✓\n14:41–15:02\nCheck T4\n46 tumblers\n✓\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   }
+  ]
+ },
+ "P3": {
+  "actions": [
+   "o e333=csv",
+   "o e335",
+   "o e404=0",
+   "o e499",
+   "o e500",
+   "o e522",
+   "o e778",
+   "o e25",
+   "o e122",
+   "o e240",
+   "o e312",
+   "r e24",
+   "r e122=65",
+   "r e124=66",
+   "r e126=13:20",
+   "r e130",
+   "r e209"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "regPaste",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,119,122,49,,\nPickup1,14:16,148,137,,,\nC1,13:35,67,0,,,17\nC2,13:06,31,0,,4,16\nC3,13:23,51,0,,4,16\nC4,13:39,0,49,,3,16\nC5,13:28,0,46,,0,11\nC6,13:33,0,36,,3,18\nC7,13:07,0,62,,4,19"
+   },
+   {
+    "kind": "activate",
+    "key": "regCheck",
+    "text": "Check pasted rows",
+    "id": "regCheck"
+   },
+   {
+    "kind": "after",
+    "id": "regCheck"
+   },
+   {
+    "kind": "entry",
+    "key": "F4 Held",
+    "value": "0"
+   },
+   {
+    "kind": "activate",
+    "key": "regConfirm",
+    "text": "",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "after",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "activate",
+    "key": "regUse",
+    "text": "Open checked plan →",
+    "id": "regUse"
+   },
+   {
+    "kind": "after",
+    "id": "regUse"
+   },
+   {
+    "kind": "activate",
+    "key": "Open desk slip",
+    "text": "Open desk slip",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "Open checklist",
+    "text": "Open checklist",
+    "id": ""
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Count and time match",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "Pass to the next volunteer",
+    "text": "Pass to the next volunteer",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "carryLink",
+    "text": "Copy handover link",
+    "id": "carryLink"
+   },
+   {
+    "kind": "after",
+    "id": "carryLink",
+    "link": "WzEsIld6RXNJbk5sZEhNaUxEYzRNQ3d4TVRrc01USXlMRFE1TENKd1lXbHlJaXhiV3pnMU5pd3hORGdzTVRNM1hWMHNXMXNpWVNJc05qY3NNQ3c0TVRVc01UZGRMRnNpWVNJc016RXNOQ3czT0RZc01UWmRMRnNpWVNJc05URXNOQ3c0TURNc01UWmRMRnNpWWlJc05Ea3NNeXc0TVRrc01UWmRMRnNpWWlJc05EWXNNQ3c0TURnc01URmRMRnNpWWlJc016WXNNeXc0TVRNc01UaGRMRnNpWWlJc05qSXNOQ3czT0Rjc01UbGRYVjAuMTQwMzI1Ni43ODAuNDkiLDAsW10sMixbWyJvIiwtMSwtMSw3ODAsMTE5LDEyMiwtMV0sWyJlIiwtMSwtMSw3ODAsLTQ5LC00OSwtMV0sWyJyIiwxLDc4Niw4MDIsMjcsMCwtMV0sWyJyIiw0LDgwOCw4MTksMCw0NiwtMV0sWyJyIiwwLDgxOSw4MzYsNjcsMCwtMV0sWyJyIiwzLDgzNiw4NTIsMCw0NiwtMV0sWyJmIiwwLC0xLDg1NiwtMTQ4LC0xMzcsLTFdLFsiciIsMiw4NTIsODY4LDQ3LDAsLTFdLFsiciIsNSw4NjgsODg2LDAsMzMsLTFdLFsiciIsNiw4ODYsOTA1LDAsNTgsLTFdXV0"
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "takeover",
+    "text": "Shift Takeover · Check shelf",
+    "id": "takeover"
+   },
+   {
+    "kind": "after",
+    "id": "takeover"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfA",
+    "value": "65"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfB",
+    "value": "66"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfTime",
+    "value": "13:20"
+   },
+   {
+    "kind": "activate",
+    "key": "checkShelf",
+    "text": "Compare with the slip →",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "after",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "activate",
+    "key": "applyShelf",
+    "text": "Recount confirmed · Check pickup",
+    "id": "applyShelf"
+   },
+   {
+    "kind": "after",
+    "id": "applyShelf",
+    "view": "Second Sitting\nDESK SLIP\nTABLEWARE BANK\n49 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:16 · 148 plates + 137 tumblers\n\nREVISED COUNT\n65 plates + 66 tumblers\nON HOLD · 5040 CRATE SEQUENCES CHECKED\nHold the pickup\n\n13:20 · Shelf short by 5 plates + 7 tumblers. Counted 65 plates + 66 tumblers.\n\nPrinted order at 14:16 · 159 plates + 112 tumblers\n\nDo not proceed without an agreed fix.\n\nKeep 14:16\n\nUse 13 tumblers or 16 plates. Count only spare pieces outside the shelf total.\n\nExtra plates\nExtra tumblers\n\nStill short. To keep the times, try adding 13 tumblers or 16 plates. Hold the handover.\n\nAsk for 14:20\n\nBooking 1 moves 4 min from 14:16. No extra pieces.\n\nP2 13:20–13:36 · T2 13:36–13:47\n\nThey agreed to 14:20 →\n\nNothing changes until you confirm. Recheck if the station can’t start at 13:20.\n\nChange the details\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nOriginal order\n2 / 10\n\nPaused · Original schedule below. Hold all handovers.\n\n13:00\nReady stock\n119 plates + 122 tumblers\n✓\n13:00\nNew pickup\n49 plates + 49 tumblers\n✓\n13:00–13:06\nWait for P2\n13:06–13:22\nCheck P2\n27 plates\nIn\n13:22–13:28\nWait for T2\n13:28–13:39\nCheck T2\n46 tumblers\nIn\n13:39–13:56\nCheck P1\n67 plates\nIn\n13:56–14:12\nCheck T1\n46 tumblers\nIn\n14:16\nBooking 1\n148 plates + 137 tumblers\nOut\n14:12–14:28\nCheck P3\n47 plates\nIn\n14:28–14:46\nCheck T3\n33 tumblers\nIn\n14:46–15:05\nCheck T4\n58 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   }
+  ]
+ },
+ "P4": {
+  "actions": [
+   "o e333=csv",
+   "o e335",
+   "o e450=1",
+   "o e501",
+   "o e502",
+   "o e526",
+   "o e780",
+   "o e25",
+   "o e119",
+   "o e234",
+   "o e303",
+   "r e24",
+   "r e119=57",
+   "r e121=55",
+   "r e123=13:11",
+   "r e127",
+   "r e203"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "regPaste",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,101,102,43,,\nPickup1,14:17,182,139,,,\nC1,13:05,56,0,,0,15\nC2,13:40,0,50,,0,13\nC3,13:34,54,0,,0,18\nC4,13:25,67,0,,7,13\nC5,13:18,0,48,,3,17\nC6,13:06,0,56,,2,13\nC7,13:14,0,33,,4,15"
+   },
+   {
+    "kind": "activate",
+    "key": "regCheck",
+    "text": "Check pasted rows",
+    "id": "regCheck"
+   },
+   {
+    "kind": "after",
+    "id": "regCheck"
+   },
+   {
+    "kind": "entry",
+    "key": "F7 Held",
+    "value": "1"
+   },
+   {
+    "kind": "activate",
+    "key": "regConfirm",
+    "text": "",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "after",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "activate",
+    "key": "regUse",
+    "text": "Open checked plan →",
+    "id": "regUse"
+   },
+   {
+    "kind": "after",
+    "id": "regUse"
+   },
+   {
+    "kind": "activate",
+    "key": "Desk slip",
+    "text": "Desk slip",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "Open checklist",
+    "text": "Open checklist",
+    "id": ""
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Count and time match",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "Pass to the next volunteer",
+    "text": "Pass to the next volunteer",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "carryLink",
+    "text": "Copy handover link",
+    "id": "carryLink"
+   },
+   {
+    "kind": "after",
+    "id": "carryLink",
+    "link": "WzEsIld6RXNJbk5sZEhNaUxEYzRNQ3d4TURFc01UQXlMRFF6TENKd1lXbHlJaXhiV3pnMU55d3hPRElzTVRNNVhWMHNXMXNpWVNJc05UWXNNQ3czT0RVc01UVmRMRnNpWWlJc05UQXNNQ3c0TWpBc01UTmRMRnNpWVNJc05UUXNNQ3c0TVRRc01UaGRMRnNpWVNJc05qY3NNU3c0TURVc01UTmRMRnNpWWlJc05EZ3NNeXczT1Rnc01UZGRMRnNpWWlJc05UWXNNaXczT0RZc01UTmRMRnNpWWlJc016TXNOQ3czT1RRc01UVmRYVjAuMDUzMTI0Ni43ODAuNDMiLDAsW10sMixbWyJvIiwtMSwtMSw3ODAsMTAxLDEwMiwtMV0sWyJlIiwtMSwtMSw3ODAsLTQzLC00MywtMV0sWyJyIiwwLDc4NSw4MDAsNTYsMCwtMV0sWyJyIiw1LDgwMCw4MTMsMCw1NCwtMV0sWyJyIiwzLDgxMyw4MjYsNjYsMCwtMV0sWyJyIiwxLDgyNiw4MzksMCw1MCwtMV0sWyJyIiwyLDgzOSw4NTcsNTQsMCwtMV0sWyJmIiwwLC0xLDg1NywtMTgyLC0xMzksLTFdLFsiciIsNCw4NTcsODc0LDAsNDUsLTFdLFsiciIsNiw4NzQsODg5LDAsMjksLTFdXV0"
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "takeover",
+    "text": "Shift Takeover · Check shelf",
+    "id": "takeover"
+   },
+   {
+    "kind": "after",
+    "id": "takeover"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfA",
+    "value": "57"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfB",
+    "value": "55"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfTime",
+    "value": "13:11"
+   },
+   {
+    "kind": "activate",
+    "key": "checkShelf",
+    "text": "Compare with the slip →",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "after",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "activate",
+    "key": "applyShelf",
+    "text": "Recount confirmed · Check pickup",
+    "id": "applyShelf"
+   },
+   {
+    "kind": "after",
+    "id": "applyShelf",
+    "view": "Second Sitting\nDESK SLIP\nTABLEWARE BANK\n43 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:17 · 182 plates + 139 tumblers\n\nREVISED COUNT\n57 plates + 55 tumblers\nON HOLD · 5040 CRATE SEQUENCES CHECKED\nHold the pickup\n\n13:11 · Shelf short by 1 plate + 4 tumblers. Counted 57 plates + 55 tumblers.\n\nPrinted order at 14:17 · 179 plates + 159 tumblers\n\nDo not proceed without an agreed fix.\n\nKeep 14:17\n\nUse 3 plates or 30 tumblers. Count only spare pieces outside the shelf total.\n\nExtra plates\nExtra tumblers\n\nStill short. To keep the times, try adding 3 plates or 30 tumblers. Hold the handover.\n\nAsk for 14:23\n\nBooking 1 moves 6 min from 14:17. No extra pieces.\n\nP1 13:11–13:26 · T3 13:26–13:39\n\nThey agreed to 14:23 →\n\nNothing changes until you confirm. Recheck if the station can’t start at 13:11.\n\nChange the details\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nOriginal order\n2 / 10\n\nPaused · Original schedule below. Hold all handovers.\n\n13:00\nReady stock\n101 plates + 102 tumblers\n✓\n13:00\nNew pickup\n43 plates + 43 tumblers\n✓\n13:00–13:05\nWait for P1\n13:05–13:20\nCheck P1\n56 plates\nIn\n13:20–13:33\nCheck T3\n54 tumblers\nIn\n13:33–13:46\nCheck P3\n66 plates\nIn\n13:46–13:59\nCheck T1\n50 tumblers\nIn\n13:59–14:17\nCheck P2\n54 plates\nIn\n14:17\nBooking 1\n182 plates + 139 tumblers\nOut\n14:17–14:34\nCheck T2\n45 tumblers\nIn\n14:34–14:49\nCheck T4\n29 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   }
+  ]
+ },
+ "P5": {
+  "actions": [
+   "o e333=csv",
+   "o e335",
+   "o e494=2",
+   "o e499",
+   "o e500",
+   "o e522",
+   "o e778",
+   "o e25",
+   "o e122",
+   "o e240",
+   "o e312",
+   "r e24",
+   "r e122=62",
+   "r e124=76",
+   "r e126=13:16",
+   "r e130",
+   "r e209",
+   "r e258",
+   "r e363",
+   "r e470",
+   "r e578",
+   "r e686",
+   "r e790",
+   "r e898",
+   "r e1004",
+   "r e1110"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "regPaste",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,111,123,47,,\nPickup1,14:27,134,170,,,\nC1,13:05,0,50,,4,18\nC2,13:09,0,37,,2,18\nC3,13:37,33,0,,4,17\nC4,13:31,0,49,,1,16\nC5,13:11,45,0,,2,20\nC6,13:12,0,65,,3,11\nC7,13:12,34,0,,,15"
+   },
+   {
+    "kind": "activate",
+    "key": "regCheck",
+    "text": "Check pasted rows",
+    "id": "regCheck"
+   },
+   {
+    "kind": "after",
+    "id": "regCheck"
+   },
+   {
+    "kind": "entry",
+    "key": "F10 Held",
+    "value": "2"
+   },
+   {
+    "kind": "activate",
+    "key": "regConfirm",
+    "text": "",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "after",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "activate",
+    "key": "regUse",
+    "text": "Open checked plan →",
+    "id": "regUse"
+   },
+   {
+    "kind": "after",
+    "id": "regUse"
+   },
+   {
+    "kind": "activate",
+    "key": "Open desk slip",
+    "text": "Open desk slip",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "Open checklist",
+    "text": "Open checklist",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Count and time match",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "Pass to the next volunteer",
+    "text": "Pass to the next volunteer",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "carryLink",
+    "text": "Copy handover link",
+    "id": "carryLink"
+   },
+   {
+    "kind": "after",
+    "id": "carryLink",
+    "link": "WzEsIld6RXNJbk5sZEhNaUxEYzRNQ3d4TVRFc01USXpMRFEzTENKd1lXbHlJaXhiV3pnMk55d3hNelFzTVRjd1hWMHNXMXNpWWlJc05UQXNOQ3czT0RVc01UaGRMRnNpWWlJc016Y3NNaXczT0Rrc01UaGRMRnNpWVNJc016TXNOQ3c0TVRjc01UZGRMRnNpWWlJc05Ea3NNU3c0TVRFc01UWmRMRnNpWVNJc05EVXNNaXczT1RFc01qQmRMRnNpWWlJc05qVXNNeXczT1RJc01URmRMRnNpWVNJc016UXNNaXczT1RJc01UVmRYVjAuMDMyNDE1Ni43ODAuNDciLDAsW10sMixbWyJvIiwtMSwtMSw3ODAsMTExLDEyMywtMV0sWyJlIiwtMSwtMSw3ODAsLTQ3LC00NywtMV0sWyJyIiwwLDc4NSw4MDMsMCw0NiwtMV0sWyJyIiwzLDgxMSw4MjcsMCw0OCwtMV0sWyJyIiwyLDgyNyw4NDQsMjksMCwtMV0sWyJyIiw0LDg0NCw4NjQsNDMsMCwtMV0sWyJmIiwwLC0xLDg2NywtMTM0LC0xNzAsLTFdLFsiciIsMSw4NjQsODgyLDAsMzUsLTFdLFsiciIsNSw4ODIsODkzLDAsNjIsLTFdLFsiciIsNiw4OTMsOTA4LDMyLDAsLTFdXV0"
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "takeover",
+    "text": "Shift Takeover · Check shelf",
+    "id": "takeover"
+   },
+   {
+    "kind": "after",
+    "id": "takeover"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfA",
+    "value": "62"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfB",
+    "value": "76"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfTime",
+    "value": "13:16"
+   },
+   {
+    "kind": "activate",
+    "key": "checkShelf",
+    "text": "Compare with the slip →",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "after",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "activate",
+    "key": "applyShelf",
+    "text": "Recount confirmed · Check pickup",
+    "id": "applyShelf"
+   },
+   {
+    "kind": "after",
+    "id": "applyShelf",
+    "view": "Second Sitting\nDESK SLIP\nTABLEWARE BANK\n47 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:27 · 134 plates + 170 tumblers\n\nREVISED COUNT\n62 plates + 76 tumblers\nON HOLD · 5,040 ORDERS CHECKED\nWhich order for 14:27?\n\n13:16 · Shelf short by 2 plates. Counted 62 plates + 76 tumblers. Printed order at 14:27 · 134 plates + 170 tumblers for 134 plates + 170 tumblers. All options keep every booking.\n\nAt least 5 min spare with the fewest swaps. Five-minute buffer leaves 5 min.\n\nFewest changes\n0 min spare\nReady 14:27 · 0 adjacent swaps\nT1 → T3 → P1 → P2 → T2 → T4 → P3\n134 plates + 170 tumblers at 14:27\nMost time to spare\n9 min spare\nReady 14:18 · 10 adjacent swaps\nP2 → T3 → T4 → P3 → T1 → P1 → T2\n137 plates + 186 tumblers at 14:27\nFive-minute buffer\n5 min spare\nReady 14:22 · 5 adjacent swaps\nT1 → P2 → P1 → T4 → T3 → T2 → P3\n134 plates + 184 tumblers at 14:27\nWhat if the last required check takes five more minutes?\nWhat if the last required check takes one more minute?\nConfirm · Most time to spare\n\nTimes assume a 13:16 restart. Verify before confirming.\n\nChange the details\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nMost time to spare\nPREVIEW\n\nReady at 14:18 · 9 min to spare. Confirm before continuing.\n\n13:00\nReady stock\n111 plates + 123 tumblers\n✓\n13:00\nNew pickup\n47 plates + 47 tumblers\n✓\n13:16\nShelf shortage\n2 plates\nCount\n13:16–13:36\nCheck P2\n43 plates\nIn\n13:36–13:52\nCheck T3\n48 tumblers\nIn\n13:52–14:03\nCheck T4\n62 tumblers\nIn\n14:03–14:18\nCheck P3\n32 plates\nIn\n14:27\nBooking 1\n134 plates + 170 tumblers\nOut\n14:18–14:36\nCheck T1\n46 tumblers\nIn\n14:36–14:53\nCheck P1\n29 plates\nIn\n14:53–15:11\nCheck T2\n35 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "keep",
+    "text": "Confirm · Most time to spare",
+    "id": "keep"
+   },
+   {
+    "kind": "after",
+    "id": "keep",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n47 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:27 · 134 plates + 170 tumblers\n\n13:16 · Shelf short by 2 plates. Counted 62 plates + 76 tumblers. All pickup times kept. Most time to spare · Ready 14:18 for 14:27.\n\nON SHELF\n62 plates + 76 tumblers\nSTEP 4 OF 11 · 20 MIN\nCheck P2\n\n43 plates\n\nSTART\n13:16\nREADY BY\n13:36\n\nConfirm only when all listed pieces have cleared and reached the counter.\n\nReady at 13:36\nDelay or count mismatch\nShift Takeover · Check shelf\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n3 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n111 plates + 123 tumblers\n✓\n13:00\nNew pickup\n47 plates + 47 tumblers\n✓\n13:16\nShelf shortage\n2 plates\n✓\n13:16–13:36\nCheck P2\n43 plates\nIn\n13:36–13:52\nCheck T3\n48 tumblers\nIn\n13:52–14:03\nCheck T4\n62 tumblers\nIn\n14:03–14:18\nCheck P3\n32 plates\nIn\n14:27\nBooking 1\n134 plates + 170 tumblers\nOut\n14:18–14:36\nCheck T1\n46 tumblers\nIn\n14:36–14:53\nCheck P1\n29 plates\nIn\n14:53–15:11\nCheck T2\n35 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:36",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:52",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:03",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:18",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:36",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:53",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 15:11",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n47 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\n13:16 · Shelf short by 2 plates. Counted 62 plates + 76 tumblers. All pickup times kept. Most time to spare · Ready 14:18 for 14:27.\n\nON SHELF\n32 plates + 97 tumblers\nCOMPLETE\nAll lines checked\n\nKeep this summary with the shift notes.\n\nCopy shift notes\nPrint slip\nUndo last check\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n11 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n111 plates + 123 tumblers\n✓\n13:00\nNew pickup\n47 plates + 47 tumblers\n✓\n13:16\nShelf shortage\n2 plates\n✓\n13:16–13:36\nCheck P2\n43 plates\n✓\n13:36–13:52\nCheck T3\n48 tumblers\n✓\n13:52–14:03\nCheck T4\n62 tumblers\n✓\n14:03–14:18\nCheck P3\n32 plates\n✓\n14:27\nBooking 1\n134 plates + 170 tumblers\n✓\n14:18–14:36\nCheck T1\n46 tumblers\n✓\n14:36–14:53\nCheck P1\n29 plates\n✓\n14:53–15:11\nCheck T2\n35 tumblers\n✓\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   }
+  ]
+ },
+ "P6": {
+  "actions": [
+   "o e333=csv",
+   "o e335",
+   "o e435=3",
+   "o e501",
+   "o e502",
+   "o e523",
+   "o e779",
+   "o e25",
+   "o e119",
+   "o e234",
+   "o e303",
+   "r e24",
+   "r e119=46",
+   "r e121=61",
+   "r e123=13:14",
+   "r e127",
+   "r e203",
+   "r e245",
+   "r e350",
+   "r e457",
+   "r e565",
+   "r e673",
+   "r e777",
+   "r e885",
+   "r e991",
+   "r e1097"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "regPaste",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,100,116,54,,\nPickup1,14:20,131,136,,,\nC1,13:07,0,34,,5,19\nC2,13:21,48,0,,1,20\nC3,13:17,47,0,,9,19\nC4,13:24,0,53,,2,12\nC5,13:10,0,43,,0,15\nC6,13:21,54,0,,5,15\nC7,13:36,0,45,,3,17"
+   },
+   {
+    "kind": "activate",
+    "key": "regCheck",
+    "text": "Check pasted rows",
+    "id": "regCheck"
+   },
+   {
+    "kind": "after",
+    "id": "regCheck"
+   },
+   {
+    "kind": "entry",
+    "key": "F6 Held",
+    "value": "3"
+   },
+   {
+    "kind": "activate",
+    "key": "regConfirm",
+    "text": "",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "after",
+    "id": "regConfirm"
+   },
+   {
+    "kind": "activate",
+    "key": "regUse",
+    "text": "Open checked plan →",
+    "id": "regUse"
+   },
+   {
+    "kind": "after",
+    "id": "regUse"
+   },
+   {
+    "kind": "activate",
+    "key": "Open desk slip",
+    "text": "Open desk slip",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "Open checklist",
+    "text": "Open checklist",
+    "id": ""
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Count and time match",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "Pass to the next volunteer",
+    "text": "Pass to the next volunteer",
+    "id": ""
+   },
+   {
+    "kind": "after",
+    "id": ""
+   },
+   {
+    "kind": "activate",
+    "key": "carryLink",
+    "text": "Copy handover link",
+    "id": "carryLink"
+   },
+   {
+    "kind": "after",
+    "id": "carryLink",
+    "link": "WzEsIld6RXNJbk5sZEhNaUxEYzRNQ3d4TURBc01URTJMRFUwTENKd1lXbHlJaXhiV3pnMk1Dd3hNekVzTVRNMlhWMHNXMXNpWWlJc016UXNOU3czT0Rjc01UbGRMRnNpWVNJc05EZ3NNU3c0TURFc01qQmRMRnNpWVNJc05EY3NNeXczT1Rjc01UbGRMRnNpWWlJc05UTXNNaXc0TURRc01USmRMRnNpWWlJc05ETXNNQ3czT1RBc01UVmRMRnNpWVNJc05UUXNOU3c0TURFc01UVmRMRnNpWWlJc05EVXNNeXc0TVRZc01UZGRYVjAuMDEyMzQ1Ni43ODAuNTQiLDAsW10sMixbWyJvIiwtMSwtMSw3ODAsMTAwLDExNiwtMV0sWyJlIiwtMSwtMSw3ODAsLTU0LC01NCwtMV0sWyJyIiwwLDc4Nyw4MDYsMCwyOSwtMV0sWyJyIiwxLDgwNiw4MjYsNDcsMCwtMV0sWyJyIiwyLDgyNiw4NDUsNDQsMCwtMV0sWyJyIiwzLDg0NSw4NTcsMCw1MSwtMV0sWyJmIiwwLC0xLDg2MCwtMTMxLC0xMzYsLTFdLFsiciIsNCw4NTcsODcyLDAsNDMsLTFdLFsiciIsNSw4NzIsODg3LDQ5LDAsLTFdLFsiciIsNiw4ODcsOTA0LDAsNDIsLTFdXV0"
+   },
+   {
+    "kind": "open",
+    "page": "/desk"
+   },
+   {
+    "kind": "activate",
+    "key": "takeover",
+    "text": "Shift Takeover · Check shelf",
+    "id": "takeover"
+   },
+   {
+    "kind": "after",
+    "id": "takeover"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfA",
+    "value": "46"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfB",
+    "value": "61"
+   },
+   {
+    "kind": "entry",
+    "key": "shelfTime",
+    "value": "13:14"
+   },
+   {
+    "kind": "activate",
+    "key": "checkShelf",
+    "text": "Compare with the slip →",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "after",
+    "id": "checkShelf"
+   },
+   {
+    "kind": "activate",
+    "key": "applyShelf",
+    "text": "Recount confirmed · Check pickup",
+    "id": "applyShelf"
+   },
+   {
+    "kind": "after",
+    "id": "applyShelf",
+    "view": "Second Sitting\nDESK SLIP\nTABLEWARE BANK\n54 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:20 · 131 plates + 136 tumblers\n\nREVISED COUNT\n46 plates + 61 tumblers\nON HOLD · 5,040 ORDERS CHECKED\nWhich order for 14:20?\n\n13:14 · Shelf short by 1 tumbler. Counted 46 plates + 61 tumblers. Printed order at 14:20 · 137 plates + 90 tumblers for 131 plates + 136 tumblers. All options keep every booking.\n\nAt least 5 min spare with the fewest swaps. Most time to spare leaves 5 min.\n\nFewest changes\n0 min spare\nReady 14:20 · 3 adjacent swaps\nT1 → P1 → T2 → P3 → P2 → T3 → T4\n142 plates + 141 tumblers at 14:20\nMost time to spare\n5 min spare\nReady 14:15 · 10 adjacent swaps\nT3 → P2 → T2 → P3 → T1 → P1 → T4\n139 plates + 155 tumblers at 14:20\nWhat if the last required check takes five more minutes?\nWhat if the last required check takes one more minute?\nConfirm · Most time to spare\n\nTimes assume a 13:14 restart. Verify before confirming.\n\nChange the details\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nMost time to spare\nPREVIEW\n\nReady at 14:15 · 5 min to spare. Confirm before continuing.\n\n13:00\nReady stock\n100 plates + 116 tumblers\n✓\n13:00\nNew pickup\n54 plates + 54 tumblers\n✓\n13:14\nShelf shortage\n1 tumbler\nCount\n13:14–13:29\nCheck T3\n43 tumblers\nIn\n13:29–13:48\nCheck P2\n44 plates\nIn\n13:48–14:00\nCheck T2\n51 tumblers\nIn\n14:00–14:15\nCheck P3\n49 plates\nIn\n14:20\nBooking 1\n131 plates + 136 tumblers\nOut\n14:15–14:34\nCheck T1\n29 tumblers\nIn\n14:34–14:54\nCheck P1\n47 plates\nIn\n14:54–15:11\nCheck T4\n42 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "keep",
+    "text": "Confirm · Most time to spare",
+    "id": "keep"
+   },
+   {
+    "kind": "after",
+    "id": "keep",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n54 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\nBooking 1 at 14:20 · 131 plates + 136 tumblers\n\n13:14 · Shelf short by 1 tumbler. Counted 46 plates + 61 tumblers. All pickup times kept. Most time to spare · Ready 14:15 for 14:20.\n\nON SHELF\n46 plates + 61 tumblers\nSTEP 4 OF 11 · 15 MIN\nCheck T3\n\n43 tumblers\n\nSTART\n13:14\nREADY BY\n13:29\n\nConfirm only when all listed pieces have cleared and reached the counter.\n\nReady at 13:29\nDelay or count mismatch\nShift Takeover · Check shelf\nCopy shift notes\nPrint slip\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n3 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n100 plates + 116 tumblers\n✓\n13:00\nNew pickup\n54 plates + 54 tumblers\n✓\n13:14\nShelf shortage\n1 tumbler\n✓\n13:14–13:29\nCheck T3\n43 tumblers\nIn\n13:29–13:48\nCheck P2\n44 plates\nIn\n13:48–14:00\nCheck T2\n51 tumblers\nIn\n14:00–14:15\nCheck P3\n49 plates\nIn\n14:20\nBooking 1\n131 plates + 136 tumblers\nOut\n14:15–14:34\nCheck T1\n29 tumblers\nIn\n14:34–14:54\nCheck P1\n47 plates\nIn\n14:54–15:11\nCheck T4\n42 tumblers\nIn\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:29",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 13:48",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:00",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:15",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Pickup completed",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:34",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 14:54",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm"
+   },
+   {
+    "kind": "activate",
+    "key": "confirm",
+    "text": "Ready at 15:11",
+    "id": "confirm"
+   },
+   {
+    "kind": "after",
+    "id": "confirm",
+    "view": "Second Sitting\nDESK SLIP\nREVISED SLIP\n54 sets already out.\n\nThe new pickup left at 13:00. Its pieces stay out of stock.\n\n13:14 · Shelf short by 1 tumbler. Counted 46 plates + 61 tumblers. All pickup times kept. Most time to spare · Ready 14:15 for 14:20.\n\nON SHELF\n55 plates + 90 tumblers\nCOMPLETE\nAll lines checked\n\nKeep this summary with the shift notes.\n\nCopy shift notes\nPrint slip\nUndo last check\n\nRead shift notes\nPass to the next volunteer\n\nCheck the date and latest copy with the team. Local times. +1 means tomorrow. This tab can restore checked lines and holds on reload. Save a shift file before leaving. Re-enter unconfirmed inputs.\n\nRunning order\n11 / 11\n\nStart–ready times for crates. Verify each release before the next pickup.\n\n13:00\nReady stock\n100 plates + 116 tumblers\n✓\n13:00\nNew pickup\n54 plates + 54 tumblers\n✓\n13:14\nShelf shortage\n1 tumbler\n✓\n13:14–13:29\nCheck T3\n43 tumblers\n✓\n13:29–13:48\nCheck P2\n44 plates\n✓\n13:48–14:00\nCheck T2\n51 tumblers\n✓\n14:00–14:15\nCheck P3\n49 plates\n✓\n14:20\nBooking 1\n131 plates + 136 tumblers\n✓\n14:15–14:34\nCheck T1\n29 tumblers\n✓\n14:34–14:54\nCheck P1\n47 plates\n✓\n14:54–15:11\nCheck T4\n42 tumblers\n✓\nOne station. Nothing clears automatically. Stop for a recount if the work or the stock differs."
+   }
+  ]
+ },
+ "S1": {
+  "actions": [
+   "o e6=csv",
+   "o e7",
+   "o e66=4",
+   "o e135=5361724",
+   "o e208",
+   "o e209",
+   "o e210",
+   "r e91=45",
+   "r e93=52",
+   "r e95=13:16",
+   "r e168",
+   "r e169",
+   "r e170",
+   "r e171",
+   "r e172",
+   "r e173",
+   "r e174",
+   "r e175",
+   "r e176"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "csv",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,85,89,35,,\nPickup1,14:26,153,183,,,\nC1,13:37,0,47,,5,11\nC2,13:36,0,31,,,11\nC3,13:24,60,0,,5,16\nC4,13:14,52,0,,0,21\nC5,13:14,53,0,,0,14\nC6,13:22,0,62,,4,11\nC7,13:25,0,35,,1,14"
+   },
+   {
+    "kind": "activate",
+    "key": "paste",
+    "text": "Paste into sheet",
+    "id": "paste"
+   },
+   {
+    "kind": "after",
+    "id": "paste"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "85",
+       "89",
+       "35",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:26",
+       "153",
+       "183",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:37",
+       "0",
+       "47",
+       "",
+       "5",
+       "11"
+      ],
+      [
+       "C2",
+       "13:36",
+       "0",
+       "31",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C3",
+       "13:24",
+       "60",
+       "0",
+       "",
+       "5",
+       "16"
+      ],
+      [
+       "C4",
+       "13:14",
+       "52",
+       "0",
+       "",
+       "0",
+       "21"
+      ],
+      [
+       "C5",
+       "13:14",
+       "53",
+       "0",
+       "",
+       "0",
+       "14"
+      ],
+      [
+       "C6",
+       "13:22",
+       "0",
+       "62",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C7",
+       "13:25",
+       "0",
+       "35",
+       "",
+       "1",
+       "14"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       817,
+       11,
+       817,
+       828,
+       0,
+       42
+      ],
+      [
+       2,
+       816,
+       11,
+       828,
+       839,
+       0,
+       27
+      ],
+      [
+       3,
+       804,
+       16,
+       839,
+       855,
+       55,
+       0
+      ],
+      [
+       4,
+       794,
+       21,
+       855,
+       876,
+       0,
+       0
+      ],
+      [
+       5,
+       794,
+       14,
+       876,
+       890,
+       0,
+       0
+      ],
+      [
+       6,
+       802,
+       11,
+       890,
+       901,
+       0,
+       0
+      ],
+      [
+       7,
+       805,
+       14,
+       901,
+       915,
+       0,
+       0
+      ]
+     ],
+     "p": 140,
+     "t": 158,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "F5 Held",
+    "value": "4"
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "5361724"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "85",
+       "89",
+       "35",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:26",
+       "153",
+       "183",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:37",
+       "0",
+       "47",
+       "",
+       "5",
+       "11"
+      ],
+      [
+       "C2",
+       "13:36",
+       "0",
+       "31",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C3",
+       "13:24",
+       "60",
+       "0",
+       "",
+       "5",
+       "16"
+      ],
+      [
+       "C4",
+       "13:14",
+       "52",
+       "0",
+       "",
+       "0",
+       "21"
+      ],
+      [
+       "C5",
+       "13:14",
+       "53",
+       "0",
+       "",
+       "0",
+       "14"
+      ],
+      [
+       "C6",
+       "13:22",
+       "0",
+       "62",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C7",
+       "13:25",
+       "0",
+       "35",
+       "",
+       "1",
+       "14"
+      ]
+     ],
+     "order": "5361724",
+     "restart": null
+    },
+    "result": {
+     "order": "5361724",
+     "grid": [
+      [
+       5,
+       794,
+       14,
+       794,
+       808,
+       53,
+       0
+      ],
+      [
+       3,
+       804,
+       16,
+       808,
+       824,
+       55,
+       0
+      ],
+      [
+       6,
+       802,
+       11,
+       824,
+       835,
+       0,
+       58
+      ],
+      [
+       1,
+       817,
+       11,
+       835,
+       846,
+       0,
+       42
+      ],
+      [
+       7,
+       805,
+       14,
+       846,
+       860,
+       0,
+       34
+      ],
+      [
+       2,
+       816,
+       11,
+       860,
+       871,
+       0,
+       0
+      ],
+      [
+       4,
+       794,
+       21,
+       871,
+       892,
+       0,
+       0
+      ]
+     ],
+     "p": 193,
+     "t": 223,
+     "offer": 35
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "ready",
+    "text": "Ready count verified",
+    "id": "ready"
+   },
+   {
+    "kind": "after",
+    "id": "ready"
+   },
+   {
+    "kind": "activate",
+    "key": "issue",
+    "text": "Pickup completed · 35 sets",
+    "id": "issue"
+   },
+   {
+    "kind": "after",
+    "id": "issue"
+   },
+   {
+    "kind": "activate",
+    "key": "share",
+    "text": "Share workbook",
+    "id": "share"
+   },
+   {
+    "kind": "share",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "85",
+       "89",
+       "35",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:26",
+       "153",
+       "183",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:37",
+       "0",
+       "47",
+       "",
+       "5",
+       "11"
+      ],
+      [
+       "C2",
+       "13:36",
+       "0",
+       "31",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C3",
+       "13:24",
+       "60",
+       "0",
+       "",
+       "5",
+       "16"
+      ],
+      [
+       "C4",
+       "13:14",
+       "52",
+       "0",
+       "",
+       "0",
+       "21"
+      ],
+      [
+       "C5",
+       "13:14",
+       "53",
+       "0",
+       "",
+       "0",
+       "14"
+      ],
+      [
+       "C6",
+       "13:22",
+       "0",
+       "62",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C7",
+       "13:25",
+       "0",
+       "35",
+       "",
+       "1",
+       "14"
+      ]
+     ],
+     "order": "5361724",
+     "restart": null
+    },
+    "result": {
+     "order": "5361724",
+     "grid": [
+      [
+       5,
+       794,
+       14,
+       794,
+       808,
+       53,
+       0
+      ],
+      [
+       3,
+       804,
+       16,
+       808,
+       824,
+       55,
+       0
+      ],
+      [
+       6,
+       802,
+       11,
+       824,
+       835,
+       0,
+       58
+      ],
+      [
+       1,
+       817,
+       11,
+       835,
+       846,
+       0,
+       42
+      ],
+      [
+       7,
+       805,
+       14,
+       846,
+       860,
+       0,
+       34
+      ],
+      [
+       2,
+       816,
+       11,
+       860,
+       871,
+       0,
+       0
+      ],
+      [
+       4,
+       794,
+       21,
+       871,
+       892,
+       0,
+       0
+      ]
+     ],
+     "p": 193,
+     "t": 223,
+     "offer": 35
+    }
+   },
+   {
+    "kind": "after",
+    "id": "share"
+   },
+   {
+    "kind": "open",
+    "page": "/receive"
+   },
+   {
+    "kind": "entry",
+    "key": "p",
+    "value": "45"
+   },
+   {
+    "kind": "entry",
+    "key": "t",
+    "value": "52"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "85",
+       "89",
+       "35",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:26",
+       "153",
+       "183",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:37",
+       "0",
+       "47",
+       "",
+       "5",
+       "11"
+      ],
+      [
+       "C2",
+       "13:36",
+       "0",
+       "31",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C3",
+       "13:24",
+       "60",
+       "0",
+       "",
+       "5",
+       "16"
+      ],
+      [
+       "C4",
+       "13:14",
+       "52",
+       "0",
+       "",
+       "0",
+       "21"
+      ],
+      [
+       "C5",
+       "13:14",
+       "53",
+       "0",
+       "",
+       "0",
+       "14"
+      ],
+      [
+       "C6",
+       "13:22",
+       "0",
+       "62",
+       "",
+       "4",
+       "11"
+      ],
+      [
+       "C7",
+       "13:25",
+       "0",
+       "35",
+       "",
+       "1",
+       "14"
+      ]
+     ],
+     "order": "5361724",
+     "restart": [
+      "13:16",
+      "45",
+      "52"
+     ]
+    },
+    "result": {
+     "order": "5361724",
+     "grid": [
+      [
+       5,
+       794,
+       14,
+       796,
+       810,
+       53,
+       0
+      ],
+      [
+       3,
+       804,
+       16,
+       810,
+       826,
+       55,
+       0
+      ],
+      [
+       6,
+       802,
+       11,
+       826,
+       837,
+       0,
+       58
+      ],
+      [
+       1,
+       817,
+       11,
+       837,
+       848,
+       0,
+       42
+      ],
+      [
+       7,
+       805,
+       14,
+       848,
+       862,
+       0,
+       34
+      ],
+      [
+       2,
+       816,
+       11,
+       862,
+       873,
+       0,
+       0
+      ],
+      [
+       4,
+       794,
+       21,
+       873,
+       894,
+       0,
+       0
+      ]
+     ],
+     "p": 153,
+     "t": 186,
+     "offer": 0
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "at",
+    "value": "13:16"
+   },
+   {
+    "kind": "activate",
+    "key": "decision",
+    "text": "Confirm order",
+    "id": "decision"
+   },
+   {
+    "kind": "after",
+    "id": "decision"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:30 · C5 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:46 · C3 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:57 · C6 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:08 · C1 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:22 · C7 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:26 · Booking collected",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:33 · C2 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:54 · C4 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step",
+    "view": "Prepared.xlsx · Register\n\nYellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.\n\nRow\tTime\tPlates\tTumblers\tSets\tHeld\tMinutes\nReady\t13:00\t85\t89\t35\t\t\nPickup1\t14:26\t153\t183\t\t\t\nC1\t13:37\t0\t47\t\t5\t11\nC2\t13:36\t0\t31\t\t4\t11\nC3\t13:24\t60\t0\t\t5\t16\nC4\t13:14\t52\t0\t\t0\t21\nC5\t13:14\t53\t0\t\t0\t14\nC6\t13:22\t0\t62\t\t4\t11\nC7\t13:25\t0\t35\t\t1\t14\n\nReady stock counted · 35 sets already out. Original stock above. Enter actual shelf after pickup.\n\nCounted plates Counted tumblers Restart HH:MM \nQueue A5:A11 · seven crate digits Type a new order to test it.\n\nFits · By 14:26 before new issue or booking: 153 plates and 186 tumblers. Need 153 and 183.\n\nQueue\tArrival\tMinutes\tStart\tFinish\tP by due\tT by due\nC5\t13:14\t14\t13:16\t13:30\t53\t0\nC3\t13:24\t16\t13:30\t13:46\t55\t0\nC6\t13:22\t11\t13:46\t13:57\t0\t58\nC1\t13:37\t11\t13:57\t14:08\t0\t42\nC7\t13:25\t14\t14:08\t14:22\t0\t34\nC2\t13:36\t11\t14:22\t14:33\t0\t0\nC4\t13:14\t21\t14:33\t14:54\t0\t0\nShift complete"
+   }
+  ]
+ },
+ "S2": {
+  "actions": [
+   "o e6=csv",
+   "o e7",
+   "o e105=3",
+   "o e135=6514327",
+   "o e276",
+   "o e277",
+   "o e278",
+   "r e91=72",
+   "r e93=59",
+   "r e95=13:12",
+   "r e168",
+   "r e169",
+   "r e170",
+   "r e171",
+   "r e172",
+   "r e173",
+   "r e174",
+   "r e175",
+   "r e176"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "csv",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,122,107,43,,\nPickup1,14:16,163,130,,,\nC1,13:15,0,50,,0,13\nC2,13:39,54,0,,1,19\nC3,13:40,0,41,,5,13\nC4,13:24,44,0,,0,12\nC5,13:10,64,0,,9,13\nC6,13:08,0,36,,4,16\nC7,13:26,0,49,,3,21"
+   },
+   {
+    "kind": "activate",
+    "key": "paste",
+    "text": "Paste into sheet",
+    "id": "paste"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "122",
+       "107",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "163",
+       "130",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:15",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C2",
+       "13:39",
+       "54",
+       "0",
+       "",
+       "1",
+       "19"
+      ],
+      [
+       "C3",
+       "13:40",
+       "0",
+       "41",
+       "",
+       "5",
+       "13"
+      ],
+      [
+       "C4",
+       "13:24",
+       "44",
+       "0",
+       "",
+       "0",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "64",
+       "0",
+       "",
+       "9",
+       "13"
+      ],
+      [
+       "C6",
+       "13:08",
+       "0",
+       "36",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C7",
+       "13:26",
+       "0",
+       "49",
+       "",
+       "3",
+       "21"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       795,
+       13,
+       795,
+       808,
+       0,
+       50
+      ],
+      [
+       2,
+       819,
+       19,
+       819,
+       838,
+       53,
+       0
+      ],
+      [
+       3,
+       820,
+       13,
+       838,
+       851,
+       0,
+       36
+      ],
+      [
+       4,
+       804,
+       12,
+       851,
+       863,
+       0,
+       0
+      ],
+      [
+       5,
+       790,
+       13,
+       863,
+       876,
+       0,
+       0
+      ],
+      [
+       6,
+       788,
+       16,
+       876,
+       892,
+       0,
+       0
+      ],
+      [
+       7,
+       806,
+       21,
+       892,
+       913,
+       0,
+       0
+      ]
+     ],
+     "p": 175,
+     "t": 193,
+     "offer": 12
+    }
+   },
+   {
+    "kind": "after",
+    "id": "paste"
+   },
+   {
+    "kind": "entry",
+    "key": "F8 Held",
+    "value": "3"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "122",
+       "107",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "163",
+       "130",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:15",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C2",
+       "13:39",
+       "54",
+       "0",
+       "",
+       "1",
+       "19"
+      ],
+      [
+       "C3",
+       "13:40",
+       "0",
+       "41",
+       "",
+       "5",
+       "13"
+      ],
+      [
+       "C4",
+       "13:24",
+       "44",
+       "0",
+       "",
+       "0",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "64",
+       "0",
+       "",
+       "3",
+       "13"
+      ],
+      [
+       "C6",
+       "13:08",
+       "0",
+       "36",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C7",
+       "13:26",
+       "0",
+       "49",
+       "",
+       "3",
+       "21"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       795,
+       13,
+       795,
+       808,
+       0,
+       50
+      ],
+      [
+       2,
+       819,
+       19,
+       819,
+       838,
+       53,
+       0
+      ],
+      [
+       3,
+       820,
+       13,
+       838,
+       851,
+       0,
+       36
+      ],
+      [
+       4,
+       804,
+       12,
+       851,
+       863,
+       0,
+       0
+      ],
+      [
+       5,
+       790,
+       13,
+       863,
+       876,
+       0,
+       0
+      ],
+      [
+       6,
+       788,
+       16,
+       876,
+       892,
+       0,
+       0
+      ],
+      [
+       7,
+       806,
+       21,
+       892,
+       913,
+       0,
+       0
+      ]
+     ],
+     "p": 175,
+     "t": 193,
+     "offer": 12
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "6514327"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "122",
+       "107",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "163",
+       "130",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:15",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C2",
+       "13:39",
+       "54",
+       "0",
+       "",
+       "1",
+       "19"
+      ],
+      [
+       "C3",
+       "13:40",
+       "0",
+       "41",
+       "",
+       "5",
+       "13"
+      ],
+      [
+       "C4",
+       "13:24",
+       "44",
+       "0",
+       "",
+       "0",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "64",
+       "0",
+       "",
+       "3",
+       "13"
+      ],
+      [
+       "C6",
+       "13:08",
+       "0",
+       "36",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C7",
+       "13:26",
+       "0",
+       "49",
+       "",
+       "3",
+       "21"
+      ]
+     ],
+     "order": "6514327",
+     "restart": null
+    },
+    "result": {
+     "order": "6514327",
+     "grid": [
+      [
+       6,
+       788,
+       16,
+       788,
+       804,
+       0,
+       32
+      ],
+      [
+       5,
+       790,
+       13,
+       804,
+       817,
+       61,
+       0
+      ],
+      [
+       1,
+       795,
+       13,
+       817,
+       830,
+       0,
+       50
+      ],
+      [
+       4,
+       804,
+       12,
+       830,
+       842,
+       44,
+       0
+      ],
+      [
+       3,
+       820,
+       13,
+       842,
+       855,
+       0,
+       36
+      ],
+      [
+       2,
+       819,
+       19,
+       855,
+       874,
+       0,
+       0
+      ],
+      [
+       7,
+       806,
+       21,
+       874,
+       895,
+       0,
+       0
+      ]
+     ],
+     "p": 227,
+     "t": 225,
+     "offer": 43
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "ready",
+    "text": "Ready count verified",
+    "id": "ready"
+   },
+   {
+    "kind": "after",
+    "id": "ready"
+   },
+   {
+    "kind": "activate",
+    "key": "issue",
+    "text": "Pickup completed · 43 sets",
+    "id": "issue"
+   },
+   {
+    "kind": "after",
+    "id": "issue"
+   },
+   {
+    "kind": "activate",
+    "key": "share",
+    "text": "Share workbook",
+    "id": "share"
+   },
+   {
+    "kind": "share",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "122",
+       "107",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "163",
+       "130",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:15",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C2",
+       "13:39",
+       "54",
+       "0",
+       "",
+       "1",
+       "19"
+      ],
+      [
+       "C3",
+       "13:40",
+       "0",
+       "41",
+       "",
+       "5",
+       "13"
+      ],
+      [
+       "C4",
+       "13:24",
+       "44",
+       "0",
+       "",
+       "0",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "64",
+       "0",
+       "",
+       "3",
+       "13"
+      ],
+      [
+       "C6",
+       "13:08",
+       "0",
+       "36",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C7",
+       "13:26",
+       "0",
+       "49",
+       "",
+       "3",
+       "21"
+      ]
+     ],
+     "order": "6514327",
+     "restart": null
+    },
+    "result": {
+     "order": "6514327",
+     "grid": [
+      [
+       6,
+       788,
+       16,
+       788,
+       804,
+       0,
+       32
+      ],
+      [
+       5,
+       790,
+       13,
+       804,
+       817,
+       61,
+       0
+      ],
+      [
+       1,
+       795,
+       13,
+       817,
+       830,
+       0,
+       50
+      ],
+      [
+       4,
+       804,
+       12,
+       830,
+       842,
+       44,
+       0
+      ],
+      [
+       3,
+       820,
+       13,
+       842,
+       855,
+       0,
+       36
+      ],
+      [
+       2,
+       819,
+       19,
+       855,
+       874,
+       0,
+       0
+      ],
+      [
+       7,
+       806,
+       21,
+       874,
+       895,
+       0,
+       0
+      ]
+     ],
+     "p": 227,
+     "t": 225,
+     "offer": 43
+    }
+   },
+   {
+    "kind": "after",
+    "id": "share"
+   },
+   {
+    "kind": "open",
+    "page": "/receive"
+   },
+   {
+    "kind": "entry",
+    "key": "p",
+    "value": "72"
+   },
+   {
+    "kind": "entry",
+    "key": "t",
+    "value": "59"
+   },
+   {
+    "kind": "entry",
+    "key": "at",
+    "value": "13:12"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "122",
+       "107",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "163",
+       "130",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:15",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C2",
+       "13:39",
+       "54",
+       "0",
+       "",
+       "1",
+       "19"
+      ],
+      [
+       "C3",
+       "13:40",
+       "0",
+       "41",
+       "",
+       "5",
+       "13"
+      ],
+      [
+       "C4",
+       "13:24",
+       "44",
+       "0",
+       "",
+       "0",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "64",
+       "0",
+       "",
+       "3",
+       "13"
+      ],
+      [
+       "C6",
+       "13:08",
+       "0",
+       "36",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C7",
+       "13:26",
+       "0",
+       "49",
+       "",
+       "3",
+       "21"
+      ]
+     ],
+     "order": "6514327",
+     "restart": [
+      "13:12",
+      "72",
+      "59"
+     ]
+    },
+    "result": {
+     "order": "6514327",
+     "grid": [
+      [
+       6,
+       788,
+       16,
+       792,
+       808,
+       0,
+       32
+      ],
+      [
+       5,
+       790,
+       13,
+       808,
+       821,
+       61,
+       0
+      ],
+      [
+       1,
+       795,
+       13,
+       821,
+       834,
+       0,
+       50
+      ],
+      [
+       4,
+       804,
+       12,
+       834,
+       846,
+       44,
+       0
+      ],
+      [
+       3,
+       820,
+       13,
+       846,
+       859,
+       0,
+       0
+      ],
+      [
+       2,
+       819,
+       19,
+       859,
+       878,
+       0,
+       0
+      ],
+      [
+       7,
+       806,
+       21,
+       878,
+       899,
+       0,
+       0
+      ]
+     ],
+     "p": 177,
+     "t": 141,
+     "offer": 0
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "decision",
+    "text": "Confirm order",
+    "id": "decision"
+   },
+   {
+    "kind": "after",
+    "id": "decision"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:28 · C6 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:41 · C5 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:54 · C1 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:06 · C4 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:16 · Booking collected",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:19 · C3 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:38 · C2 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:59 · C7 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step",
+    "view": "Prepared.xlsx · Register\n\nYellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.\n\nRow\tTime\tPlates\tTumblers\tSets\tHeld\tMinutes\nReady\t13:00\t122\t107\t43\t\t\nPickup1\t14:16\t163\t130\t\t\t\nC1\t13:15\t0\t50\t\t0\t13\nC2\t13:39\t54\t0\t\t1\t19\nC3\t13:40\t0\t41\t\t5\t13\nC4\t13:24\t44\t0\t\t0\t12\nC5\t13:10\t64\t0\t\t3\t13\nC6\t13:08\t0\t36\t\t4\t16\nC7\t13:26\t0\t49\t\t3\t21\n\nReady stock counted · 43 sets already out. Original stock above. Enter actual shelf after pickup.\n\nCounted plates Counted tumblers Restart HH:MM \nQueue A5:A11 · seven crate digits Type a new order to test it.\n\nFits · By 14:16 before new issue or booking: 177 plates and 141 tumblers. Need 163 and 130.\n\nQueue\tArrival\tMinutes\tStart\tFinish\tP by due\tT by due\nC6\t13:08\t16\t13:12\t13:28\t0\t32\nC5\t13:10\t13\t13:28\t13:41\t61\t0\nC1\t13:15\t13\t13:41\t13:54\t0\t50\nC4\t13:24\t12\t13:54\t14:06\t44\t0\nC3\t13:40\t13\t14:06\t14:19\t0\t0\nC2\t13:39\t19\t14:19\t14:38\t0\t0\nC7\t13:26\t21\t14:38\t14:59\t0\t0\nShift complete"
+   }
+  ]
+ },
+ "S3": {
+  "actions": [
+   "o e6=csv",
+   "o e7",
+   "o e53=0",
+   "o e135=7315246",
+   "o e208",
+   "o e209",
+   "o e210",
+   "r e91=65",
+   "r e93=66",
+   "r e95=13:20",
+   "r e97=2514376",
+   "r e97=3514276",
+   "r e97=2534176",
+   "r e372"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "csv",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,119,122,49,,\nPickup1,14:16,148,137,,,\nC1,13:35,67,0,,,17\nC2,13:06,31,0,,4,16\nC3,13:23,51,0,,4,16\nC4,13:39,0,49,,3,16\nC5,13:28,0,46,,0,11\nC6,13:33,0,36,,3,18\nC7,13:07,0,62,,4,19"
+   },
+   {
+    "kind": "activate",
+    "key": "paste",
+    "text": "Paste into sheet",
+    "id": "paste"
+   },
+   {
+    "kind": "after",
+    "id": "paste"
+   },
+   {
+    "kind": "entry",
+    "key": "F4 Held",
+    "value": "0"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       815,
+       17,
+       815,
+       832,
+       67,
+       0
+      ],
+      [
+       2,
+       786,
+       16,
+       832,
+       848,
+       27,
+       0
+      ],
+      [
+       3,
+       803,
+       16,
+       848,
+       864,
+       0,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       864,
+       880,
+       0,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       880,
+       891,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       891,
+       909,
+       0,
+       0
+      ],
+      [
+       7,
+       787,
+       19,
+       909,
+       928,
+       0,
+       0
+      ]
+     ],
+     "p": 213,
+     "t": 122,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "7315246"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "7315246",
+     "restart": null
+    },
+    "result": {
+     "order": "7315246",
+     "grid": [
+      [
+       7,
+       787,
+       19,
+       787,
+       806,
+       0,
+       58
+      ],
+      [
+       3,
+       803,
+       16,
+       806,
+       822,
+       47,
+       0
+      ],
+      [
+       1,
+       815,
+       17,
+       822,
+       839,
+       67,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       839,
+       850,
+       0,
+       46
+      ],
+      [
+       2,
+       786,
+       16,
+       850,
+       866,
+       0,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       866,
+       882,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       882,
+       900,
+       0,
+       0
+      ]
+     ],
+     "p": 233,
+     "t": 226,
+     "offer": 49
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "ready",
+    "text": "Ready count verified",
+    "id": "ready"
+   },
+   {
+    "kind": "after",
+    "id": "ready"
+   },
+   {
+    "kind": "activate",
+    "key": "issue",
+    "text": "Pickup completed · 49 sets",
+    "id": "issue"
+   },
+   {
+    "kind": "after",
+    "id": "issue"
+   },
+   {
+    "kind": "activate",
+    "key": "share",
+    "text": "Share workbook",
+    "id": "share"
+   },
+   {
+    "kind": "share",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "7315246",
+     "restart": null
+    },
+    "result": {
+     "order": "7315246",
+     "grid": [
+      [
+       7,
+       787,
+       19,
+       787,
+       806,
+       0,
+       58
+      ],
+      [
+       3,
+       803,
+       16,
+       806,
+       822,
+       47,
+       0
+      ],
+      [
+       1,
+       815,
+       17,
+       822,
+       839,
+       67,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       839,
+       850,
+       0,
+       46
+      ],
+      [
+       2,
+       786,
+       16,
+       850,
+       866,
+       0,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       866,
+       882,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       882,
+       900,
+       0,
+       0
+      ]
+     ],
+     "p": 233,
+     "t": 226,
+     "offer": 49
+    }
+   },
+   {
+    "kind": "after",
+    "id": "share"
+   },
+   {
+    "kind": "open",
+    "page": "/receive"
+   },
+   {
+    "kind": "entry",
+    "key": "p",
+    "value": "65"
+   },
+   {
+    "kind": "entry",
+    "key": "t",
+    "value": "66"
+   },
+   {
+    "kind": "entry",
+    "key": "at",
+    "value": "13:20"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "7315246",
+     "restart": [
+      "13:20",
+      "65",
+      "66"
+     ]
+    },
+    "result": {
+     "order": "7315246",
+     "grid": [
+      [
+       7,
+       787,
+       19,
+       800,
+       819,
+       0,
+       58
+      ],
+      [
+       3,
+       803,
+       16,
+       819,
+       835,
+       47,
+       0
+      ],
+      [
+       1,
+       815,
+       17,
+       835,
+       852,
+       67,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       852,
+       863,
+       0,
+       0
+      ],
+      [
+       2,
+       786,
+       16,
+       863,
+       879,
+       0,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       879,
+       895,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       895,
+       913,
+       0,
+       0
+      ]
+     ],
+     "p": 179,
+     "t": 124,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "2514376"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "2514376",
+     "restart": [
+      "13:20",
+      "65",
+      "66"
+     ]
+    },
+    "result": {
+     "order": "2514376",
+     "grid": [
+      [
+       2,
+       786,
+       16,
+       800,
+       816,
+       27,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       816,
+       827,
+       0,
+       46
+      ],
+      [
+       1,
+       815,
+       17,
+       827,
+       844,
+       67,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       844,
+       860,
+       0,
+       0
+      ],
+      [
+       3,
+       803,
+       16,
+       860,
+       876,
+       0,
+       0
+      ],
+      [
+       7,
+       787,
+       19,
+       876,
+       895,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       895,
+       913,
+       0,
+       0
+      ]
+     ],
+     "p": 159,
+     "t": 112,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "3514276",
+     "restart": [
+      "13:20",
+      "65",
+      "66"
+     ]
+    },
+    "result": {
+     "order": "3514276",
+     "grid": [
+      [
+       3,
+       803,
+       16,
+       803,
+       819,
+       47,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       819,
+       830,
+       0,
+       46
+      ],
+      [
+       1,
+       815,
+       17,
+       830,
+       847,
+       67,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       847,
+       863,
+       0,
+       0
+      ],
+      [
+       2,
+       786,
+       16,
+       863,
+       879,
+       0,
+       0
+      ],
+      [
+       7,
+       787,
+       19,
+       879,
+       898,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       898,
+       916,
+       0,
+       0
+      ]
+     ],
+     "p": 179,
+     "t": 112,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "3514276"
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "2534176"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "119",
+       "122",
+       "49",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:16",
+       "148",
+       "137",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:35",
+       "67",
+       "0",
+       "",
+       "0",
+       "17"
+      ],
+      [
+       "C2",
+       "13:06",
+       "31",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C3",
+       "13:23",
+       "51",
+       "0",
+       "",
+       "4",
+       "16"
+      ],
+      [
+       "C4",
+       "13:39",
+       "0",
+       "49",
+       "",
+       "3",
+       "16"
+      ],
+      [
+       "C5",
+       "13:28",
+       "0",
+       "46",
+       "",
+       "0",
+       "11"
+      ],
+      [
+       "C6",
+       "13:33",
+       "0",
+       "36",
+       "",
+       "3",
+       "18"
+      ],
+      [
+       "C7",
+       "13:07",
+       "0",
+       "62",
+       "",
+       "4",
+       "19"
+      ]
+     ],
+     "order": "2534176",
+     "restart": [
+      "13:20",
+      "65",
+      "66"
+     ]
+    },
+    "result": {
+     "order": "2534176",
+     "grid": [
+      [
+       2,
+       786,
+       16,
+       800,
+       816,
+       27,
+       0
+      ],
+      [
+       5,
+       808,
+       11,
+       816,
+       827,
+       0,
+       46
+      ],
+      [
+       3,
+       803,
+       16,
+       827,
+       843,
+       47,
+       0
+      ],
+      [
+       4,
+       819,
+       16,
+       843,
+       859,
+       0,
+       0
+      ],
+      [
+       1,
+       815,
+       17,
+       859,
+       876,
+       0,
+       0
+      ],
+      [
+       7,
+       787,
+       19,
+       876,
+       895,
+       0,
+       0
+      ],
+      [
+       6,
+       813,
+       18,
+       895,
+       913,
+       0,
+       0
+      ]
+     ],
+     "p": 139,
+     "t": 112,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "decision",
+    "text": "Record hold",
+    "id": "decision"
+   },
+   {
+    "kind": "after",
+    "id": "decision",
+    "view": "Prepared.xlsx · Register\n\nYellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.\n\nRow\tTime\tPlates\tTumblers\tSets\tHeld\tMinutes\nReady\t13:00\t119\t122\t49\t\t\nPickup1\t14:16\t148\t137\t\t\t\nC1\t13:35\t67\t0\t\t0\t17\nC2\t13:06\t31\t0\t\t4\t16\nC3\t13:23\t51\t0\t\t4\t16\nC4\t13:39\t0\t49\t\t3\t16\nC5\t13:28\t0\t46\t\t0\t11\nC6\t13:33\t0\t36\t\t3\t18\nC7\t13:07\t0\t62\t\t4\t19\n\nReady stock counted · 49 sets already out. Original stock above. Enter actual shelf after pickup.\n\nCounted plates Counted tumblers Restart HH:MM \nQueue A5:A11 · seven crate digits Type a new order to test it.\n\nHOLD on this order · By 14:16 before new issue or booking: 139 plates and 112 tumblers. Need 148 and 137.\n\nQueue\tArrival\tMinutes\tStart\tFinish\tP by due\tT by due\nC2\t13:06\t16\t13:20\t13:36\t27\t0\nC5\t13:28\t11\t13:36\t13:47\t0\t46\nC3\t13:23\t16\t13:47\t14:03\t47\t0\nC4\t13:39\t16\t14:03\t14:19\t0\t0\nC1\t13:35\t17\t14:19\t14:36\t0\t0\nC7\t13:07\t19\t14:36\t14:55\t0\t0\nC6\t13:33\t18\t14:55\t15:13\t0\t0\nOn hold. No issue."
+   }
+  ]
+ },
+ "S4": {
+  "actions": [
+   "o e6=csv",
+   "o e7",
+   "o e92=1",
+   "o e135=1642357",
+   "o e276",
+   "o e277",
+   "o e278",
+   "r e91=57",
+   "r e93=55",
+   "r e95=13:11",
+   "r e97=1462357",
+   "r e97=1643257",
+   "r e97=1642357",
+   "r e372"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "csv",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,101,102,43,,\nPickup1,14:17,182,139,,,\nC1,13:05,56,0,,0,15\nC2,13:40,0,50,,0,13\nC3,13:34,54,0,,0,18\nC4,13:25,67,0,,7,13\nC5,13:18,0,48,,3,17\nC6,13:06,0,56,,2,13\nC7,13:14,0,33,,4,15"
+   },
+   {
+    "kind": "activate",
+    "key": "paste",
+    "text": "Paste into sheet",
+    "id": "paste"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "7",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       785,
+       800,
+       56,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       820,
+       833,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       833,
+       851,
+       54,
+       0
+      ],
+      [
+       4,
+       805,
+       13,
+       851,
+       864,
+       0,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       864,
+       881,
+       0,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       881,
+       894,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       894,
+       909,
+       0,
+       0
+      ]
+     ],
+     "p": 211,
+     "t": 152,
+     "offer": 13
+    }
+   },
+   {
+    "kind": "after",
+    "id": "paste"
+   },
+   {
+    "kind": "entry",
+    "key": "F7 Held",
+    "value": "1"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       785,
+       800,
+       56,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       820,
+       833,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       833,
+       851,
+       54,
+       0
+      ],
+      [
+       4,
+       805,
+       13,
+       851,
+       864,
+       0,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       864,
+       881,
+       0,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       881,
+       894,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       894,
+       909,
+       0,
+       0
+      ]
+     ],
+     "p": 211,
+     "t": 152,
+     "offer": 13
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "1642357"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1642357",
+     "restart": null
+    },
+    "result": {
+     "order": "1642357",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       785,
+       800,
+       56,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       800,
+       813,
+       0,
+       54
+      ],
+      [
+       4,
+       805,
+       13,
+       813,
+       826,
+       66,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       826,
+       839,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       839,
+       857,
+       54,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       857,
+       874,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       874,
+       889,
+       0,
+       0
+      ]
+     ],
+     "p": 277,
+     "t": 206,
+     "offer": 43
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "ready",
+    "text": "Ready count verified",
+    "id": "ready"
+   },
+   {
+    "kind": "after",
+    "id": "ready"
+   },
+   {
+    "kind": "activate",
+    "key": "issue",
+    "text": "Pickup completed · 43 sets",
+    "id": "issue"
+   },
+   {
+    "kind": "after",
+    "id": "issue"
+   },
+   {
+    "kind": "activate",
+    "key": "share",
+    "text": "Share workbook",
+    "id": "share"
+   },
+   {
+    "kind": "share",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1642357",
+     "restart": null
+    },
+    "result": {
+     "order": "1642357",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       785,
+       800,
+       56,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       800,
+       813,
+       0,
+       54
+      ],
+      [
+       4,
+       805,
+       13,
+       813,
+       826,
+       66,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       826,
+       839,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       839,
+       857,
+       54,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       857,
+       874,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       874,
+       889,
+       0,
+       0
+      ]
+     ],
+     "p": 277,
+     "t": 206,
+     "offer": 43
+    }
+   },
+   {
+    "kind": "after",
+    "id": "share"
+   },
+   {
+    "kind": "open",
+    "page": "/receive"
+   },
+   {
+    "kind": "entry",
+    "key": "p",
+    "value": "57"
+   },
+   {
+    "kind": "entry",
+    "key": "t",
+    "value": "55"
+   },
+   {
+    "kind": "entry",
+    "key": "at",
+    "value": "13:11"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1642357",
+     "restart": [
+      "13:11",
+      "57",
+      "55"
+     ]
+    },
+    "result": {
+     "order": "1642357",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       791,
+       806,
+       56,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       806,
+       819,
+       0,
+       54
+      ],
+      [
+       4,
+       805,
+       13,
+       819,
+       832,
+       66,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       832,
+       845,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       845,
+       863,
+       0,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       863,
+       880,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       880,
+       895,
+       0,
+       0
+      ]
+     ],
+     "p": 179,
+     "t": 159,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "1462357"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1462357",
+     "restart": [
+      "13:11",
+      "57",
+      "55"
+     ]
+    },
+    "result": {
+     "order": "1462357",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       791,
+       806,
+       56,
+       0
+      ],
+      [
+       4,
+       805,
+       13,
+       806,
+       819,
+       66,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       819,
+       832,
+       0,
+       54
+      ],
+      [
+       2,
+       820,
+       13,
+       832,
+       845,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       845,
+       863,
+       0,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       863,
+       880,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       880,
+       895,
+       0,
+       0
+      ]
+     ],
+     "p": 179,
+     "t": 159,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1643257",
+     "restart": [
+      "13:11",
+      "57",
+      "55"
+     ]
+    },
+    "result": {
+     "order": "1643257",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       791,
+       806,
+       56,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       806,
+       819,
+       0,
+       54
+      ],
+      [
+       4,
+       805,
+       13,
+       819,
+       832,
+       66,
+       0
+      ],
+      [
+       3,
+       814,
+       18,
+       832,
+       850,
+       54,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       850,
+       863,
+       0,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       863,
+       880,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       880,
+       895,
+       0,
+       0
+      ]
+     ],
+     "p": 233,
+     "t": 109,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "1643257"
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "1642357"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "101",
+       "102",
+       "43",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:17",
+       "182",
+       "139",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "56",
+       "0",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C2",
+       "13:40",
+       "0",
+       "50",
+       "",
+       "0",
+       "13"
+      ],
+      [
+       "C3",
+       "13:34",
+       "54",
+       "0",
+       "",
+       "0",
+       "18"
+      ],
+      [
+       "C4",
+       "13:25",
+       "67",
+       "0",
+       "",
+       "1",
+       "13"
+      ],
+      [
+       "C5",
+       "13:18",
+       "0",
+       "48",
+       "",
+       "3",
+       "17"
+      ],
+      [
+       "C6",
+       "13:06",
+       "0",
+       "56",
+       "",
+       "2",
+       "13"
+      ],
+      [
+       "C7",
+       "13:14",
+       "0",
+       "33",
+       "",
+       "4",
+       "15"
+      ]
+     ],
+     "order": "1642357",
+     "restart": [
+      "13:11",
+      "57",
+      "55"
+     ]
+    },
+    "result": {
+     "order": "1642357",
+     "grid": [
+      [
+       1,
+       785,
+       15,
+       791,
+       806,
+       56,
+       0
+      ],
+      [
+       6,
+       786,
+       13,
+       806,
+       819,
+       0,
+       54
+      ],
+      [
+       4,
+       805,
+       13,
+       819,
+       832,
+       66,
+       0
+      ],
+      [
+       2,
+       820,
+       13,
+       832,
+       845,
+       0,
+       50
+      ],
+      [
+       3,
+       814,
+       18,
+       845,
+       863,
+       0,
+       0
+      ],
+      [
+       5,
+       798,
+       17,
+       863,
+       880,
+       0,
+       0
+      ],
+      [
+       7,
+       794,
+       15,
+       880,
+       895,
+       0,
+       0
+      ]
+     ],
+     "p": 179,
+     "t": 159,
+     "offer": -1
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "decision",
+    "text": "Record hold",
+    "id": "decision"
+   },
+   {
+    "kind": "after",
+    "id": "decision",
+    "view": "Prepared.xlsx · Register\n\nYellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.\n\nRow\tTime\tPlates\tTumblers\tSets\tHeld\tMinutes\nReady\t13:00\t101\t102\t43\t\t\nPickup1\t14:17\t182\t139\t\t\t\nC1\t13:05\t56\t0\t\t0\t15\nC2\t13:40\t0\t50\t\t0\t13\nC3\t13:34\t54\t0\t\t0\t18\nC4\t13:25\t67\t0\t\t1\t13\nC5\t13:18\t0\t48\t\t3\t17\nC6\t13:06\t0\t56\t\t2\t13\nC7\t13:14\t0\t33\t\t4\t15\n\nReady stock counted · 43 sets already out. Original stock above. Enter actual shelf after pickup.\n\nCounted plates Counted tumblers Restart HH:MM \nQueue A5:A11 · seven crate digits Type a new order to test it.\n\nHOLD on this order · By 14:17 before new issue or booking: 179 plates and 159 tumblers. Need 182 and 139.\n\nQueue\tArrival\tMinutes\tStart\tFinish\tP by due\tT by due\nC1\t13:05\t15\t13:11\t13:26\t56\t0\nC6\t13:06\t13\t13:26\t13:39\t0\t54\nC4\t13:25\t13\t13:39\t13:52\t66\t0\nC2\t13:40\t13\t13:52\t14:05\t0\t50\nC3\t13:34\t18\t14:05\t14:23\t0\t0\nC5\t13:18\t17\t14:23\t14:40\t0\t0\nC7\t13:14\t15\t14:40\t14:55\t0\t0\nOn hold. No issue."
+   }
+  ]
+ },
+ "S5": {
+  "actions": [
+   "o e6=csv",
+   "o e7",
+   "o e131=2",
+   "o e135=1657423",
+   "o e208",
+   "o e209",
+   "o e210",
+   "r e91=62",
+   "r e93=76",
+   "r e95=13:16",
+   "r e168",
+   "r e169",
+   "r e170",
+   "r e171",
+   "r e172",
+   "r e173",
+   "r e174",
+   "r e175",
+   "r e176"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "csv",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,111,123,47,,\nPickup1,14:27,134,170,,,\nC1,13:05,0,50,,4,18\nC2,13:09,0,37,,2,18\nC3,13:37,33,0,,4,17\nC4,13:31,0,49,,1,16\nC5,13:11,45,0,,2,20\nC6,13:12,0,65,,3,11\nC7,13:12,34,0,,,15"
+   },
+   {
+    "kind": "activate",
+    "key": "paste",
+    "text": "Paste into sheet",
+    "id": "paste"
+   },
+   {
+    "kind": "after",
+    "id": "paste"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "111",
+       "123",
+       "47",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:27",
+       "134",
+       "170",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "0",
+       "50",
+       "",
+       "4",
+       "18"
+      ],
+      [
+       "C2",
+       "13:09",
+       "0",
+       "37",
+       "",
+       "2",
+       "18"
+      ],
+      [
+       "C3",
+       "13:37",
+       "33",
+       "0",
+       "",
+       "4",
+       "17"
+      ],
+      [
+       "C4",
+       "13:31",
+       "0",
+       "49",
+       "",
+       "1",
+       "16"
+      ],
+      [
+       "C5",
+       "13:11",
+       "45",
+       "0",
+       "",
+       "2",
+       "20"
+      ],
+      [
+       "C6",
+       "13:12",
+       "0",
+       "65",
+       "",
+       "3",
+       "11"
+      ],
+      [
+       "C7",
+       "13:12",
+       "34",
+       "0",
+       "",
+       "2",
+       "15"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       785,
+       18,
+       785,
+       803,
+       0,
+       46
+      ],
+      [
+       2,
+       789,
+       18,
+       803,
+       821,
+       0,
+       35
+      ],
+      [
+       3,
+       817,
+       17,
+       821,
+       838,
+       29,
+       0
+      ],
+      [
+       4,
+       811,
+       16,
+       838,
+       854,
+       0,
+       48
+      ],
+      [
+       5,
+       791,
+       20,
+       854,
+       874,
+       0,
+       0
+      ],
+      [
+       6,
+       792,
+       11,
+       874,
+       885,
+       0,
+       0
+      ],
+      [
+       7,
+       792,
+       15,
+       885,
+       900,
+       0,
+       0
+      ]
+     ],
+     "p": 140,
+     "t": 252,
+     "offer": 6
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "F10 Held",
+    "value": "2"
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "1657423"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "111",
+       "123",
+       "47",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:27",
+       "134",
+       "170",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "0",
+       "50",
+       "",
+       "4",
+       "18"
+      ],
+      [
+       "C2",
+       "13:09",
+       "0",
+       "37",
+       "",
+       "2",
+       "18"
+      ],
+      [
+       "C3",
+       "13:37",
+       "33",
+       "0",
+       "",
+       "4",
+       "17"
+      ],
+      [
+       "C4",
+       "13:31",
+       "0",
+       "49",
+       "",
+       "1",
+       "16"
+      ],
+      [
+       "C5",
+       "13:11",
+       "45",
+       "0",
+       "",
+       "2",
+       "20"
+      ],
+      [
+       "C6",
+       "13:12",
+       "0",
+       "65",
+       "",
+       "3",
+       "11"
+      ],
+      [
+       "C7",
+       "13:12",
+       "34",
+       "0",
+       "",
+       "2",
+       "15"
+      ]
+     ],
+     "order": "1657423",
+     "restart": null
+    },
+    "result": {
+     "order": "1657423",
+     "grid": [
+      [
+       1,
+       785,
+       18,
+       785,
+       803,
+       0,
+       46
+      ],
+      [
+       6,
+       792,
+       11,
+       803,
+       814,
+       0,
+       62
+      ],
+      [
+       5,
+       791,
+       20,
+       814,
+       834,
+       43,
+       0
+      ],
+      [
+       7,
+       792,
+       15,
+       834,
+       849,
+       32,
+       0
+      ],
+      [
+       4,
+       811,
+       16,
+       849,
+       865,
+       0,
+       48
+      ],
+      [
+       2,
+       789,
+       18,
+       865,
+       883,
+       0,
+       0
+      ],
+      [
+       3,
+       817,
+       17,
+       883,
+       900,
+       0,
+       0
+      ]
+     ],
+     "p": 186,
+     "t": 279,
+     "offer": 47
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "ready",
+    "text": "Ready count verified",
+    "id": "ready"
+   },
+   {
+    "kind": "after",
+    "id": "ready"
+   },
+   {
+    "kind": "activate",
+    "key": "issue",
+    "text": "Pickup completed · 47 sets",
+    "id": "issue"
+   },
+   {
+    "kind": "after",
+    "id": "issue"
+   },
+   {
+    "kind": "activate",
+    "key": "share",
+    "text": "Share workbook",
+    "id": "share"
+   },
+   {
+    "kind": "share",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "111",
+       "123",
+       "47",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:27",
+       "134",
+       "170",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "0",
+       "50",
+       "",
+       "4",
+       "18"
+      ],
+      [
+       "C2",
+       "13:09",
+       "0",
+       "37",
+       "",
+       "2",
+       "18"
+      ],
+      [
+       "C3",
+       "13:37",
+       "33",
+       "0",
+       "",
+       "4",
+       "17"
+      ],
+      [
+       "C4",
+       "13:31",
+       "0",
+       "49",
+       "",
+       "1",
+       "16"
+      ],
+      [
+       "C5",
+       "13:11",
+       "45",
+       "0",
+       "",
+       "2",
+       "20"
+      ],
+      [
+       "C6",
+       "13:12",
+       "0",
+       "65",
+       "",
+       "3",
+       "11"
+      ],
+      [
+       "C7",
+       "13:12",
+       "34",
+       "0",
+       "",
+       "2",
+       "15"
+      ]
+     ],
+     "order": "1657423",
+     "restart": null
+    },
+    "result": {
+     "order": "1657423",
+     "grid": [
+      [
+       1,
+       785,
+       18,
+       785,
+       803,
+       0,
+       46
+      ],
+      [
+       6,
+       792,
+       11,
+       803,
+       814,
+       0,
+       62
+      ],
+      [
+       5,
+       791,
+       20,
+       814,
+       834,
+       43,
+       0
+      ],
+      [
+       7,
+       792,
+       15,
+       834,
+       849,
+       32,
+       0
+      ],
+      [
+       4,
+       811,
+       16,
+       849,
+       865,
+       0,
+       48
+      ],
+      [
+       2,
+       789,
+       18,
+       865,
+       883,
+       0,
+       0
+      ],
+      [
+       3,
+       817,
+       17,
+       883,
+       900,
+       0,
+       0
+      ]
+     ],
+     "p": 186,
+     "t": 279,
+     "offer": 47
+    }
+   },
+   {
+    "kind": "after",
+    "id": "share"
+   },
+   {
+    "kind": "open",
+    "page": "/receive"
+   },
+   {
+    "kind": "entry",
+    "key": "p",
+    "value": "62"
+   },
+   {
+    "kind": "entry",
+    "key": "t",
+    "value": "76"
+   },
+   {
+    "kind": "entry",
+    "key": "at",
+    "value": "13:16"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "111",
+       "123",
+       "47",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:27",
+       "134",
+       "170",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:05",
+       "0",
+       "50",
+       "",
+       "4",
+       "18"
+      ],
+      [
+       "C2",
+       "13:09",
+       "0",
+       "37",
+       "",
+       "2",
+       "18"
+      ],
+      [
+       "C3",
+       "13:37",
+       "33",
+       "0",
+       "",
+       "4",
+       "17"
+      ],
+      [
+       "C4",
+       "13:31",
+       "0",
+       "49",
+       "",
+       "1",
+       "16"
+      ],
+      [
+       "C5",
+       "13:11",
+       "45",
+       "0",
+       "",
+       "2",
+       "20"
+      ],
+      [
+       "C6",
+       "13:12",
+       "0",
+       "65",
+       "",
+       "3",
+       "11"
+      ],
+      [
+       "C7",
+       "13:12",
+       "34",
+       "0",
+       "",
+       "2",
+       "15"
+      ]
+     ],
+     "order": "1657423",
+     "restart": [
+      "13:16",
+      "62",
+      "76"
+     ]
+    },
+    "result": {
+     "order": "1657423",
+     "grid": [
+      [
+       1,
+       785,
+       18,
+       796,
+       814,
+       0,
+       46
+      ],
+      [
+       6,
+       792,
+       11,
+       814,
+       825,
+       0,
+       62
+      ],
+      [
+       5,
+       791,
+       20,
+       825,
+       845,
+       43,
+       0
+      ],
+      [
+       7,
+       792,
+       15,
+       845,
+       860,
+       32,
+       0
+      ],
+      [
+       4,
+       811,
+       16,
+       860,
+       876,
+       0,
+       0
+      ],
+      [
+       2,
+       789,
+       18,
+       876,
+       894,
+       0,
+       0
+      ],
+      [
+       3,
+       817,
+       17,
+       894,
+       911,
+       0,
+       0
+      ]
+     ],
+     "p": 137,
+     "t": 184,
+     "offer": 0
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "decision",
+    "text": "Confirm order",
+    "id": "decision"
+   },
+   {
+    "kind": "after",
+    "id": "decision"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:34 · C1 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:45 · C6 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:05 · C5 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:20 · C7 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:27 · Booking collected",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:36 · C4 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:54 · C2 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "15:11 · C3 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step",
+    "view": "Prepared.xlsx · Register\n\nYellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.\n\nRow\tTime\tPlates\tTumblers\tSets\tHeld\tMinutes\nReady\t13:00\t111\t123\t47\t\t\nPickup1\t14:27\t134\t170\t\t\t\nC1\t13:05\t0\t50\t\t4\t18\nC2\t13:09\t0\t37\t\t2\t18\nC3\t13:37\t33\t0\t\t4\t17\nC4\t13:31\t0\t49\t\t1\t16\nC5\t13:11\t45\t0\t\t2\t20\nC6\t13:12\t0\t65\t\t3\t11\nC7\t13:12\t34\t0\t\t2\t15\n\nReady stock counted · 47 sets already out. Original stock above. Enter actual shelf after pickup.\n\nCounted plates Counted tumblers Restart HH:MM \nQueue A5:A11 · seven crate digits Type a new order to test it.\n\nFits · By 14:27 before new issue or booking: 137 plates and 184 tumblers. Need 134 and 170.\n\nQueue\tArrival\tMinutes\tStart\tFinish\tP by due\tT by due\nC1\t13:05\t18\t13:16\t13:34\t0\t46\nC6\t13:12\t11\t13:34\t13:45\t0\t62\nC5\t13:11\t20\t13:45\t14:05\t43\t0\nC7\t13:12\t15\t14:05\t14:20\t32\t0\nC4\t13:31\t16\t14:20\t14:36\t0\t0\nC2\t13:09\t18\t14:36\t14:54\t0\t0\nC3\t13:37\t17\t14:54\t15:11\t0\t0\nShift complete"
+   }
+  ]
+ },
+ "S6": {
+  "actions": [
+   "o e6=csv",
+   "o e7",
+   "o e79=3",
+   "o e135=5642137",
+   "o e276",
+   "o e277",
+   "o e278",
+   "r e91=46",
+   "r e93=61",
+   "r e95=13:14",
+   "r e168",
+   "r e169",
+   "r e170",
+   "r e171",
+   "r e172",
+   "r e173",
+   "r e174",
+   "r e175",
+   "r e176"
+  ],
+  "events": [
+   {
+    "kind": "open",
+    "page": "/"
+   },
+   {
+    "kind": "entry",
+    "key": "csv",
+    "value": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,100,116,54,,\nPickup1,14:20,131,136,,,\nC1,13:07,0,34,,5,19\nC2,13:21,48,0,,1,20\nC3,13:17,47,0,,9,19\nC4,13:24,0,53,,2,12\nC5,13:10,0,43,,0,15\nC6,13:21,54,0,,5,15\nC7,13:36,0,45,,3,17"
+   },
+   {
+    "kind": "activate",
+    "key": "paste",
+    "text": "Paste into sheet",
+    "id": "paste"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "100",
+       "116",
+       "54",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:20",
+       "131",
+       "136",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:07",
+       "0",
+       "34",
+       "",
+       "5",
+       "19"
+      ],
+      [
+       "C2",
+       "13:21",
+       "48",
+       "0",
+       "",
+       "1",
+       "20"
+      ],
+      [
+       "C3",
+       "13:17",
+       "47",
+       "0",
+       "",
+       "9",
+       "19"
+      ],
+      [
+       "C4",
+       "13:24",
+       "0",
+       "53",
+       "",
+       "2",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "0",
+       "43",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C6",
+       "13:21",
+       "54",
+       "0",
+       "",
+       "5",
+       "15"
+      ],
+      [
+       "C7",
+       "13:36",
+       "0",
+       "45",
+       "",
+       "3",
+       "17"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       787,
+       19,
+       787,
+       806,
+       0,
+       29
+      ],
+      [
+       2,
+       801,
+       20,
+       806,
+       826,
+       47,
+       0
+      ],
+      [
+       3,
+       797,
+       19,
+       826,
+       845,
+       38,
+       0
+      ],
+      [
+       4,
+       804,
+       12,
+       845,
+       857,
+       0,
+       51
+      ],
+      [
+       5,
+       790,
+       15,
+       857,
+       872,
+       0,
+       0
+      ],
+      [
+       6,
+       801,
+       15,
+       872,
+       887,
+       0,
+       0
+      ],
+      [
+       7,
+       816,
+       17,
+       887,
+       904,
+       0,
+       0
+      ]
+     ],
+     "p": 185,
+     "t": 196,
+     "offer": 54
+    }
+   },
+   {
+    "kind": "after",
+    "id": "paste"
+   },
+   {
+    "kind": "entry",
+    "key": "F6 Held",
+    "value": "3"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "100",
+       "116",
+       "54",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:20",
+       "131",
+       "136",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:07",
+       "0",
+       "34",
+       "",
+       "5",
+       "19"
+      ],
+      [
+       "C2",
+       "13:21",
+       "48",
+       "0",
+       "",
+       "1",
+       "20"
+      ],
+      [
+       "C3",
+       "13:17",
+       "47",
+       "0",
+       "",
+       "3",
+       "19"
+      ],
+      [
+       "C4",
+       "13:24",
+       "0",
+       "53",
+       "",
+       "2",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "0",
+       "43",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C6",
+       "13:21",
+       "54",
+       "0",
+       "",
+       "5",
+       "15"
+      ],
+      [
+       "C7",
+       "13:36",
+       "0",
+       "45",
+       "",
+       "3",
+       "17"
+      ]
+     ],
+     "order": "1234567",
+     "restart": null
+    },
+    "result": {
+     "order": "1234567",
+     "grid": [
+      [
+       1,
+       787,
+       19,
+       787,
+       806,
+       0,
+       29
+      ],
+      [
+       2,
+       801,
+       20,
+       806,
+       826,
+       47,
+       0
+      ],
+      [
+       3,
+       797,
+       19,
+       826,
+       845,
+       44,
+       0
+      ],
+      [
+       4,
+       804,
+       12,
+       845,
+       857,
+       0,
+       51
+      ],
+      [
+       5,
+       790,
+       15,
+       857,
+       872,
+       0,
+       0
+      ],
+      [
+       6,
+       801,
+       15,
+       872,
+       887,
+       0,
+       0
+      ],
+      [
+       7,
+       816,
+       17,
+       887,
+       904,
+       0,
+       0
+      ]
+     ],
+     "p": 191,
+     "t": 196,
+     "offer": 54
+    }
+   },
+   {
+    "kind": "entry",
+    "key": "order",
+    "value": "5642137"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "100",
+       "116",
+       "54",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:20",
+       "131",
+       "136",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:07",
+       "0",
+       "34",
+       "",
+       "5",
+       "19"
+      ],
+      [
+       "C2",
+       "13:21",
+       "48",
+       "0",
+       "",
+       "1",
+       "20"
+      ],
+      [
+       "C3",
+       "13:17",
+       "47",
+       "0",
+       "",
+       "3",
+       "19"
+      ],
+      [
+       "C4",
+       "13:24",
+       "0",
+       "53",
+       "",
+       "2",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "0",
+       "43",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C6",
+       "13:21",
+       "54",
+       "0",
+       "",
+       "5",
+       "15"
+      ],
+      [
+       "C7",
+       "13:36",
+       "0",
+       "45",
+       "",
+       "3",
+       "17"
+      ]
+     ],
+     "order": "5642137",
+     "restart": null
+    },
+    "result": {
+     "order": "5642137",
+     "grid": [
+      [
+       5,
+       790,
+       15,
+       790,
+       805,
+       0,
+       43
+      ],
+      [
+       6,
+       801,
+       15,
+       805,
+       820,
+       49,
+       0
+      ],
+      [
+       4,
+       804,
+       12,
+       820,
+       832,
+       0,
+       51
+      ],
+      [
+       2,
+       801,
+       20,
+       832,
+       852,
+       47,
+       0
+      ],
+      [
+       1,
+       787,
+       19,
+       852,
+       871,
+       0,
+       0
+      ],
+      [
+       3,
+       797,
+       19,
+       871,
+       890,
+       0,
+       0
+      ],
+      [
+       7,
+       816,
+       17,
+       890,
+       907,
+       0,
+       0
+      ]
+     ],
+     "p": 196,
+     "t": 210,
+     "offer": 54
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "ready",
+    "text": "Ready count verified",
+    "id": "ready"
+   },
+   {
+    "kind": "after",
+    "id": "ready"
+   },
+   {
+    "kind": "activate",
+    "key": "issue",
+    "text": "Pickup completed · 54 sets",
+    "id": "issue"
+   },
+   {
+    "kind": "after",
+    "id": "issue"
+   },
+   {
+    "kind": "activate",
+    "key": "share",
+    "text": "Share workbook",
+    "id": "share"
+   },
+   {
+    "kind": "share",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "100",
+       "116",
+       "54",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:20",
+       "131",
+       "136",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:07",
+       "0",
+       "34",
+       "",
+       "5",
+       "19"
+      ],
+      [
+       "C2",
+       "13:21",
+       "48",
+       "0",
+       "",
+       "1",
+       "20"
+      ],
+      [
+       "C3",
+       "13:17",
+       "47",
+       "0",
+       "",
+       "3",
+       "19"
+      ],
+      [
+       "C4",
+       "13:24",
+       "0",
+       "53",
+       "",
+       "2",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "0",
+       "43",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C6",
+       "13:21",
+       "54",
+       "0",
+       "",
+       "5",
+       "15"
+      ],
+      [
+       "C7",
+       "13:36",
+       "0",
+       "45",
+       "",
+       "3",
+       "17"
+      ]
+     ],
+     "order": "5642137",
+     "restart": null
+    },
+    "result": {
+     "order": "5642137",
+     "grid": [
+      [
+       5,
+       790,
+       15,
+       790,
+       805,
+       0,
+       43
+      ],
+      [
+       6,
+       801,
+       15,
+       805,
+       820,
+       49,
+       0
+      ],
+      [
+       4,
+       804,
+       12,
+       820,
+       832,
+       0,
+       51
+      ],
+      [
+       2,
+       801,
+       20,
+       832,
+       852,
+       47,
+       0
+      ],
+      [
+       1,
+       787,
+       19,
+       852,
+       871,
+       0,
+       0
+      ],
+      [
+       3,
+       797,
+       19,
+       871,
+       890,
+       0,
+       0
+      ],
+      [
+       7,
+       816,
+       17,
+       890,
+       907,
+       0,
+       0
+      ]
+     ],
+     "p": 196,
+     "t": 210,
+     "offer": 54
+    }
+   },
+   {
+    "kind": "after",
+    "id": "share"
+   },
+   {
+    "kind": "open",
+    "page": "/receive"
+   },
+   {
+    "kind": "entry",
+    "key": "p",
+    "value": "46"
+   },
+   {
+    "kind": "entry",
+    "key": "t",
+    "value": "61"
+   },
+   {
+    "kind": "entry",
+    "key": "at",
+    "value": "13:14"
+   },
+   {
+    "kind": "calc",
+    "input": {
+     "rows": [
+      [
+       "Ready",
+       "13:00",
+       "100",
+       "116",
+       "54",
+       "",
+       ""
+      ],
+      [
+       "Pickup1",
+       "14:20",
+       "131",
+       "136",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C1",
+       "13:07",
+       "0",
+       "34",
+       "",
+       "5",
+       "19"
+      ],
+      [
+       "C2",
+       "13:21",
+       "48",
+       "0",
+       "",
+       "1",
+       "20"
+      ],
+      [
+       "C3",
+       "13:17",
+       "47",
+       "0",
+       "",
+       "3",
+       "19"
+      ],
+      [
+       "C4",
+       "13:24",
+       "0",
+       "53",
+       "",
+       "2",
+       "12"
+      ],
+      [
+       "C5",
+       "13:10",
+       "0",
+       "43",
+       "",
+       "0",
+       "15"
+      ],
+      [
+       "C6",
+       "13:21",
+       "54",
+       "0",
+       "",
+       "5",
+       "15"
+      ],
+      [
+       "C7",
+       "13:36",
+       "0",
+       "45",
+       "",
+       "3",
+       "17"
+      ]
+     ],
+     "order": "5642137",
+     "restart": [
+      "13:14",
+      "46",
+      "61"
+     ]
+    },
+    "result": {
+     "order": "5642137",
+     "grid": [
+      [
+       5,
+       790,
+       15,
+       794,
+       809,
+       0,
+       43
+      ],
+      [
+       6,
+       801,
+       15,
+       809,
+       824,
+       49,
+       0
+      ],
+      [
+       4,
+       804,
+       12,
+       824,
+       836,
+       0,
+       51
+      ],
+      [
+       2,
+       801,
+       20,
+       836,
+       856,
+       47,
+       0
+      ],
+      [
+       1,
+       787,
+       19,
+       856,
+       875,
+       0,
+       0
+      ],
+      [
+       3,
+       797,
+       19,
+       875,
+       894,
+       0,
+       0
+      ],
+      [
+       7,
+       816,
+       17,
+       894,
+       911,
+       0,
+       0
+      ]
+     ],
+     "p": 142,
+     "t": 155,
+     "offer": 0
+    }
+   },
+   {
+    "kind": "activate",
+    "key": "decision",
+    "text": "Confirm order",
+    "id": "decision"
+   },
+   {
+    "kind": "after",
+    "id": "decision"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:29 · C5 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:44 · C6 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "13:56 · C4 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:16 · C2 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:20 · Booking collected",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:35 · C1 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "14:54 · C3 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step"
+   },
+   {
+    "kind": "activate",
+    "key": "step",
+    "text": "15:11 · C7 checked",
+    "id": "step"
+   },
+   {
+    "kind": "after",
+    "id": "step",
+    "view": "Prepared.xlsx · Register\n\nYellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.\n\nRow\tTime\tPlates\tTumblers\tSets\tHeld\tMinutes\nReady\t13:00\t100\t116\t54\t\t\nPickup1\t14:20\t131\t136\t\t\t\nC1\t13:07\t0\t34\t\t5\t19\nC2\t13:21\t48\t0\t\t1\t20\nC3\t13:17\t47\t0\t\t3\t19\nC4\t13:24\t0\t53\t\t2\t12\nC5\t13:10\t0\t43\t\t0\t15\nC6\t13:21\t54\t0\t\t5\t15\nC7\t13:36\t0\t45\t\t3\t17\n\nReady stock counted · 54 sets already out. Original stock above. Enter actual shelf after pickup.\n\nCounted plates Counted tumblers Restart HH:MM \nQueue A5:A11 · seven crate digits Type a new order to test it.\n\nFits · By 14:20 before new issue or booking: 142 plates and 155 tumblers. Need 131 and 136.\n\nQueue\tArrival\tMinutes\tStart\tFinish\tP by due\tT by due\nC5\t13:10\t15\t13:14\t13:29\t0\t43\nC6\t13:21\t15\t13:29\t13:44\t49\t0\nC4\t13:24\t12\t13:44\t13:56\t0\t51\nC2\t13:21\t20\t13:56\t14:16\t47\t0\nC1\t13:07\t19\t14:16\t14:35\t0\t0\nC3\t13:17\t19\t14:35\t14:54\t0\t0\nC7\t13:36\t17\t14:54\t15:11\t0\t0\nShift complete"
+   }
+  ]
+ }
+}

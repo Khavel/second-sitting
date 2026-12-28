@@ -1,0 +1,458 @@
+[
+  {
+    "id": 1,
+    "csv": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,85,89,35,,\nPickup1,14:26,153,183,,,\nC1,13:37,0,47,,5,11\nC2,13:36,0,31,,,11\nC3,13:24,60,0,,5,16\nC4,13:14,52,0,,0,21\nC5,13:14,53,0,,0,14\nC6,13:22,0,62,,4,11\nC7,13:25,0,35,,1,14",
+    "fix": "Signed amendment after import. C2 held count is 4. All other values confirmed.",
+    "plan": {
+      "v": 1,
+      "kind": "sets",
+      "need": "pair",
+      "a": 85,
+      "b": 89,
+      "qty": 35,
+      "now": 780,
+      "orders": [
+        {
+          "time": 866,
+          "a": 153,
+          "b": 183
+        }
+      ],
+      "jobs": [
+        {
+          "type": "b",
+          "at": 817,
+          "qty": 47,
+          "held": 5,
+          "mins": 11
+        },
+        {
+          "type": "b",
+          "at": 816,
+          "qty": 31,
+          "held": 4,
+          "mins": 11
+        },
+        {
+          "type": "a",
+          "at": 804,
+          "qty": 60,
+          "held": 5,
+          "mins": 16
+        },
+        {
+          "type": "a",
+          "at": 794,
+          "qty": 52,
+          "held": 0,
+          "mins": 21
+        },
+        {
+          "type": "a",
+          "at": 794,
+          "qty": 53,
+          "held": 0,
+          "mins": 14
+        },
+        {
+          "type": "b",
+          "at": 802,
+          "qty": 62,
+          "held": 4,
+          "mins": 11
+        },
+        {
+          "type": "b",
+          "at": 805,
+          "qty": 35,
+          "held": 1,
+          "mins": 14
+        }
+      ]
+    },
+    "at": 796,
+    "da": 5,
+    "db": 2,
+    "mode": "M"
+  },
+  {
+    "id": 2,
+    "csv": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,122,107,43,,\nPickup1,14:16,163,130,,,\nC1,13:15,0,50,,0,13\nC2,13:39,54,0,,1,19\nC3,13:40,0,41,,5,13\nC4,13:24,44,0,,0,12\nC5,13:10,64,0,,9,13\nC6,13:08,0,36,,4,16\nC7,13:26,0,49,,3,21",
+    "fix": "Signed amendment after import. C5 held count is 3. All other values confirmed.",
+    "plan": {
+      "v": 1,
+      "kind": "sets",
+      "need": "pair",
+      "a": 122,
+      "b": 107,
+      "qty": 43,
+      "now": 780,
+      "orders": [
+        {
+          "time": 856,
+          "a": 163,
+          "b": 130
+        }
+      ],
+      "jobs": [
+        {
+          "type": "b",
+          "at": 795,
+          "qty": 50,
+          "held": 0,
+          "mins": 13
+        },
+        {
+          "type": "a",
+          "at": 819,
+          "qty": 54,
+          "held": 1,
+          "mins": 19
+        },
+        {
+          "type": "b",
+          "at": 820,
+          "qty": 41,
+          "held": 5,
+          "mins": 13
+        },
+        {
+          "type": "a",
+          "at": 804,
+          "qty": 44,
+          "held": 0,
+          "mins": 12
+        },
+        {
+          "type": "a",
+          "at": 790,
+          "qty": 64,
+          "held": 3,
+          "mins": 13
+        },
+        {
+          "type": "b",
+          "at": 788,
+          "qty": 36,
+          "held": 4,
+          "mins": 16
+        },
+        {
+          "type": "b",
+          "at": 806,
+          "qty": 49,
+          "held": 3,
+          "mins": 21
+        }
+      ]
+    },
+    "at": 792,
+    "da": 7,
+    "db": 5,
+    "mode": "K"
+  },
+  {
+    "id": 3,
+    "csv": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,119,122,49,,\nPickup1,14:16,148,137,,,\nC1,13:35,67,0,,,17\nC2,13:06,31,0,,4,16\nC3,13:23,51,0,,4,16\nC4,13:39,0,49,,3,16\nC5,13:28,0,46,,0,11\nC6,13:33,0,36,,3,18\nC7,13:07,0,62,,4,19",
+    "fix": "Signed amendment after import. C1 held count is 0. All other values confirmed.",
+    "plan": {
+      "v": 1,
+      "kind": "sets",
+      "need": "pair",
+      "a": 119,
+      "b": 122,
+      "qty": 49,
+      "now": 780,
+      "orders": [
+        {
+          "time": 856,
+          "a": 148,
+          "b": 137
+        }
+      ],
+      "jobs": [
+        {
+          "type": "a",
+          "at": 815,
+          "qty": 67,
+          "held": 0,
+          "mins": 17
+        },
+        {
+          "type": "a",
+          "at": 786,
+          "qty": 31,
+          "held": 4,
+          "mins": 16
+        },
+        {
+          "type": "a",
+          "at": 803,
+          "qty": 51,
+          "held": 4,
+          "mins": 16
+        },
+        {
+          "type": "b",
+          "at": 819,
+          "qty": 49,
+          "held": 3,
+          "mins": 16
+        },
+        {
+          "type": "b",
+          "at": 808,
+          "qty": 46,
+          "held": 0,
+          "mins": 11
+        },
+        {
+          "type": "b",
+          "at": 813,
+          "qty": 36,
+          "held": 3,
+          "mins": 18
+        },
+        {
+          "type": "b",
+          "at": 787,
+          "qty": 62,
+          "held": 4,
+          "mins": 19
+        }
+      ]
+    },
+    "at": 800,
+    "da": 5,
+    "db": 7,
+    "mode": "X"
+  },
+  {
+    "id": 4,
+    "csv": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,101,102,43,,\nPickup1,14:17,182,139,,,\nC1,13:05,56,0,,0,15\nC2,13:40,0,50,,0,13\nC3,13:34,54,0,,0,18\nC4,13:25,67,0,,7,13\nC5,13:18,0,48,,3,17\nC6,13:06,0,56,,2,13\nC7,13:14,0,33,,4,15",
+    "fix": "Signed amendment after import. C4 held count is 1. All other values confirmed.",
+    "plan": {
+      "v": 1,
+      "kind": "sets",
+      "need": "pair",
+      "a": 101,
+      "b": 102,
+      "qty": 43,
+      "now": 780,
+      "orders": [
+        {
+          "time": 857,
+          "a": 182,
+          "b": 139
+        }
+      ],
+      "jobs": [
+        {
+          "type": "a",
+          "at": 785,
+          "qty": 56,
+          "held": 0,
+          "mins": 15
+        },
+        {
+          "type": "b",
+          "at": 820,
+          "qty": 50,
+          "held": 0,
+          "mins": 13
+        },
+        {
+          "type": "a",
+          "at": 814,
+          "qty": 54,
+          "held": 0,
+          "mins": 18
+        },
+        {
+          "type": "a",
+          "at": 805,
+          "qty": 67,
+          "held": 1,
+          "mins": 13
+        },
+        {
+          "type": "b",
+          "at": 798,
+          "qty": 48,
+          "held": 3,
+          "mins": 17
+        },
+        {
+          "type": "b",
+          "at": 786,
+          "qty": 56,
+          "held": 2,
+          "mins": 13
+        },
+        {
+          "type": "b",
+          "at": 794,
+          "qty": 33,
+          "held": 4,
+          "mins": 15
+        }
+      ]
+    },
+    "at": 791,
+    "da": 1,
+    "db": 4,
+    "mode": "X"
+  },
+  {
+    "id": 5,
+    "csv": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,111,123,47,,\nPickup1,14:27,134,170,,,\nC1,13:05,0,50,,4,18\nC2,13:09,0,37,,2,18\nC3,13:37,33,0,,4,17\nC4,13:31,0,49,,1,16\nC5,13:11,45,0,,2,20\nC6,13:12,0,65,,3,11\nC7,13:12,34,0,,,15",
+    "fix": "Signed amendment after import. C7 held count is 2. All other values confirmed.",
+    "plan": {
+      "v": 1,
+      "kind": "sets",
+      "need": "pair",
+      "a": 111,
+      "b": 123,
+      "qty": 47,
+      "now": 780,
+      "orders": [
+        {
+          "time": 867,
+          "a": 134,
+          "b": 170
+        }
+      ],
+      "jobs": [
+        {
+          "type": "b",
+          "at": 785,
+          "qty": 50,
+          "held": 4,
+          "mins": 18
+        },
+        {
+          "type": "b",
+          "at": 789,
+          "qty": 37,
+          "held": 2,
+          "mins": 18
+        },
+        {
+          "type": "a",
+          "at": 817,
+          "qty": 33,
+          "held": 4,
+          "mins": 17
+        },
+        {
+          "type": "b",
+          "at": 811,
+          "qty": 49,
+          "held": 1,
+          "mins": 16
+        },
+        {
+          "type": "a",
+          "at": 791,
+          "qty": 45,
+          "held": 2,
+          "mins": 20
+        },
+        {
+          "type": "b",
+          "at": 792,
+          "qty": 65,
+          "held": 3,
+          "mins": 11
+        },
+        {
+          "type": "a",
+          "at": 792,
+          "qty": 34,
+          "held": 2,
+          "mins": 15
+        }
+      ]
+    },
+    "at": 796,
+    "da": 2,
+    "db": 0,
+    "mode": "K"
+  },
+  {
+    "id": 6,
+    "csv": "Row,Time,Plates,Tumblers,Sets,Held,Minutes\nReady,13:00,100,116,54,,\nPickup1,14:20,131,136,,,\nC1,13:07,0,34,,5,19\nC2,13:21,48,0,,1,20\nC3,13:17,47,0,,9,19\nC4,13:24,0,53,,2,12\nC5,13:10,0,43,,0,15\nC6,13:21,54,0,,5,15\nC7,13:36,0,45,,3,17",
+    "fix": "Signed amendment after import. C3 held count is 3. All other values confirmed.",
+    "plan": {
+      "v": 1,
+      "kind": "sets",
+      "need": "pair",
+      "a": 100,
+      "b": 116,
+      "qty": 54,
+      "now": 780,
+      "orders": [
+        {
+          "time": 860,
+          "a": 131,
+          "b": 136
+        }
+      ],
+      "jobs": [
+        {
+          "type": "b",
+          "at": 787,
+          "qty": 34,
+          "held": 5,
+          "mins": 19
+        },
+        {
+          "type": "a",
+          "at": 801,
+          "qty": 48,
+          "held": 1,
+          "mins": 20
+        },
+        {
+          "type": "a",
+          "at": 797,
+          "qty": 47,
+          "held": 3,
+          "mins": 19
+        },
+        {
+          "type": "b",
+          "at": 804,
+          "qty": 53,
+          "held": 2,
+          "mins": 12
+        },
+        {
+          "type": "b",
+          "at": 790,
+          "qty": 43,
+          "held": 0,
+          "mins": 15
+        },
+        {
+          "type": "a",
+          "at": 801,
+          "qty": 54,
+          "held": 5,
+          "mins": 15
+        },
+        {
+          "type": "b",
+          "at": 816,
+          "qty": 45,
+          "held": 3,
+          "mins": 17
+        }
+      ]
+    },
+    "at": 794,
+    "da": 0,
+    "db": 1,
+    "mode": "M"
+  }
+]

@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><title>Prepared.xlsx · Register</title>
+<style>body{font:16px system-ui;margin:18px auto;max-width:1060px;color:#143233}h1{font-size:23px;margin:6px 0}table{border-collapse:collapse;font:15px monospace;margin:10px 0}td,th{border:1px solid #becfcd;text-align:center;padding:3px 10px}th{background:#e2eee8}input,button,textarea{font:inherit;padding:5px;border:1px solid #778f8a}input{width:85px;background:#fff9dd}button{background:#145747;color:white;padding:7px 12px;cursor:pointer}button:disabled{opacity:.42}p{margin:8px 0}strong{font-size:18px}label{margin-right:12px}#summary{padding:10px;background:#e4f2ee}</style>
+<h1>Prepared.xlsx · Register</h1>
+<p>Yellow cells are editable. A crate adds gross less held at finish. One station. An order may wait. Formula results update as you edit.</p>
+<div id="start"><label>Paste register with header<br><textarea rows="7" cols="62" id="csv"></textarea></label><button id="paste">Paste into sheet</button></div>
+<div id="main" hidden><div id="source"></div><div id="restart"></div>
+<label>Queue A5:A11 · seven crate digits <input id="order" value="1234567" maxlength="7"></label><span>Type a new order to test it.</span>
+<p id="summary" role="status"></p><div id="grid"></div><div id="act"></div></div>
+<script>
+const el=k=>document.getElementById(k),stamp=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const transfer=location.pathname==='/receive'
+let rows,result,stage=0,version=0,loan=0
+const titles='Row Time Plates Tumblers Sets Held Minutes'.split(' ')
+const table=(hs,rs)=>'<table><tr>'+hs.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rs.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'
+function render(){
+ el('start').hidden=true;el('main').hidden=false
+ el('source').innerHTML=table(titles,rows.map((r,i)=>r.map((v,j)=>transfer||!j||!(i===0?j<=4:i===1?j<=3:[1,2,3,5,6].includes(j))?v:'<input aria-label="'+String.fromCharCode(65+j)+(i+2)+' '+titles[j]+'" value="'+v+'" data-i="'+i+'" data-j="'+j+'">')))
+ if(transfer)el('restart').innerHTML='<p>Ready stock counted · '+loan+' sets already out. Original stock above. Enter actual shelf after pickup.</p><label>Counted plates <input id="p"></label><label>Counted tumblers <input id="t"></label><label>Restart HH:MM <input id="at"></label>'
+ document.addEventListener('input',e=>{let {i,j}=e.target.dataset;if(i!=null)rows[i][j]=e.target.value;refresh()})
+ refresh()
+}
+el('paste').onclick=()=>{
+ let a=el('csv').value.trim().split(/\r?\n/).slice(1).map(l=>l.split(',').map(s=>s.trim()))
+ if(a.length!==9||a.some(r=>r.length!==7||r.some(s=>!/^[\w:]*$/.test(s)))){el('start').append(' Check register format.');return}
+ rows=a;render()
+}
+const post=async(path,v)=>(await fetch(path,{method:'POST',body:JSON.stringify(v)})).json()
+function values(){return {rows,order:el('order').value,restart:transfer?['at','p','t'].map(k=>el(k).value):null}}
+async function refresh(){
+ let k=++version,v=values()
+ el('act').replaceChildren();el('grid').replaceChildren();el('summary').textContent='Checking inputs'
+ if(transfer&&v.restart.some(s=>!s))return
+ const r=await post('/calc',v)
+ if(version!==k)return
+ if(r.error){el('summary').textContent=r.error;return}
+ result=r
+ el('summary').innerHTML='<strong>'+(r.offer<0?'HOLD on this order':transfer?'Fits':'Offer '+r.offer+' sets now')+'</strong> · By '+rows[1][1]+' before new issue or booking: '+r.p+' plates and '+r.t+' tumblers. Need '+rows[1][2]+' and '+rows[1][3]+'.'
+ el('grid').innerHTML=table(['Queue','Arrival','Minutes','Start','Finish','P by due','T by due'],r.grid.map(([n,a,m,s,f,p,t])=>['C'+n,stamp(a),m,stamp(s),stamp(f),p,t]))
+ if(transfer){button('decision',r.offer<0?'Record hold':'Confirm order',()=>{lock();if(r.offer<0){el('act').textContent='On hold. No issue.';return}run()})}
+ else if(r.offer>0)button('ready','Ready count verified',()=>{lock();button('issue','Pickup completed · '+r.offer+' sets',()=>button('share','Share workbook',async()=>{const out=await post('/share',values());el('act').textContent=out.ok?'Workbook saved for next operator':'Failed to save'}))})
+}
+function lock(){for(const x of document.querySelectorAll('input'))x.disabled=true}
+function button(id,text,fn){let a=document.createElement('button');a.id=id;a.textContent=text;a.onclick=()=>{a.disabled=true;fn()};el('act').replaceChildren(a)}
+function run(){
+ let events=result.grid.map(([i,a,m,s,f])=>[f,'C'+i+' checked'])
+ events.push([rows[1][1].split(':').reduce((a,b)=>a*60+Number(b),0),'Booking collected'])
+ events.sort((a,b)=>a[0]-b[0])
+ if(stage===events.length){el('act').textContent='Shift complete';return}
+ let [t,l]=events[stage];button('step',stamp(t)+' · '+l,()=>{stage++;run()})
+}
+if(transfer)fetch('/frozen').then(r=>r.json()).then(v=>{rows=v.rows;loan=v.offer;el('order').value=v.order;render()})
+</script>
