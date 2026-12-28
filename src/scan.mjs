@@ -61,8 +61,8 @@ export function openScan(show,commit,manual){
   <div class="actions"><label>Pickups <select id="manualPickups">${[1,2,3].map(n=>'<option>'+n+'</option>').join('')}</select></label>
   <label>Crates <select id="manualCrates">${Array.from({length:9},(_,i)=>'<option>'+i+'</option>').join('')}</select></label>
   <button type="button" class="outline" id="manualCopy">Open blank rows</button></div></details>
-  <div class="scanPrivacy">${local?'This local server uses your own AWS account and may cost credits. Send only a cropped sheet without personal details to Bedrock in the EU.':online?'If Bedrock reaches its quota, try the offline sample or copy from the photo. Only <b>Scan with Bedrock</b> sends the preview to AWS in the EU. Remove names, faces and contact details first. The app keeps no image or completed plan on the server. It counts calls to limit usage.':'Live scanning is unavailable in this copy. The sample walkthrough runs on this device.'}</div>
-  <div class="actions">${online?'<button type="button" id="scanLive" class="solid">Scan with Bedrock →</button>':''}<button type="button" class="${online?'outline':'solid'}" id="scanDemo">Try sample offline</button></div>
+  <div class="scanPrivacy">${local?'This local server uses your own AWS account and may cost credits. Send only a cropped sheet without personal details to Bedrock in the EU.':online?'Bedrock had no quota in our last live test. Try the offline sample or copy from your photo. Only <b>Scan with Bedrock</b> sends the preview to AWS in the EU. Remove names, faces and contact details first. The app keeps no image or completed plan on the server. It counts calls to limit usage.':'Live scanning is unavailable in this copy. The sample walkthrough runs on this device.'}</div>
+  <div class="actions"><button type="button" class="solid" id="scanDemo">Try sample offline</button>${online?'<button type="button" id="scanLive" class="outline">Scan with Bedrock →</button>':''}</div>
   <p class="small">The offline walkthrough uses a prepared form. It makes no AI call.</p>
   </div><div id="reviewScan"></div>
   <div class="problem" id="scanIssue" role="alert" hidden></div>
