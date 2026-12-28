@@ -1,17 +1,21 @@
-# Two Desks, One Promise
+# From one plan to two desks
 
-[Open the rehearsal](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html) · [Server](handler.py) · [Client](../src/team.mjs) · [CloudFormation generator](stack.py) · [Tests](test_team.py) · [Comparison](../study/tandem/README.md)
+[Try the on-time plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) · [Film from 01:37](https://youtu.be/bPt1cbc75xk?t=97) · [Planner transfer](../src/bridge.mjs) · [Server](handler.py) · [Client](../src/team.mjs) · [Template](stack.py) · [Test cases](test_team.py)
 
-1. Choose **The last 60** and **Start shared shift on AWS**. Use invented counts. Open a second view before reserving. Both desks see the same 60 available.
-2. Reserve 60 at A. Try B’s old preview. No second reservation. The original 180 are still covered by 60 left on the shelf plus 120 forecast from returns.
-3. Enter 60 plates and 58 tumblers at A. Check packing. Only 58 pairs are ready. Change the tumblers to 60, check again, confirm pickup and retry the receipt. The revision stays the same on retry.
-4. Record 59 plates and 60 tumblers returned. Refresh the second view. One plate is still owed. **Count Once, Prove Twice** keeps each correction and the pickup on the receipt. Returned dishes stay separate pending inspection.
+1. Choose **Open this plan at two desks**. The first six numbers are ready sets, booked sets, deadline, tumbler arrival, check duration and requested sets. The link fragment also carries the best capacity and current queue limit. The receiving page independently checks capacity. If another order fits more, it shows the change. This starts a new rehearsal, with no pending reservation.
+2. Use invented counts. Choose **Start shared shift on AWS** and open a second view, or **Practise locally** in one tab. Reserve 60 at A. Test the earlier preview at B. A fresh confirmation needs the current revision.
+3. At A check 60 plates and 58 tumblers. Get the school’s agreement before reducing to 58. Leave **Verified on shelf** at zero. Confirm the change and pickup. The two missing sets stay held. Find one tumbler, match it with a plate and release one physically verified pair. B can reserve one. Refresh the second view and check the receipt.
+4. To cancel before pickup, keep zero. Only verify complete pairs actually available. A cancellation can leave every item on hold. A pickup cannot be cancelled. Track cumulative returns separately. They do not replenish stock awaiting inspection.
 
-## What is shared?
+## A case from the comparison
 
-This is a separate rehearsal with one fixed clock, one booking, one station, two requests, four plate crates and three tumbler crates with one common arrival. It does not synchronise the general planner or offline checklist. Practise locally for a single-tab exercise without the service. In shared mode refresh before relying on another desk’s changes. A disconnected screen cannot confirm a new reservation.
+[Open case 21](https://main.d1y5r7za0sxewu.amplifyapp.com/#plan=WzEsInNldHMiLDg0MCwxMDMsMTAzLDU3LCJwYWlyIixbWzkxMiwxMTAsMTEwXV0sW1siYSIsNjAsMCw4NDAsNV0sWyJhIiw2MCwwLDg0MCw1XSxbImEiLDYwLDAsODQwLDVdLFsiYiIsNjAsMCw4NzYsNV0sWyJiIiw2MCwwLDg3Niw1XSxbImIiLDYwLDAsODc2LDVdLFsiYSIsNjAsMCw4NDAsNV1dXQ.best). Choose the two desks and local practice. Reserve 57 at B. Check 8 plates and 57 tumblers. Reduce to 8, verifying 27 spare pairs. Confirm pickup and refresh both desks. A can reserve 73, up from 46. Enter 73 of each, check and confirm. [This receipt](../study/release/example.png) includes both pickups and 22 held. See the [complete comparison](../study/release/README.md).
 
-The Stockholm Lambda validates numeric events and recalculates how many pairs can leave. A conditional DynamoDB write requires the current revision. A repeated operation with the same ID and fields returns the current balance without posting again. Changing a previously committed ID’s fields is rejected. Each desk can reserve once per shift, with up to 64 changes across the room. A physical count and a human release decision remain essential.
+## Scope
+
+The [bridge](../src/bridge.mjs) accepts immediate, positive-capacity 14:00 plans. One booking for 60–360 sets between 14:40 and 17:00, equal opening stocks of 60–240, a request for up to 240, four plate crates ready at 14:00 and three tumbler crates sharing an arrival between 14:00 and 16:00. Every crate holds 60 unheld pieces and takes the same 5–30 minutes. Unsupported plans link to a labelled separate sample. A working queue is recalculated, with fixed time and no continuous inventory feed. Refresh to see changes. Offline checklist files are independent. Print the receipt for a paper handover.
+
+Only the five scheduling inputs go to AWS at shift creation. The initial school request prefills A on this device up to available stock. Later operations transmit numeric events with the room ID. The server checks all 35 distinct orderings. A conditional DynamoDB write requires the observed revision. Repeating an accepted request ID and payload returns the current state without changing the balance. A different payload under that ID is refused. Each desk supports one reservation at a time. It can rebook after cancellation. A shift can record up to 64 changes.
 
 ## Limits
 

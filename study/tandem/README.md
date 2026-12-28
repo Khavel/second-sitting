@@ -36,7 +36,7 @@ python -B study/tandem/paired.py 3
 python -B study/tandem/audit.py
 ```
 
-The first [manifest](before-storage-fix.sha256) predates the live storage fixes below. Only the handler digest changed in the [release manifest](freeze.sha256). We reran all three blocks and compared with the original logs. Every response matched. The files are small enough to inspect by hand.
+The first [manifest](before-storage-fix.sha256) predates the live storage fixes below. Only the handler digest changed in the [original release manifest](v1.sha256). We reran all three blocks and compared with the original logs. Every response matched. The [current replay manifest](freeze.sha256) updates just the handler digest for the extension that supports reductions. The original cases and recorded logs remain unchanged. The [earlier code](https://github.com/Khavel/second-sitting/tree/3ecb895ed11ebc77cfdba98717e20a3b0f1edd2c) remains available.
 
 ## What actually ran on AWS?
 

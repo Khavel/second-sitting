@@ -11,6 +11,31 @@ class Desk(unittest.TestCase):
         self.assertEqual(capacity(self.plan)[0],60)
         self.assertEqual(capacity([120,210,930,855,10])[0],90)
         self.assertEqual(capacity([120,180,930,855,10])[0],120)
+    def test_short_release(self):
+        for event,expected,free in [
+            ([1,0,1,0,60,0],'ok',0),([2,1,2,0,60,58],'ok',0),
+            ([3,2,8,0,59,1],'invalid',0),([4,2,8,0,58,3],'invalid',0),
+            ([5,2,8,0,58,0],'ok',0),([6,3,3,0,0,0],'ok',0),
+            ([7,4,8,0,0,58],'invalid',0),([8,4,9,0,3,0],'invalid',0),
+            ([9,4,9,0,1,0],'ok',1),([9,4,9,0,1,0],'repeat',1),
+            ([9,4,9,0,2,0],'id_conflict',1),([10,4,1,1,1,0],'stale',1),
+            ([11,5,1,1,1,0],'ok',0),([12,6,9,0,1,0],'ok',1)]:
+            v=apply(self.s,event)
+            self.assertEqual((v['status'],v['available']),(expected,free))
+            self.assertEqual(free+sum(v['held'])+sum(d[0] for d in v['desks']),60)
+        self.assertEqual(v['desks'][0],[58,58,58,58,0,0])
+    def test_cancel_rebook_old_room(self):
+        del self.s['held']
+        for event,status in [([1,0,1,0,60,0],'ok'),([2,1,8,0,0,37],'ok'),
+                            ([2,1,8,0,0,37],'repeat'),([3,2,5,1,240,0],'invalid'),
+                            ([4,2,1,1,38,0],'hold'),([5,2,1,1,37,0],'ok'),
+                            ([6,3,9,0,23,0],'ok'),([7,4,1,0,23,0],'ok'),([8,5,3,0,0,0],'short')]:
+            self.assertEqual(apply(self.s,event)['status'],status)
+        self.assertEqual(self.s['desks'][0],[23,0,0,0,0,0])
+    def test_verified_surplus(self):
+        for event in [[1,0,1,0,60,0],[2,1,2,0,60,60],[3,2,8,0,58,2],[4,3,1,1,2,0]]:
+            self.assertEqual(apply(self.s,event)['status'],'ok')
+        self.assertEqual(self.s['held'],[0,0])
     def test_expiry(self):
         db=Mock()
         db.get_item.return_value={'Item':{'expiresAt':{'N':'100'}}}

@@ -45,16 +45,17 @@ def capacity(plan):
 
 def initial(plan):
     numbers(plan,BOUNDS)
-    return dict(plan=plan[:],rev=0,events=[],desks=[[0,0,0,0,0,0] for _ in range(2)])
+    return dict(plan=plan[:],rev=0,held=[0,0],events=[],desks=[[0,0,0,0,0,0] for _ in range(2)])
 
 def snapshot(s,status):
     cap,order=capacity(s['plan'])
-    left=cap-sum(d[0] for d in s['desks'])
+    held=s.get('held',[0,0])
+    left=cap-sum(d[0] for d in s['desks'])-sum(held)
     return dict(status=status,rev=s['rev'],available=max(0,left),plan=s['plan'][:],
-                desks=[d[:] for d in s['desks']],events=[e[:] for e in s['events']],order=order)
+                held=held[:],desks=[d[:] for d in s['desks']],events=[e[:] for e in s['events']],order=order)
 
 def validate(e):
-    numbers(e,[(0,9007199254740991),(0,100),(0,7),(0,1),(0,1020),(0,240)])
+    numbers(e,[(0,9007199254740991),(0,100),(0,9),(0,1),(0,1020),(0,240)])
     _,_,op,_,a,b=e
     if op in (5,6):
         numbers([a],[BOUNDS[0 if op==5 else 2]])
@@ -99,8 +100,19 @@ def apply(s,e):
         if not out or max(a,b)>out or a<rp or b<rt:
             return reply('invalid')
         d[4:]=[a,b]
+    elif op==8:
+        # Keep a checked pairs. Only b independently verified spare pairs
+        # can be offered again. Missing pieces continue to consume capacity.
+        if out or a>=n or a>min(p,t) or b>n-a:
+            return reply('invalid')
+        s.setdefault('held',[0,0])[which]+=n-a-b
+        d[:3]=[a,a,a]
+    elif op==9:
+        if b or not a or a>s.get('held',[0,0])[which]:
+            return reply('invalid')
+        s['held'][which]-=a
     elif op in (5,6):
-        if any(row[0] for row in s['desks']) or b:
+        if any(row[0] for row in s['desks']) or any(s.get('held',[])) or b:
             return reply('invalid')
         s['plan'][0 if op==5 else 2]=a
     else:

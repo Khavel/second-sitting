@@ -19,7 +19,7 @@ The planner and desk share validation, scheduling and stock calculations. The de
 
 ### Why the route matters
 
-A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 63,703 bytes and the planner is 897,693 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
+A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 63,703 bytes and the planner is 898,474 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
 
 The planner includes a filter index, the [early-count comparison](../src/timing.mjs) and the [search for flexible plans](../src/reserve.mjs). These stay on the planner side of the route. For a simulation it passes only a line number and type of incident in the fragment, for example [line 5403 on localhost](http://127.0.0.1:3201/desk#trial.5403.short1). The small page recovers the six numbers, recomputes the original accepted order and replays the incident itself. The build compares these inputs against every row of the study. For a volunteer's own plan, the fragment carries the necessary counts and times. The user must verify them before acting.
 
@@ -35,13 +35,13 @@ I built the [application source](../src/) locally and put only `dist/index.html`
 | `/desk/` | `/desk.html` | 200 |
 | `/<*>` | `/index.html` | 404-200 |
 
-Hosting job 13 on main deployed the shared desk ZIP. I matched six paths to the build byte for byte. The [shared rehearsal](../team/README.md) uses its own Lambda function and DynamoDB table in Stockholm. The optional [queue check](../scan/README.md) runs separately in Stockholm. I checked the live register against all 5,040 orders. The original queue check used one slot. I also tested [One Check Left](https://main.d1y5r7za0sxewu.amplifyapp.com/#one-check) live and received agreement on 57 after checking the plates and 48 when skipping the check in the second example. The earlier queue check update changed only the scanner function code. The fragment in [the new desk exercise](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) stays on the device. The desk also accepts the existing handover links and checks the recorded lines before applying a new shelf count.
+Hosting job 15 on main deployed the planner transfer and reservation changes. The Lambda update changed code only. The table, role, time limits and counters remain in place. [See the live competition between a change and a pickup](../study/release/live.txt). I matched six paths to the build byte for byte. The [shared rehearsal](../team/README.md) uses its own Lambda function and DynamoDB table in Stockholm. The optional [queue check](../scan/README.md) runs separately in Stockholm. I checked the live register against all 5,040 orders. The original queue check used one slot. I also tested [One Check Left](https://main.d1y5r7za0sxewu.amplifyapp.com/#one-check) live and received agreement on 57 after checking the plates and 48 when skipping the check in the second example. The earlier queue check update changed only the scanner function code. The fragment in [the new desk exercise](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) stays on the device. The desk also accepts the existing handover links and checks the recorded lines before applying a new shelf count.
 
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `/`, `/index.html` | 897,693 | `bdb1112d30e0fb841ba3cb45e94ff8796fa69240153e7602823942a2ec9ee9ac` |
+| `/`, `/index.html` | 898,474 | `92636e012e06d9abd2dd7eddd79f80f03dcbd5fbe850ce7155ff4ad6d862bbb1` |
 | `/desk`, `/desk/`, `/desk.html` | 63,703 | `7987b28a5edf45ee7dfa438bcfd297fc9364f5e7be8148e6f8001032703f6b9e` |
-| `/team.html` | 15,671 | `d2b92142d39f9ce84a9fb9a3f06677705a4fa190fe57da1853ec81f7a7eb84bf` |
+| `/team.html` | 20,159 | `650eb553b0ef8361a454743bfbabce7d11706a06f439c5c6fa898c9ee290c01d` |
 
 [Compare both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room) on the same standalone route. The phone enumerates 5,040 orders, previews the trade-off and replays the chosen order from the handover file. No inventory or model endpoint is required.
 

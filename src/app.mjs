@@ -15,6 +15,7 @@ import {deskLink,planFragment,plannerLink,deskContent,shareView,csvFor,offerCsv,
 
 import {openRegister,readRegister} from './register.mjs'
 import {oneDesk} from './one.mjs'
+import {handoffPlan} from './bridge.mjs'
 import {openScan} from './scan.mjs'
 
 function issueSlip(token){
@@ -59,6 +60,9 @@ function paint(plan,mode='list',focus='',group){
   document.title='Second Sitting · Can we lend '+plan.qty+' more '+unit(plan,plan.qty)+'?'
   $('board').innerHTML=board(view,!!previous)
   $('learn').innerHTML=insight(view)
+  const carry=handoffPlan(view), team=$('team')
+  team.href='team.html'+(carry?'#plan='+carry.concat(view.plan.max).join('.'):'')
+  team.textContent=carry?'Open this plan at two desks · '+(carry[6]===view.plan.max?carry[6]+' available':'reorder for '+carry[6])+' →':'Two desks · Try a separate sample →'
   if(before)document.querySelectorAll('.crate').forEach(el=>{
     const last=before.get(el.dataset.do),now=el.getBoundingClientRect()
     if(!last||!el.animate)return

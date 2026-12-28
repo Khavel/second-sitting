@@ -93,7 +93,7 @@ def audit(c,arm,data):
 for line in (root/'freeze.sha256').read_text().splitlines():
     h,f=line.split()
     path=root/f
-    if '/dist/' in f and not path.exists():continue
+    if '/dist/' in f and (not path.exists() or '--logs-only' in sys.argv):continue
     data=path.read_bytes()
     if '/dist/' in f:
         # The release hides two obsolete controls after a new count. Reconstruct the measured CSS.

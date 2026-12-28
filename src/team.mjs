@@ -4,6 +4,7 @@ const plans=[[120,180,930,890,20],[120,210,930,855,10],[120,180,930,855,10]]
 const hh=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0')
 const names=['A','B']
 const clone=x=>JSON.parse(JSON.stringify(x))
+let incoming=null,requestSize=0
 let key='',state,local=false,busy=false,pending,latest=[0,0],edits={},last=[null,null],views=[0,0]
 const room=location.hash.match(/^#shift=([a-f0-9]{32})$/)?.[1]
 const num=(id,label,v,min,max)=>'<label>'+label+'<input id="'+id+'" type="number" step="1" min="'+min+'" max="'+max+'" required value="'+v+'"></label>'
@@ -22,24 +23,28 @@ function blank(plan){
     if(cup)t=Math.max(t,at)
     order.push([cup,t,t+d]);t+=d
   }
-  return {plan,rev:0,available,desks:[[0,0,0,0,0,0],[0,0,0,0,0,0]],events:[],order}
+  return {plan,rev:0,available,held:[0,0],desks:[[0,0,0,0,0,0],[0,0,0,0,0,0]],events:[],order}
 }
 function practice(e){
   const [id,rev,op,i,a,b]=e
   const row=state.desks[i], [n,p,t,out,r,s]=row
   let status='ok'
   if(!op)status='read'
-  else if(state.events.some(x=>x[0]===id))status='repeat'
+  else if(state.events.some(x=>x[0]===id))status=state.events.some(x=>x.join()===e.join())?'repeat':'id_conflict'
   else if(state.rev!==rev)status='stale'
   else if(state.rev>=64)status='full'
   else if(op===1){
-    if(n||!a)status='invalid'
-    else if(a>state.available)status='hold'
+    if(a>state.available)status='hold'
+    else if(n||!a||b)status='invalid'
     else {row[0]=a;state.available-=a}
   }else if(op===2&&n&&!out&&Math.max(a,b)<=n){row[1]=a;row[2]=b}
   else if(op===3&&n&&!out){if(p===n&&t===n)row[3]=n;else status='short'}
   else if(op===4&&out&&a>=r&&b>=s&&Math.max(a,b)<=out){row[4]=a;row[5]=b}
-  else status='invalid'
+  else if(op===8&&!out&&a<n&&a<=Math.min(p,t)&&b<=n-a){
+    state.held[i]+=n-a-b;row[0]=row[1]=row[2]=a;state.available+=b
+  }else if(op===9&&!b&&a>0&&a<=state.held[i]){
+    state.held[i]-=a;state.available+=a
+  }else status='invalid'
   if(status==='ok'){state.rev++;state.events.push(e)}
   return {...clone(state),status}
 }
@@ -49,43 +54,67 @@ function check(id){
   return x.valueAsNumber
 }
 function plan(){
+  if($('shift').value==='4'&&incoming)return incoming.slice(0,5)
   if(+$('shift').value!==3)return plans[+$('shift').value]
   return [check('shelf'),check('firm'),check('due'),check('arrival'),check('mins')]
 }
+const sets=n=>n+(n===1?' set':' sets')
 function facts(s){
   const [stock,firm,due,arrival,d]=s.plan
-  const total=s.desks.reduce((n,x)=>n+x[0],0)
+  const held=s.held[0]+s.held[1]
+  const total=s.desks.reduce((n,x)=>n+x[0],held)
   const count=Math.min(s.order.filter(x=>x[0]).length,s.order.filter(x=>!x[0]).length)*60
   const ready=stock-total+count
-  $('book').innerHTML='<div>On shelf at 14:00<b>'+stock+' sets</b></div><div>Promised by '+hh(due)+'<b>'+firm+' sets</b></div><div>Still free to allocate<b>'+s.available+' sets</b></div><details><summary>Why? '+(stock-total)+' unallocated + '+count+' from returns = '+ready+' by '+hh(due)+'</summary><p>'+total+' set(s) reserved or out. Tumblers arrive at '+hh(arrival)+'. One check takes '+d+' min. Each completed crate adds 60 pieces. Stock stays provisional until inspection.</p><p>'+s.order.map(([k,a,b])=>(k?'Tumblers':'Plates')+' '+hh(a)+'–'+hh(b)).join(' · ')+'</p></details>'
+  $('book').innerHTML='<div>Opening stock<b>'+stock+' sets</b></div><div>Promised by '+hh(due)+'<b>'+firm+' sets</b></div><div>Still free to allocate<b>'+sets(s.available)+'</b></div><details><summary>Why? '+(stock-total)+' unallocated + '+count+' from returns = '+ready+' by '+hh(due)+'</summary><p>'+(total-held)+' reserved or out · '+held+' on hold for a physical check. Tumblers arrive at '+hh(arrival)+'. One check takes '+d+' min. Each completed crate adds 60 pieces. Stock stays provisional until inspection.</p><p>'+s.order.map(([k,a,b])=>(k?'Tumblers':'Plates')+' '+hh(a)+'–'+hh(b)).join(' · ')+'</p></details>'
 }
 function label(n,a,b){
   const text=(x,k)=>x>0?x+' '+k+(x===1?'':'s'):''
   return [text(n-a,'plate'),text(n-b,'tumbler')].filter(Boolean).join(' and ')
 }
+function adjustment(i,n,p,t){
+  const max=Math.min(n-1,p,t),keep=p===n&&t===n?0:max
+  return '<details class="change"><summary>Reduce or cancel</summary>'+
+    '<p>Agree the change with the school. Keep only complete sets. Enter 0 to cancel.</p>'+
+    '<div class="row">'+num('keep'+i,'Keep for pickup',keep,0,max)+num('free'+i,'Verified on shelf',0,0,n-keep)+'</div>'+
+    '<p class="fine">Only count complete spare sets physically back on the shelf. Leave missing pieces on hold.</p>'+
+    '<p class="balance" id="balance'+i+'"></p>'+button('Review change',8,i,'bold')+'</details>'
+}
+function balance(i){
+  if(!$('keep'+i))return
+  const n=state.desks[i][0],a=$('keep'+i).valueAsNumber,b=$('free'+i).valueAsNumber
+  $('free'+i).max=String(Math.max(0,n-a))
+  const valid=$('keep'+i).checkValidity()&&$('free'+i).checkValidity()
+  $('balance'+i).textContent=valid?(a?'Keep '+a:'Cancel')+' · Free '+b+' · Hold '+(n-a-b):'Check both quantities.'
+  const submit=$('balance'+i).nextElementSibling
+  submit.textContent=valid?(a?'Confirm reduction to '+a:'Confirm cancellation'):'Check counts'
+}
 function panel(i){
   const [n,p,t,out,r,s]=state.desks[i]
   const old=views[i]!==state.rev
+  const unsaved=['p','t'].some(k=>edits[k+i]!==undefined)
   const fields=(op,a,b)=>'<div class="row">'+num('p'+i,'Plates',edits['p'+i]??a,op===4?r:0,n)+num('t'+i,'Tumblers',edits['t'+i]??b,op===4?s:0,n)+button(op===2?'Check packing':'Record return',op,i,'bold')+'</div>'
   let body=''
   if(!n){
     const left=old?latest[i]:state.available
     body='<p class="num">'+(left?left+(old?' in earlier preview':' available'):'Hold this request')+'</p>'
     if(old)body+='<p class="warn">Earlier preview. Check this request against the latest shift.</p>'
-    if(left)body+='<div class="row">'+num('q'+i,'Sets requested',edits['q'+i]??Math.min(60,left),1,240)+button(old?'Check and reserve':'Reserve sets',1,i,'bold')+'</div>'
+    if(left)body+='<div class="row">'+num('q'+i,'Sets requested',edits['q'+i]??Math.min(!i&&requestSize&&!state.rev?requestSize:60,left),1,240)+button(old?'Check and reserve':'Reserve sets',1,i,'bold')+'</div>'
+    else if(old&&state.available)body+='<p>Stock changed. Refresh both desks before offering it.</p>'
     else body+='<p>Keep the remaining stock for '+hh(state.plan[2])+'. No new sets can leave.</p>'
   }else if(!out){
-    const saved=state.events.some(e=>e[2]===2&&e[3]===i)
+    const saved=state.events.findLast(e=>e[3]===i&&[1,2,8].includes(e[2]))?.[2]!==1
     body='<p class="num">'+n+' reserved</p><p>Count each piece before the school leaves.</p>'
-    if(saved)body+=p===n&&t===n?'<p class="good">All '+n+' sets packed. Ready for pickup.</p>':'<p class="warn">Hold · '+Math.min(p,t)+' complete. Find '+label(n,p,t)+'.</p>'
+    if(saved)body+=p===n&&t===n?'<p class="good">All '+sets(n)+' packed. Ready for pickup.</p>':'<p class="warn">Hold · '+Math.min(p,t)+' complete. Find '+label(n,p,t)+'.</p>'
     body+=fields(2,saved?p:'',saved?t:'')
-    if(p===n&&t===n)body+='<div class="row">'+button('Confirm pickup · '+n+' sets',3,i,'sun')+'</div>'
+    if(!unsaved)body+=adjustment(i,n,p,t)
+    if(!unsaved&&p===n&&t===n)body+='<div class="row">'+button('Confirm pickup · '+sets(n),3,i,'sun')+'</div>'
   }else{
-    body='<p class="num">'+out+' sets out</p>'
+    body='<p class="num">'+sets(out)+' out</p>'
     if(r===n&&s===n)body='<p class="num">All '+out+' returned</p><p class="good">Nothing owed. Keep these pieces separate for inspection.</p>'
     else body+='<p class="warn">Outstanding · '+label(n,r,s)+'</p><p>Enter total returns so far, including previous bags.</p>'+fields(4,r,s)
   }
-  return '<article class="panel"><h2>Desk '+names[i]+'</h2>'+body+(last[i]?'<div class="row">'+button('Retry last receipt',8,i)+'</div>':'')+'<small>Revision '+views[i]+' · '+(out?'Pickup recorded':n?'Stock allocated':'Preview only')+'</small></article>'
+  if(state.held[i])body+='<section class="held"><strong>'+state.held[i]+' on hold</strong><p>Found complete sets? Count them on the shelf. Exclude unchecked returns.</p><div class="row">'+num('found'+i,'Verified pairs','',1,state.held[i])+button('Release checked pairs',9,i,'bold')+'</div></section>'
+  return '<article class="panel"><h2>Desk '+names[i]+'</h2>'+body+(last[i]?'<div class="row">'+button('Retry last receipt',10,i)+'</div>':'')+'<small>Revision '+views[i]+' · '+(out?'Pickup recorded':n?'Stock allocated':'Preview only')+'</small></article>'
 }
 function draw(){
   facts(state)
@@ -94,8 +123,13 @@ function draw(){
   $('open').hidden=$('copy').hidden=local
   $('open').href=location.href
   $('desks').innerHTML=panel(0)+panel(1)
+  balance(0);balance(1)
+  const prior=[0,0]
   const list=state.events.map(([,v,op,i,a,b],j)=>{
-    const what=['','Reserved '+a+' sets','Packed '+a+' plates and '+b+' tumblers','Pickup confirmed','Returned so far · '+a+' plates and '+b+' tumblers','Opening count updated to '+a,'Booking moved to '+hh(a)]
+    const what=['','Reserved '+sets(a),'Packed '+a+' plates and '+b+' tumblers','Pickup confirmed','Returned so far · '+a+' plates and '+b+' tumblers','Opening count updated to '+a,'Booking moved to '+hh(a),'Offline',
+      (a?'Reduced '+prior[i]+' to '+a:'Cancelled '+prior[i])+' · '+b+' verified and freed · '+(prior[i]-a-b)+' put on hold',
+      'Verified and released '+a+' from hold']
+    if(op===1||op===8)prior[i]=a
     return '<li>Desk '+names[i]+' · '+what[op]+'</li>'
   }).join('')
   $('receipt').innerHTML='<h3>Count once, prove twice</h3><p>Reservations, corrected counts, collections and returns stay on one receipt.</p>'+(list?'<ol>'+list+'</ol>':'<p>No pieces have moved.</p>')
@@ -105,6 +139,7 @@ async function request(payload){
   if(!r.ok)throw Error(r.status===429?'AWS demo limit reached.':'No confirmation from AWS.')
   const x=await r.json()
   if(x.status==='expired')throw Error('This link is expired or unavailable.')
+  if(!Array.isArray(x.held))throw Error('Refresh the shared service before continuing.')
   if(!Array.isArray(x.events))throw Error('No current receipt.')
   return x
 }
@@ -118,12 +153,14 @@ async function start(useLocal,join=''){
     lock(true)
     msg(useLocal?'Preparing the local exercise…':'Checking the shared record…')
     const result=useLocal?blank(p):await request(join?{room:join,event:[0,0,0,0,0,0]}:{plan:p})
+    requestSize=!join&&$('shift').value==='4'?incoming[5]:0
     local=useLocal;key=join||result.room||'';state=result;pending=null
     if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(key?'#shift='+key:''))
     views=[state.rev,state.rev];latest=[state.available,state.available];edits={};last=[null,null]
     $('settings').hidden=true
-    $('shift').value=String(plans.findIndex(x=>x.join()===state.plan.join())<0?3:plans.findIndex(x=>x.join()===state.plan.join()))
-    $('question').textContent='One shelf. Two requests. The booking at '+hh(state.plan[2])+' comes first.'
+    if(!requestSize)$('shift').value=String(plans.findIndex(x=>x.join()===state.plan.join())<0?3:plans.findIndex(x=>x.join()===state.plan.join()))
+    if($('shift').value==='3') ['shelf','firm','due','arrival','mins'].forEach((id,j)=>$(id).value=state.plan[j])
+    $('question').textContent=requestSize?'From your planner · '+requestSize+' requested. Desk A starts with the smaller of the request and available stock.':'One shelf. Two requests. The booking at '+hh(state.plan[2])+' comes first.'
     draw()
     msg(state.rev?'Shift reopened. Check the receipt before continuing.':'Reserve at one desk. Then try the other desk’s earlier preview.')
   }catch(e){msg(e.message+' No new shift confirmed. Keep the current receipt.',true)}
@@ -140,28 +177,41 @@ async function act(e){
     else{
       views[i]=x.rev;latest[i]=x.available;clearEdits(i)
       if(x.status==='ok')last[i]=e
+      if(x.status==='ok'&&[8,9].includes(op)){
+        const j=1-i
+        if(!x.desks[j][0]&&edits['q'+j]===undefined){views[j]=x.rev;latest[j]=x.available}
+      }
       if(x.status==='stale'&&op===1&&x.available>0)edits['q'+i]=Math.min(e[4],x.available)
     }
     const replies={read:'Both desks refreshed. Recheck the counts before continuing.',
-      repeat:'Same receipt. Nothing was counted twice.',stale:'Shift changed. Desk '+names[i]+' made no change. '+x.available+' sets still available. Review before continuing.',
+      repeat:'Same receipt. Nothing was counted twice.',stale:'Shift changed. Desk '+names[i]+' made no change. '+sets(x.available)+' still available. Review before continuing.',
       id_conflict:'Receipt mismatch. Nothing changed.',full:'Shift full. Keep this receipt and stop.',
-      short:'Packing is short. Hold the pickup.',hold:'Hold. Only '+x.available+' sets are available.',
+      short:'Packing is short. Hold the pickup.',hold:'Hold. Only '+sets(x.available)+' available.',
       invalid:'The counts or step do not match the current receipt. No change.',
-      ok:['','Stock reserved. The school has not collected yet.','Packing count saved. Check the balance below.','Pickup recorded once. Check returns separately.','Return totals saved. Keep them out of ready stock.'][op]}
+      ok:['','Stock reserved. The school has not collected yet.','Packing count saved. Check the balance below.','Pickup recorded once. Check returns separately.','Return totals saved. Keep them out of ready stock.',null,null,null,
+        (e[4]?'Reduced to '+e[4]+'.':'Reservation cancelled.')+' '+e[5]+' freed. '+x.held[i]+' on hold at desk '+names[i]+'.',
+        e[4]+' verified and released. '+x.available+' available for the next request.'][op]}
     draw()
     msg(replies[x.status]||'Refresh and check the receipt.',!['ok','read','repeat'].includes(x.status))
   }catch(err){
     msg(err.message+' Stop. The outcome is unknown. Retry the identical request before continuing.',true)
-    $('message').insertAdjacentHTML('beforeend',' '+button('Retry request',9,i))
+    $('message').insertAdjacentHTML('beforeend',' '+button('Retry request',11,i))
   }finally{
     lock(false)
-    if(pending)controls().forEach(b=>b.disabled=b.dataset.act!=='9')
+    if(pending)controls().forEach(b=>b.disabled=b.dataset.act!=='11')
   }
 }
 function describe(){
   if(pending)return
   if(state){$('settings').hidden=$('shift').value!=='3';msg('Choose Start or Practise to replace the current view. This shift has not changed.');return}
   $('settings').hidden=$('shift').value!=='3'
+  if($('shift').value==='4'&&incoming){
+    const [opening,firm,due,arrival,d,qty,cap,listed]=incoming
+    $('question').textContent='From your planner · '+qty+' requested. '+firm+' due at '+hh(due)+'. No reservation yet.'
+    facts(blank(plan()))
+    msg('Six values carried over. '+(listed===cap?'Capacity checked.':'Reordering raises the limit from '+listed+' to '+cap+'. Review the order above.')+' Start a new shift to reserve.')
+    return
+  }
   $('question').textContent=['Two schools ask for 60 sets each. There are 120 on the shelf. Can both say yes?','If one school takes 60, can the other take 30?','Can both schools collect all 60 sets?','Try two requests against a single protected booking.'][+$('shift').value]
   facts(blank(plans[+$('shift').value]||plans[0]))
   msg('Start a shared shift to try both desks. Or rehearse locally without saving to AWS.')
@@ -172,10 +222,15 @@ $('solo').onclick=()=>start(true)
 $('shift').onchange=describe
 $('settings').oninput=()=>{if(!state&&Array.from($('settings').querySelectorAll('input')).every(x=>x.checkValidity()))facts(blank(plan()))}
 $('desks').oninput=e=>{if(e.target.id){
+  if(/^(keep|free)/.test(e.target.id)){balance(+e.target.id.slice(-1));return}
+  if(e.target.id.startsWith('found'))return
   edits[e.target.id]=e.target.value
   if(e.target.id[0]!=='q'){
     const b=e.target.closest('article').querySelector('[data-act="3"]')
     if(b)b.hidden=true
+    const box=e.target.closest('article').querySelector('.change')
+    if(box)box.hidden=true
+    msg('Unsaved counts. Check the packing or record the return to update this receipt.',true)
   }
 }}
 $('sync').onclick=()=>{if(pending)return;act([0,0,0,0,0,0])}
@@ -185,18 +240,36 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]')
   if(!b||busy)return
   const op=+b.dataset.act,i=+b.dataset.i
-  if(op===9){if(pending)act(pending);return}
+  if(op===11){if(pending)act(pending);return}
   if(pending)return
-  if(op===8){if(last[i])act(last[i]);return}
+  if(op===10){if(last[i])act(last[i]);return}
   try{
     let a=0,c=0
     if(op===1)a=check('q'+i)
     if(op===2||op===4){a=check('p'+i);c=check('t'+i)}
+    if(op===8){a=check('keep'+i);c=check('free'+i)}
+    if(op===9)a=check('found'+i)
     const rand=crypto.getRandomValues(new Uint32Array(2))
     act([rand[0]*1048576+rand[1]%1048576,views[i],op,i,a,c])
   }catch(err){msg(err.message,true)}
 })
 if(location.protocol==='file:'){$('home').href='Second-Sitting.html';$('new').hidden=true}
-describe()
+if(location.hash.startsWith('#plan=')){
+  const fields=location.hash.slice(6).split('.')
+  const bounds=[[60,240],[60,360],[880,1020],[840,960],[5,30],[1,240],[1,240],[1,240]]
+  if(fields.length===8&&fields.every((v,j)=>/^\d{1,4}$/.test(v)&&+v>=bounds[j][0]&&+v<=bounds[j][1])){
+    const values=fields.map(Number)
+    if(blank(values.slice(0,5)).available===values[6]&&values[7]<=values[6]){
+      incoming=values
+      $('shift').add(new Option('From planner','4',true,true))
+    }
+  }
+  if(!incoming){
+    $('new').disabled=$('solo').disabled=$('shift').disabled=true
+    $('question').textContent='Cannot verify this transfer.'
+    msg('Return to the planner and reopen the two desks. No sample has been substituted.',true)
+  }
+}
+if(!location.hash.startsWith('#plan=')||incoming)describe()
 if(room)start(false,room)
-else if(location.hash)msg('Incomplete shift link. Ask for the full link before continuing.',true)
+else if(location.hash&&!location.hash.startsWith('#plan='))msg('Incomplete shift link. Ask for the full link before continuing.',true)
