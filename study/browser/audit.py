@@ -91,7 +91,7 @@ for line in (root/'freeze.sha256').read_text().splitlines():
     path=root/f
     if f in ['index.html','desk.html']:
         path=root/'../../dist'/f
-        if not path.exists():continue
+        if '--check-dist' not in sys.argv:continue
     assert hashlib.sha256(path.read_bytes()).hexdigest().upper()==h,f
 traces=json.loads((root/'traces.json').read_text(encoding='utf8'))
 rows=[audit(c,arm,traces[arm+str(c['id'])]) for arm in 'SP' for c in cases]

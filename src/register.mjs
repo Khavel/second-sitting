@@ -67,6 +67,7 @@ export function checkRegister(rows){
 }
 
 import {tag} from './model.mjs'
+import {packDesk} from './handoff.mjs'
 import {oneDesk} from './one.mjs'
 import {scanEndpoint} from './scan.mjs'
 
@@ -99,13 +100,17 @@ export function revisit(original,checked){
   return {before:original.offer,same:allowed<0?null:Math.min(checked.plan.qty,allowed),after:checked.offer}
 }
 
-export function openRegister(show,commit,challenge=false,sendSlip){
+export function registerKey(checked){
+  if(!checked?.offer||checked.issues.length)return null
+  return packDesk(checked.plan,checked.order.map(n=>n-1),checked.plan.now,checked.offer)
+}
+export function openRegister(show,commit,challenge=false,sendSlip,startDesk){
   const el=id=>document.getElementById(id)
   show('Import a register',`<section class="register">
     <div id="regStart">
     <h3>Bring the counts you already have.</h3>
     <p>Copy seven columns from Excel or Google Sheets, including the header. Import runs on this device. An optional AWS check sends numbers only when requested.</p>
-    <label for="regPaste">Paste cells or open a CSV or TSV file</label>
+    <label for="regPaste">Paste cells for automatic review or open a CSV or TSV file</label>
     <textarea id="regPaste" spellcheck="false" maxlength="32001" rows="5" wrap="off" placeholder="${registerExample.split('\n').slice(0,4).join('\n')}"></textarea>
     <div class="actions"><button class="solid" id="regCheck">Check pasted rows</button><button class="outline" id="regOpen">Open file</button><input type="file" id="regFile" accept=".csv,.tsv" hidden></div>
     <p id="regError" class="problem" role="alert" hidden></p>
@@ -134,14 +139,18 @@ export function openRegister(show,commit,challenge=false,sendSlip){
     <button class="link" id="regOne" hidden>Two uncertain counts? Try One Check Left</button>
     <div id="regCross" hidden><button class="outline" id="regAWS">Check this queue on AWS</button>
     <p class="small" role="status" id="regAnswer"></p></div>
+    <button class="solid" id="regDesk" hidden disabled>I verified every row · Start checklist →</button>
+    <p class="small">Or open the planner to explore alternatives.</p>
     <label class="attest"><input id="regConfirm" type="checkbox">I verified all rows, counts and times against the source.</label>
     <button class="solid" id="regUse" disabled>Open checked plan →</button>`
     const table=el('regTable'),result=el('regResult'),confirm=el('regConfirm'),use=el('regUse')
     const cross=el('regCross'),check=el('regAWS'),answer=el('regAnswer')
-    const one=el('regOne')
-    const resetCheck=()=>{one.hidden=true;version++;cross.hidden=true;check.onclick=null}
+    const one=el('regOne'),desk=el('regDesk')
+    let key=null
+    const resetCheck=()=>{key=null;desk.hidden=true;desk.disabled=true;one.hidden=true;version++;cross.hidden=true;check.onclick=null}
     let plan,timer,blocked=false
     function verified(){
+      desk.disabled=blocked||!key
       use.disabled=blocked||!plan||!confirm.checked
       result.classList.toggle('regVerified',!use.disabled)
       const label=result.querySelector('small')
@@ -163,6 +172,9 @@ export function openRegister(show,commit,challenge=false,sendSlip){
         }
       }else{
         plan=checked.plan
+        key=registerKey(checked)
+        desk.hidden=!key||!startDesk
+        if(key)desk.textContent='I verified every row · Start checklist for '+checked.offer+' sets →'
         one.hidden=plan.jobs.filter(j=>j.qty>j.held).length<2
         one.onclick=()=>{
           if(!plan||blocked)return
@@ -220,6 +232,7 @@ export function openRegister(show,commit,challenge=false,sendSlip){
       table.append(line)
     })
     confirm.onchange=verified
+    desk.onclick=()=>{if(key&&plan&&!blocked)startDesk(key)}
     use.onclick=()=>{if(plan&&!blocked&&confirm.checked)commit(plan)}
     el('regBack').onclick=()=>{resetCheck();clearTimeout(timer);review.hidden=true;start.hidden=false;paste.focus()}
     update();review.closest('dialog').scrollTop=0
@@ -231,7 +244,16 @@ export function openRegister(show,commit,challenge=false,sendSlip){
   el('regSample').onclick=()=>load(registerExample.replace('180,180','180,'),true)
   el('regCheck').onclick=()=>load(paste.value)
   el('regOpen').onclick=()=>file.click()
-  paste.oninput=()=>{version++;error.hidden=true}
+  paste.oninput=()=>{
+    const id=++version
+    error.hidden=true
+    if(paste.value.trim().split('\n').length>=3)setTimeout(()=>{
+      if(id===version&&paste.isConnected&&!start.hidden){
+        try{readRegister(paste.value)}catch{return}
+        load(paste.value)
+      }
+    },250)
+  }
   file.onchange=async()=>{
     const f=file.files[0];file.value=''
     if(!f)return

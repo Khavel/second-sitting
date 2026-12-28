@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {readRegister,registerExample as csv,checkRegister} from '../src/register.mjs'
+import {unpackDesk} from '../src/handoff.mjs'
+import {registerKey,readRegister,registerExample as csv,checkRegister} from '../src/register.mjs'
 import {tenMinutes} from '../src/model.mjs'
 const check=s=>checkRegister(readRegister(s))
 test('school template is the real school plan and changes the offer by one',()=>{
@@ -52,4 +53,17 @@ test('clerk correction reprices the old queue separately from replanning',async(
 test('the frozen study validator and solver adapter are unchanged',()=>{
   const get=(p,end)=>readFileSync(new URL(p,import.meta.url),'utf8').split(end)[0].trim()
   assert.equal(get('../src/register.mjs','import {tag}'),get('../study/import/frozen-register.mjs','export function openRegister'))
+})
+
+test('direct desk opening keeps the verified plan, sequence and actual loan',()=>{
+  for(const s of [csv,csv.replace('180,180','180,181')]){
+    const c=check(s),m=unpackDesk(registerKey(c))
+    assert.deepEqual(m.p,c.plan)
+    assert.deepEqual(m.ids.map(i=>i+1),c.order)
+    assert.equal(m.n,c.offer)
+  }
+})
+test('no desk token on an invalid register or empty offer',()=>{
+  assert.equal(registerKey(check(csv.replace('180,180','180,'))),null)
+  for(const offer of [null,0])assert.equal(registerKey({...check(csv),offer}),null)
 })

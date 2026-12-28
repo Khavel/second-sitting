@@ -19,7 +19,7 @@ The planner and desk share validation, scheduling and stock calculations. The de
 
 ### Why the route matters
 
-A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 63,240 bytes and the planner is 896,394 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
+A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 63,703 bytes and the planner is 897,551 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
 
 The planner includes a filter index, the [early-count comparison](../src/timing.mjs) and the [search for flexible plans](../src/reserve.mjs). These stay on the planner side of the route. For a simulation it passes only a line number and type of incident in the fragment, for example [line 5403 on localhost](http://127.0.0.1:3201/desk#trial.5403.short1). The small page recovers the six numbers, recomputes the original accepted order and replays the incident itself. The build compares these inputs against every row of the study. For a volunteer's own plan, the fragment carries the necessary counts and times. The user must verify them before acting.
 
@@ -39,8 +39,8 @@ The handover release uses the same manual ZIP workflow on main. On 28 December 2
 
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `/`, `/index.html` | 896,394 | `2e74e8164c3712a71a0a893f8d3f30d82ecc687fa4a42963baf9c54e19aaddd8` |
-| `/desk`, `/desk/`, `/desk.html` | 63,240 | `95049d6c1f991aa01bd98ab9e5deabc739d077063e9692131de3cfe04ee8bcef` |
+| `/`, `/index.html` | 897,551 | `da566e0568ed38925172aaf56138c069e772293b66e6e6f7a9fa6d6b2afa6337` |
+| `/desk`, `/desk/`, `/desk.html` | 63,703 | `7987b28a5edf45ee7dfa438bcfd297fc9364f5e7be8148e6f8001032703f6b9e` |
 
 [Compare both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room) on the same standalone route. The phone enumerates 5,040 orders, previews the trade-off and replays the chosen order from the handover file. No inventory or model endpoint is required.
 

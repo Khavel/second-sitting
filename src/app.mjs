@@ -23,7 +23,7 @@ function issueSlip(token){
   activeSlip=next
 }
 function registerShift(challenge=false){
-  openRegister(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},challenge,issueSlip)
+  openRegister(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},challenge,issueSlip,token=>openDesk(false,{token}))
 }
 function scanShift(){
   openScan(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},()=>modal('Start a new plan',quickView('sets'),true))

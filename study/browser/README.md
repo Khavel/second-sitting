@@ -6,11 +6,13 @@ Eight fresh GPT-6.3 Astra operators completed **six paired shifts in Chrome**. A
 
 ## Could you keep the 14:16 pickup?
 
-Choose **Shift Takeover**. Enter **65 plates**, **66 tumblers** and **13:20**. Compare and confirm the recount. The school already took 49 sets. The next group needs 148 plates and 137 tumblers.
+Under **Shift Takeover**, use the recount fields. Enter **65 plates**, **66 tumblers** and **13:20**. Compare and confirm the recount. The school already took 49 sets. The next group needs 148 plates and 137 tumblers.
 
 Both operators stopped. The [spreadsheet](s3.png) shows what the last queue tried would deliver. The sheet operator also reasoned that even the four fastest required checks would finish too late. [Second Sitting](p3.png) tests all 5,040 orders and gives the volunteer a specific request to make.
 
 Try **12 extra tumblers** with zero extra plates. It's still short. Try **13**. The [live preview](thirteen.png) shows 159 plates and 137 tumblers by 14:16. A different queue can do it with 16 extra plates alone. With no spare stock, the earliest feasible collection is 14:20 and the group would have to agree. No spare stock or rescheduling was allowed in the trial. I ran this separate example after the operators finished and verified all three thresholds in [independent Python enumeration](audit.py).
+
+The frozen browser build is from [9a21c5c](https://github.com/Khavel/second-sitting/tree/9a21c5cc744895873673399bd64689cbffa09542). This study predates the direct checklist and inline recount. The default audit checks the frozen inputs and traces. Use `--check-dist` only with the original build to check those two HTML hashes. The [follow-up](../rescue/) uses the revised workflow and limited spare stock.
 
 ## What we counted
 

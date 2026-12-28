@@ -117,16 +117,16 @@ function handoverCard(m){
   const a=adjust?.a??(demo?120:''),b=adjust?.b??(demo?59:'')
   return `<small>Shift Takeover · Before the next check</small>
     <h2>Does the shelf match?</h2>
-    <p>${demo?'You count 120 plates and <strong>59 tumblers</strong>. The slip says 60. Can you still serve 180 at 15:15?':'Confirm the latest copy and completed pickups. Retire the old slip. Count only ready pieces.'}</p>
+    <p>${demo?'You count 120 plates and <strong>59 tumblers</strong>. The slip says 60. Can you still serve 180 at 15:15?':'Confirm the latest copy and completed pickups. Count ready pieces only. Differences appear as you type.'}</p>
     <div class="spares">${box('shelfA','Counted '+k.a,a,999999)}${box('shelfB','Counted '+k.b,b,999999)}</div>
-    <label>Station free after recount<input id="shelfTime" type="time" required value="${hh(at).slice(0,5)}"></label>
+    <label>Station free after recount<input id="shelfTime" type="time" required value="${verify?'':hh(at).slice(0,5)}"></label>
     <label class="tick"><input id="nextDay" type="checkbox" ${at>=1440?'checked':''}> Following day</label>
     <p class="quiet">Last confirmed at ${hh(prev.time)}. No crate may be in progress. Check the time before continuing.</p>
     ${act('checkShelf','Compare with the slip →','main')}
     <div id="differences" aria-live="polite"></div>
     ${act('exitShelf','Cancel recount · Keep on hold','minor')}`
 }
-function compareShelf(){
+function compareShelf(auto=false){
   const m=manifest,{a,b}=countDesk(m,done)
   const x=num('shelfA'),y=num('shelfB')
   const at=parseClock(el('shelfTime').value)+(el('nextDay').checked?1440:0)
@@ -140,7 +140,8 @@ function compareShelf(){
     <p>${missing?'Recount before changing the slip. Completed pickups stay locked.':'Keep all completed lines.'} Confirm the station is free at ${hh(at)}.</p>
     ${act('applyShelf',missing?'Recount confirmed · Check pickup':'Confirm time and check pickup')}</div>`
   adjust=change
-  el('applyShelf').focus()
+  el('checkShelf').hidden=true
+  if(!auto)el('applyShelf').focus()
 }
 function pauseCard(m,r){
   let body=''
@@ -291,7 +292,7 @@ function drawSlip(focus=true){
   const eligible=(m.journal?.length||0)<12&&done>0&&events.slice(done).some(goingOut)&&!paused&&!undoPending
   const takeover=eligible?act('takeover','Shift Takeover · Check shelf'):''
   const action=counting?handoverCard(m):verify?`<small>${restored?'Shift restored':'Handover'} · Check before continuing</small><h2>${done} ${done===1?'line':'lines'} recorded</h2>
-    <p>${paused?'<b>Still on hold. Do not hand over any pieces.</b> ':''}Confirm the day, shelf and checked pickups. ${restored?'Use only the latest copy.':'Check with the last volunteer and retire the older copy.'} No changes are synced.</p>${takeover}${act('accept',restored?'I checked the saved shift':'I verified the handover','main')}`:
+    <p>${paused?'<b>Still on hold. Do not hand over any pieces.</b> ':''}Confirm the day, shelf and checked pickups. ${restored?'Use only the latest copy.':'Check with the last volunteer and retire the older copy.'} No changes are synced.</p>${act('accept',restored?'I checked the saved shift':'Counts and times match · Resume','main')}${eligible&&!restored?'<hr>'+handoverCard(m):takeover}`:
     undoPending?checkBack(m):preview?decisionCard(m,preview):paused?pauseCard(m,next):nextCard(m,done,next)
   const inv=preview?.stock??{a,b}
   const pending=(preview?.pickups??events.slice(done)).filter(goingOut)
@@ -300,8 +301,8 @@ function drawSlip(focus=true){
   const note=(practice?'PRACTICE ONLY\n':'')+(study()?intro+'\n':'')+(verify?'UNVERIFIED COPY\n':'')+(paused&&!preview?'ON HOLD / DO NOT HAND OVER\n':'')+shiftNote(m,done,preview)
   const links=location.protocol.startsWith('http')
   const transfer=verify||undoPending||counting?'':!done&&!paused?openFile:
-   `<details><summary>Pass to the next volunteer</summary><p>Save the checked lines, holds and agreed changes. Open the file in a fresh desk slip. ${links?'A link also works on the same host. ':''}Anyone with a copy can read the counts and times. Retire the old copy after handover.</p>
-   <div class="toolbar">${act('saveShift','Save shift file')}${links?act('carryLink','Copy handover link'):''}</div><input aria-label="Handover link" readonly id="carryURL" hidden></details>`
+   `<section><b>Pass to the next volunteer</b><p class="quiet">Share counts and times only with the team. Retire the old copy.</p>
+   <div class="toolbar">${act('saveShift','Save shift file')}${links?act('carryLink','Copy handover link'):''}</div><input aria-label="Handover link" readonly id="carryURL" hidden></section>`
   slip.innerHTML=`<header><div class="brand">${logo}Second Sitting</div><small class="${practice?'tag':''}">${practice?'Practice shift':'Desk slip'}</small></header>
    <div class="split"><section>
     <div class="subject"><div class="over">${intro}</div>
@@ -351,9 +352,24 @@ function recalc(change){
   routeIndex=practice==='five'?bufferIndex(preview):Number(defaultEarly(preview))
   paused=true
 }
+let compareTimer
 slip.addEventListener('input',e=>{
   const f=e.target,n=f.valueAsNumber
-  if(counting){adjust=null;el('differences').innerHTML='';el('problem').hidden=true;return}
+  if(verify&&el('differences')){
+    verify=false;counting=true;paused=true;restored=false
+    el('accept').hidden=true;remember()
+  }
+  if(counting){
+    adjust=null;el('differences').innerHTML='';el('problem').hidden=true
+    el('checkShelf').hidden=false
+    clearTimeout(compareTimer)
+    if(['shelfA','shelfB','shelfTime'].every(id=>el(id).value&&el(id).checkValidity()))
+      compareTimer=setTimeout(()=>{
+        if(!counting||!f.isConnected)return
+        try{compareShelf(true)}catch(e){el('problem').textContent=e.message;el('problem').hidden=false}
+      },145)
+    return
+  }
   if(f.id==='spareA'||f.id==='spareB'){
     el('mix').innerHTML=spareAdvice(preview,el('spareA').valueAsNumber,el('spareB').valueAsNumber)
     showProposal()
@@ -399,12 +415,12 @@ slip.addEventListener('click',async e=>{
       case 'minuteRecount':
         if(practice==='takeover'&&preview?.change.kind==='shelf')recalc({...preview.change,at:preview.from===855?856:855})
         break
-      case 'exitShelf':counting=false;adjust=null;break
-      case 'checkShelf':compareShelf();return
+      case 'exitShelf':verify=false;paused=true;counting=false;adjust=null;break
+      case 'checkShelf':clearTimeout(compareTimer);compareShelf();return
       case 'applyShelf':
         if(!adjust||num('shelfA')!==adjust.a||num('shelfB')!==adjust.b||
           parseClock(el('shelfTime').value)+(el('nextDay').checked?1440:0)!==adjust.at)throw Error('Check the shelf first.')
-        recalc(adjust);counting=false;adjust=null;break
+        recalc(adjust);verify=false;counting=false;adjust=null;break
       case 'saveShift':{
         const file=new Blob([JSON.stringify({shift:packCurrent()})],{type:'application/json'})
         const a=document.createElement('a')
