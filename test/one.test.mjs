@@ -55,3 +55,70 @@ test('the numeric cross-check withholds the answer and rejects disagreement',asy
   await assert.rejects(verifyOne(r,reply([])))
   await assert.rejects(verifyOne(r,async()=>({ok:false})))
 })
+
+import {checkSlip,unpackDesk,paperText,countDesk} from '../src/handoff.mjs'
+import {carryShift,receiveShift} from '../src/checkpoint.mjs'
+import {recover,revise,shiftNote,queueInstruction} from '../src/recovery.mjs'
+import {readFileSync} from 'node:fs'
+
+test('57 at 13:05 travels with the count, the floor and the selected order',()=>{
+  const calc=demo(0,0),m=checkSlip(calc,true)
+  assert.equal(m.time,785)
+  assert.equal(m.n,57)
+  assert.deepEqual(m.ids,calc.result.ids)
+  assert.deepEqual(m.records,['Practice only · Source check 13:00–13:05 · 5 min','C2 / P1 checked · 55 of 55 plates','C6 / T3 unverified · plan for 63 of 72 (up to 9 fewer) tumblers'])
+  assert.deepEqual(unpackDesk(m.key),m)
+  assert.equal(m.events.find(r=>r.why==='release'&&r.id===5).b,63)
+  for(const note of m.records)assert.ok(paperText(m).includes(note))
+  const {manifest,done}=receiveShift(carryShift(m,2))
+  assert.equal(done,2)
+  assert.deepEqual(manifest.records,m.records)
+  assert.deepEqual([countDesk(manifest,2).a,countDesk(manifest,2).b],[51,36])
+  assert.match(shiftNote(manifest,done),/63 of 72/)
+  const revised=revise(recover(manifest,done,{kind:'shelf',a:51,b:36,at:785}),'onTime')
+  const copy=receiveShift(carryShift(revised,revised.floor))
+  assert.deepEqual(copy.manifest.records,m.records)
+  assert.equal(copy.manifest.events.filter(r=>r.why==='extra').length,1)
+  assert.equal(copy.manifest.time,785)
+})
+test('skipping transfers both floors at the original time, a partial count charges once',()=>{
+  const skip=checkSlip(demo(1)),other=checkSlip(demo(0,0,3))
+  assert.equal(skip.n,48)
+  assert.equal(skip.p.now,780)
+  assert.equal(skip.records.filter(r=>r.includes('unverified')).length,2)
+  assert.equal(other.n,54)
+  assert.equal(other.p.now,785)
+  assert.match(other.records[1],/52 of 55/)
+  for(const k of [0,1])for(const loss of [0,1,5,9]){
+    const calc=demo(0,k,loss),slip=checkSlip(calc)
+    assert.deepEqual(slip.p,calc.result.plan)
+    assert.equal(slip.records.filter(r=>r.includes('unverified')).length,1)
+    assert.equal(slip.records.filter(r=>r.includes('Practice')).length,0)
+  }
+})
+test('a short booking or broken source descriptor cannot produce a releasable slip',()=>{
+  const calc=demo(0,0),key=checkSlip(calc).key.split('.r')[0]
+  for(const suffix of ['1-1-9-9-5-1-0-0','1-5-9-9-5-1-15-0','1-5-9-9-5-1-0-0-extra','1-5-9-9-5-1-0-9','1-5-9-9-5-1-0-0.r0','1-5-9-9-5-0-1-0'])
+    assert.throws(()=>unpackDesk(key+'.r'+suffix))
+  calc.result.offer=0
+  assert.throws(()=>checkSlip(calc))
+})
+test('the printed queue and revised timing are distinct in both the card and the notes',()=>{
+  const data=JSON.parse(readFileSync(new URL('../study/raw/handover.json',import.meta.url)))
+  for(const cases of Object.values(data))for(const h of Object.values(cases)){
+    if(!h.token)continue
+    const {manifest:m,done}=receiveShift(h.token)
+    const [clock,a,b]=h.recount
+    const r=recover(m,done,{kind:'shelf',a,b,at:780+Number(clock.slice(3))})
+    const notes=shiftNote(m,done,r)
+    if(!r.onTime||r.onTime.backup.a+r.onTime.backup.b>0){
+      assert.doesNotMatch(notes,/Keep the printed order/)
+    }else if(!r.early){
+      const same=r.onTime.steps.every((x,j)=>x.id===r.ids[j])
+      assert.ok(notes.includes(queueInstruction(r)))
+      assert.equal(notes.includes('Keep the printed order'),same)
+      if(h===data.O[12])assert.match(notes,/Keep the printed order\. Start T1 at 13:21\. No extra pieces needed\./)
+      if(h===data.O[9])assert.match(notes,/Use the revised order\. Start P2 at 13:12/)
+    }
+  }
+})

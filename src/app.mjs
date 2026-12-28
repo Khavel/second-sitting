@@ -17,8 +17,13 @@ import {openRegister,readRegister} from './register.mjs'
 import {oneDesk} from './one.mjs'
 import {openScan} from './scan.mjs'
 
+function issueSlip(token){
+  const next={token}
+  modal('Desk slip',deskContent(next),true)
+  activeSlip=next
+}
 function registerShift(challenge=false){
-  openRegister(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},challenge)
+  openRegister(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},challenge,issueSlip)
 }
 function scanShift(){
   openScan(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},()=>modal('Start a new plan',quickView('sets'),true))
@@ -104,7 +109,7 @@ function fromURL(){
       if(!match)throw Error('Missing view.')
       paint(decode(match[1]),match[2],'',match[3]?.split('').map(Number))
     }else if(hash==='#register'||hash==='#register-case'){paint(tenMinutes());registerShift(hash==='#register-case')}
-    else if(hash==='#one-check'){paint(tenMinutes());oneDesk(modal)}
+    else if(hash==='#one-check'){paint(tenMinutes());oneDesk(modal,null,0,issueSlip)}
     else if(hash==='#scan'){paint(tenMinutes());scanShift()}
     else if(hash==='#new'||hash==='#new-cups'){
       paint(hash==='#new'?tenMinutes():carterton())
@@ -371,7 +376,7 @@ async function handle(command){
     case 'csv':download(view.full?'Projected-stock.csv':'Rejected-scenario.csv',csvFor(view),'text/csv;charset=utf-8');break
     case 'offerCsv':if(view.token)download('Desk-offer.csv',offerCsv(view),'text/csv;charset=utf-8');break
     case 'five':openDesk(false,{token:'five'});break
-    case 'one-check':oneDesk(modal);break
+    case 'one-check':oneDesk(modal,null,0,issueSlip);break
     case 'register':registerShift();break
     case 'scan':scanShift();break
     case 'room':openDesk(false,{token:'room'});break

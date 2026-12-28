@@ -19,7 +19,7 @@ The planner and desk share validation, scheduling and stock calculations. The de
 
 ### Why the route matters
 
-A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 61,702 bytes and the planner is 892,245 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
+A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 63,240 bytes and the planner is 896,394 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
 
 The planner includes a filter index, the [early-count comparison](../src/timing.mjs) and the [search for flexible plans](../src/reserve.mjs). These stay on the planner side of the route. For a simulation it passes only a line number and type of incident in the fragment, for example [line 5403 on localhost](http://127.0.0.1:3201/desk#trial.5403.short1). The small page recovers the six numbers, recomputes the original accepted order and replays the incident itself. The build compares these inputs against every row of the study. For a volunteer's own plan, the fragment carries the necessary counts and times. The user must verify them before acting.
 
@@ -35,16 +35,18 @@ I built the [application source](../src/) locally and put only `dist/index.html`
 | `/desk/` | `/desk.html` | 200 |
 | `/<*>` | `/index.html` | 404-200 |
 
-The One Check Left release uses the same manual ZIP workflow on main. On 28 December 2026 I fetched each of these five paths and compared the uncompressed bytes with the build. The optional [queue check](../scan/README.md) runs separately in Stockholm. I checked the live register against all 5,040 orders. The original queue check used one slot. I also tested [One Check Left](https://main.d1y5r7za0sxewu.amplifyapp.com/#one-check) live and received agreement on 57 after checking the plates and 48 when skipping the check in the second example. The deployed CloudFormation template changed only the function code. The fragment in [the new desk exercise](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) stays on the device. The desk also accepts the existing handover links and checks the recorded lines before applying a new shelf count.
+The handover release uses the same manual ZIP workflow on main. On 28 December 2026 I fetched each of these five paths and compared the uncompressed bytes with the build. The optional [queue check](../scan/README.md) runs separately in Stockholm. I checked the live register against all 5,040 orders. The original queue check used one slot. I also tested [One Check Left](https://main.d1y5r7za0sxewu.amplifyapp.com/#one-check) live and received agreement on 57 after checking the plates and 48 when skipping the check in the second example. The deployed CloudFormation template changed only the function code. The fragment in [the new desk exercise](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) stays on the device. The desk also accepts the existing handover links and checks the recorded lines before applying a new shelf count.
 
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `/`, `/index.html` | 892,245 | `86c7e63861fd015ae0c8e1eab05b6ba62b409004ba05973de40ea5095b144ffd` |
-| `/desk`, `/desk/`, `/desk.html` | 61,702 | `9d68d99667b0c87b3ab001df195efd33f12a54b5815bae5c31cc4c2bf63dae78` |
+| `/`, `/index.html` | 896,394 | `2e74e8164c3712a71a0a893f8d3f30d82ecc687fa4a42963baf9c54e19aaddd8` |
+| `/desk`, `/desk/`, `/desk.html` | 63,240 | `95049d6c1f991aa01bd98ab9e5deabc739d077063e9692131de3cfe04ee8bcef` |
 
 [Compare both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room) on the same standalone route. The phone enumerates 5,040 orders, previews the trade-off and replays the chosen order from the handover file. No inventory or model endpoint is required.
 
 On the updated site, the [combined-risk example](https://main.d1y5r7za0sxewu.amplifyapp.com/#both) opened a desk checklist for 59 sets at 14:00 with 180 still booked for 15:45. The phone needs no copy of the experimental grid or reserve search. It reads the resulting revised schedule and quantity.
+
+I reopened the [checked slip](../scan/hand-reopen.png) after the school collected its 57 sets and verified that the unchecked crate and five-minute cost survived. I also compared the [unchanged queue on shift 12](../study/raw/twelve.png) with the printed order.
 
 For the original release, an Astra reviewer used Chrome on the live site to try the one-minute delay, the [last-crate choice](https://main.d1y5r7za0sxewu.amplifyapp.com/#last), the 60-versus-59 spare plates and the [no-spares shift](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#swap). These checks establish behaviour in simulated scenarios. They do not measure results for a real tableware bank.
 

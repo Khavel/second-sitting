@@ -1,6 +1,6 @@
 import {parseClock,hh,kinds,piece,unit,tag} from './model.mjs'
 import {unpackDesk,taskName,countDesk,pieces} from './handoff.mjs'
-import {bufferIndex,queueChoices,shelfBrief,recover,revise,fitSpares,proposedOrder,shiftNote} from './recovery.mjs'
+import {queueInstruction,bufferIndex,queueChoices,shelfBrief,recover,revise,fitSpares,proposedOrder,shiftNote} from './recovery.mjs'
 import {drillToken,practiceStart,carryShift,receiveShift,correctCheck,trialShift} from './checkpoint.mjs'
 
 const seed='__SEED__'
@@ -235,7 +235,7 @@ function decisionCard(m,s){
   const headline=brief?brief[0]:o?gap?'Two ways forward':rescued?'Swap the crates':'Keep every pickup':'Original time missed'
   const reorder=rescued?'The original order is short by '+textFor(p,oldGap)+'. Check <b>'+tag(p,o.steps[diff].id)+' before '+tag(p,s.ids[diff])+'</b>. No extra stock needed.':''
   const steps=choice=>choice.steps.slice(0,2).map(r=>tag(p,r.id)+' '+hh(r.start)+'–'+hh(r.time)).join('  ·  ')
-  const instructions=o?gap?'To keep every time, count these extra pieces before continuing.':'No extra pieces needed. Use the revised running order.':'A time has passed. Extra stock can’t restore it.'
+  const instructions=o?gap?'To keep every time, count these extra pieces before continuing.':queueInstruction(s):'A time has passed. Extra stock can’t restore it.'
   const timing=o&&s.pickups.length===1?'Keep '+hh(s.pickups[0].time):'Keep all times'
   const panel=(name,note,cta,choice)=>`<div class="option"><h3>${name}</h3><p>${note}</p>${steps(choice)?'<p class="small">'+steps(choice)+'</p>':''}${cta}</div>`
   return `<small>On hold · ${s.tried} crate ${s.tried===1?'sequence':'sequences'} checked</small>
@@ -306,6 +306,7 @@ function drawSlip(focus=true){
    <div class="split"><section>
     <div class="subject"><div class="over">${intro}</div>
     <h1 id="mainTitle" tabindex="-1">${heading}</h1><p>${practice&&issued?(study()||swapDrill(m)?'The first group':'The school')+' collected at '+hh(time)+'. Its sets can’t be counted again.':sub}</p>${due}</div>
+    ${m.records?'<div class="log"><b>One Check Left · Original decision</b>'+m.records.map(t=>'<p>'+t+'</p>').join('')+'</div>':''}
     ${m.notes?.length?'<div class="log">'+m.notes.map(t=>'<p>'+t+'</p>').join('')+'</div>':''}
     <div class="stock" role="status"><small>${counting?'Expected on shelf':preview?'Revised count':'On shelf'}</small><b>${done||preview?pieces(p,inv.a,inv.b):'Not counted yet'}</b></div>
     <section id="task" class="${paused||undoPending?'hold':next?m.notes?'changed':'':'done'}" tabindex="-1">${action}<p id="problem" role="alert" hidden></p></section>

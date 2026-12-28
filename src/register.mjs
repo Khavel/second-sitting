@@ -99,7 +99,7 @@ export function revisit(original,checked){
   return {before:original.offer,same:allowed<0?null:Math.min(checked.plan.qty,allowed),after:checked.offer}
 }
 
-export function openRegister(show,commit,challenge=false){
+export function openRegister(show,commit,challenge=false,sendSlip){
   const el=id=>document.getElementById(id)
   show('Import a register',`<section class="register">
     <div id="regStart">
@@ -169,7 +169,7 @@ export function openRegister(show,commit,challenge=false){
           const body=review.closest('.inside'),slot=body.parentElement
           const saved=[...slot.childNodes],dialog=body.closest('dialog')
           const pos=dialog.scrollTop
-          oneDesk(show,plan)
+          oneDesk(show,plan,0,sendSlip)
           const back=document.createElement('button')
           back.className='link';back.textContent='Back to register'
           back.onclick=()=>{slot.replaceChildren(...saved);dialog.scrollTop=pos;one.focus({preventScroll:true})}

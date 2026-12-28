@@ -1,3 +1,4 @@
+import {checkSlip} from './handoff.mjs'
 import {solve} from './solver.mjs'
 import {validatePlan,hh} from './model.mjs'
 import {scanEndpoint} from './scan.mjs'
@@ -52,7 +53,7 @@ export const oneShifts=[
   [[780,101,95,48,[[858,161,174]],[[1,44,5,811,16],[0,58,2,791,11],[1,38,0,802,15],[0,68,2,793,13],[1,64,4,783,20],[0,58,3,813,20],[0,41,0,801,15]]],[0,1]]
 ]
 
-export function oneDesk(show,imported=null,index=0){
+export function oneDesk(show,imported=null,index=0,sendSlip){
   const [raw,defaults]=oneShifts[index]
   const p=imported||asPairs(raw),el=id=>document.getElementById(id)
   const usable=j=>j.qty-j.held,units=j=>j.type==='a'?'plates':'tumblers'
@@ -73,7 +74,7 @@ export function oneDesk(show,imported=null,index=0){
   <p class="small">Planning only. Always verify the source and inspect returned items before release.</p></section>`,true)
   const report=el('ocReport'),err=el('ocError'),setup=el('ocSetup')
   let revision=0
-  if(!imported)el('ocOther').onclick=()=>oneDesk(show,null,1-index)
+  if(!imported)el('ocOther').onclick=()=>oneDesk(show,null,1-index,sendSlip)
   function reset(){
     revision++;report.replaceChildren();err.textContent=''
   }
@@ -113,8 +114,21 @@ export function oneDesk(show,imported=null,index=0){
     <div id="ocReveal"></div>
     <div class="ocOrder"><b>${result.offer<0?'Hold the loan':queue||'Shelf stock only'}</b><br>${result.offer<0?'Reconcile the booking before lending.':(last.length?'Last check '+hh(last.at(-1).time)+' · ':'')+'Pickup'+(p.orders.length>1?'s':'')+' '+p.orders.map(o=>hh(o.time)).join(', ')}${balance}</div>
     <div class="ocNav">${online?'<button class="solid" id="ocAWS">Verify on AWS</button>':''}${after?'<button class="link" id="ocReset">Reset decision</button>':'<button class="link" id="ocKeep">Skip the check</button>'}</div>
-    <div role="status" id="ocStatus">${online?'Optional. Send numeric counts, times, types, limits and queue positions to Stockholm. No file or AI. Limited checks.':'Offline calculation. Online verification is optional.'}</div>`
+    <div role="status" id="ocStatus">${online?'Optional. Send numeric counts, times, types, limits and queue positions to Stockholm. No file or AI. Limited checks.':'Offline calculation. Online verification is optional.'}</div><div id="ocPass"></div>`
+    const pass=el('ocPass')
+    function offerSlip(){
+      if(result.offer<1||!sendSlip)return
+      const slip=checkSlip(calc,!imported)
+      pass.innerHTML='<div class="ocNav"><button class="solid" id="ocReview">Review desk slip →</button><small>Plan only · Nothing issued</small></div>'
+      el('ocReview').onclick=()=>{
+        pass.innerHTML='<div class="ocReview"><h3>'+slip.n+' sets at '+hh(slip.time)+'</h3>'+slip.records.map(t=>'<div>'+t+'</div>').join('')+
+          '<p><b>Desk order</b> · '+slip.ids.map(i=>'C'+(i+1)).join(' → ')+'</p><p>Confirm the source and limits. Check the shelf separately before lending.</p><button id="ocSend" class="solid">Confirm plan and create slip</button></div>'
+        el('ocSend').onclick=()=>{if(version===revision)sendSlip(slip.key)}
+        el('ocSend').focus()
+      }
+    }
     if(after){
+      offerSlip()
       el('ocReset').onclick=()=>render()
       report.closest('dialog').scrollTop=0
       el('popTitle').focus({preventScroll:true})
@@ -122,7 +136,8 @@ export function oneDesk(show,imported=null,index=0){
     else{
       el('ocKeep').onclick=()=>{
         el('ocReveal').innerHTML='<b>No extra check · '+say(now)+' at '+hh(p.now)+'</b> <button class="link" id="ocBack">Compare again</button>'
-        el('ocDo0').disabled=el('ocDo1').disabled=true
+        el('ocDo0').disabled=el('ocDo1').disabled=el('ocKeep').disabled=true
+        offerSlip()
         el('ocBack').onclick=()=>render()
       }
       flags.forEach((i,k)=>el('ocDo'+k).onclick=()=>{
@@ -157,13 +172,14 @@ export function oneDesk(show,imported=null,index=0){
     }
     if(online)el('ocAWS').onclick=async()=>{
       const check=el('ocAWS'),answer=el('ocStatus')
-      check.disabled=true;answer.textContent='Checking every order and both lower bounds…'
+      check.disabled=true;pass.hidden=true;answer.textContent='Checking every order and both lower bounds…'
       let n
       try{n=await verifyOne(calc)}catch{
-        if(version===revision&&answer.isConnected){check.disabled=false;answer.textContent='AWS unavailable. Local estimate only. Try again later.'}
+        if(version===revision&&answer.isConnected){pass.hidden=false;check.disabled=false;answer.textContent='AWS unavailable. Local estimate only. Try again later.'}
         return
       }
       if(version!==revision||!answer.isConnected)return
+      pass.hidden=!n
       answer.className=n?'ocAgree':'problem'
       answer.textContent=n?'AWS agrees · '+say(result.offer)+' · '+n.toLocaleString('en-US')+' orders per scenario. Verify the source separately.':'Stop. Calculations disagree. Review your register.'
       if(!n)report.querySelectorAll('button').forEach(b=>b.disabled=true)

@@ -199,6 +199,12 @@ export function revise(result,choice,available=undefined){
   return {...m,events:rows,time:rows.find(r=>r.why==='extra').time,ids,waits,floor,notes,journal}
 }
 
+export function queueInstruction(s){
+  const steps=s.onTime.steps,first=steps[0]
+  if(!first)return 'No extra pieces needed. Use the shelf count.'
+  const same=steps.every((r,i)=>r.id===s.ids[i])
+  return (same?'Keep the printed order.':'Use the revised order.')+' Start '+tag(s.original.p,first.id)+' at '+hh(first.start)+'. No extra pieces needed.'
+}
 export function shiftNote(m,done,result=null){
   const p=m.p,s=countDesk(m,done),stock=result?.stock??s
   const prefix=result?.prefix??m.events.slice(0,done)
@@ -206,7 +212,7 @@ export function shiftNote(m,done,result=null){
   const outstanding=result?.pickups??m.events.slice(done).filter(isPickup)
   const row=r=>namedPickup(p,r)+' '+hh(r.time)+' / '+receipt(p,r)
   const lines=['SECOND SITTING | '+(result?'ON HOLD / options only':'DESK SUMMARY'),
-    'Local times. Verify the date and latest copy.',...(m.notes||[])]
+    'Local times. Verify the date and latest copy.',...(m.records||[]),...(m.notes||[])]
   if(result)lines.push(result.note)
   lines.push('Shelf: '+(prefix.length?pieces(p,stock.a,stock.b):'unconfirmed'),
     'Already out: '+(out.map(row).join(' | ')||'none'),
@@ -218,7 +224,7 @@ export function shiftNote(m,done,result=null){
       lines.push('Keep all times with one of these extra stock options. Count only one, in addition to the shelf.')
       for(const o of result.options)lines.push('- '+receipt(p,o.backup)+' ready at '+hh(result.from)+
         (o.steps.length?' / queue '+o.steps.map(r=>tag(p,r.id)).join(' → '):''))
-    }else if(onTime&&!result.early)lines.push('No extra stock needed with revised queue.')
+    }else if(onTime&&!result.early)lines.push(queueInstruction(result))
     else if(!onTime)lines.push('An unchecked pickup time has passed.')
     if(later)lines.push('Or ask '+namedPickup(p,later.pickup)+' to move from '+hh(later.oldTime)+' to '+hh(later.time)+'. No change until agreed.')
     if(!later&&(!onTime||totalStock(onTime.backup)))lines.push('A single agreed delay cannot solve this without extra pieces.')

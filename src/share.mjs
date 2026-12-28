@@ -72,6 +72,7 @@ export function deskContent(v){
   const note=local?'The code contains plain text. Scan it to take the list with you.':'Scan to open the checklist on another device. It contains counts and times only.'
   return `<h3>${n} ${unit(p,n)} at ${hh(time)}${n!==p.qty?' · Partial offer':''}</h3>
    <p>${n!==p.qty?'Offering '+n+' of '+p.qty+' requested. ':''}One alternative only. No booking has been made. Verify counts and times with the team.</p>
+   ${data.records?'<div class="ocOrder">'+data.records.join('<br>')+'</div>':''}
    <div class="handoff"><div class="qr">${code.createSvgTag({cellSize:4,margin:16,scalable:true})}</div>
    <div><p>${note}</p><div class="actions">${button('openDesk','Open checklist '+icon('arrow'),'solid')}${button('saveDesk',icon('download')+' Save offline','outline')}</div></div></div>
    <details><summary>Read the packing list</summary><pre>${body}</pre></details>`

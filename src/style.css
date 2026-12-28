@@ -454,6 +454,10 @@ dialog.wide:has(.register){max-width:min(860px,100% - 24px)}
 #ocStatus{font-size:13px;margin:10px 0}
 #ocError,#ocNote{color:var(--rust);font-weight:760}
 .ocAgree{background:#e2f5e9;color:#064c32;font-weight:800;padding:10px}
+#ocPass:not(:empty){border-top:1px dashed var(--line);margin:14px 0;padding-top:14px}
+.ocReview{padding:16px;background:#edf6ed;border-left:4px solid var(--green);line-height:1.55;overflow-wrap:anywhere}
+.ocReview h3:first-child{margin:0 0 8px}
+.ocReview .solid,#ocPass .solid{max-width:100%;white-space:normal}
 .oc details{border-top:1px solid var(--line)}
 @media(max-width:580px){
 .ocBill{display:block;padding:14px;font-size:14px}
