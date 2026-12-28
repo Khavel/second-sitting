@@ -16,6 +16,8 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 [Count a full shift, including all 35 setup inputs](docs/Work.md). On 20 completed simulations, the desk replaced a median 24 handwritten results with six extra controls. That leaves **18 fewer actions** per shift at the median. Four more shifts stayed on hold. A prepared formula sheet with the right order takes six fewer actions than the desk. No volunteer time was measured.
 
+**What if the spreadsheet starts with the wrong order?** [Try the 187-person pickup](study/README.md) with the actual workbook and the same shift on the desk. Across 24 new cases, Astra operators made 24/24 correct decisions in both conditions. They tested 21 candidate orders with formulas alone and 20 with the desk’s recommendation. Neither accuracy nor the trial count establishes a productivity advantage.
+
 ## What if the next volunteer counts 59?
 
 On a separate shift, [the next volunteer](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#takeover) counts 59 tumblers against 60 on the slip. Compare the shelf and confirm the recount. At 14:15, put T3 ahead of P3 to supply all 180 guests. Tap **What if the recount takes a minute?** At 14:16 the same promise needs a spare tumbler, 60 spare plates to free a check, or a call to agree to 15:16. The 30 sets already collected stay on the record.

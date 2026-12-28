@@ -1,0 +1,7 @@
+Decide each of three independent handovers. Do not inspect other files, programs or source. No outside code, external services, simulation or solver. Reason yourself and use the provided formula spreadsheet. The original queue is 1234567 in row IDs. Only the order can change. One station starts the next crate at max(previous finish, ready), initially 0. No work in parallel. You can wait. A finish exactly at the deadline counts.
+Use the command below in this same directory to change the spreadsheet's order cells and recalculate. Supply task number then a seven-digit permutation of row IDs. For example for task 2 in reverse order: node run.cjs PACKET 2 7654321
+You may evaluate as many candidate orders as you wish, including several in one call such as node run.cjs PACKET 1 7612345 3 5432167. No loops or programmatic enumeration. Use the sheet to verify every KEEP you return, including any suggested by decision support. A failed trial shows only that one order fails. If the printed order works, keep it. Otherwise try to rescue the pickup. If any order meets both counts at the deadline, return KEEP with a working order and its two balances before collection. If none works, return HOLD with 1234567 and the initial sheet's two balances. Use numeric row IDs, never crate names. Return exactly three lines in task order, no commentary:
+KEEP 1234567 120 140
+HOLD 1234567 60 80
+KEEP 7654321 100 105
+These numbers are examples only.
