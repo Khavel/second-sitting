@@ -121,6 +121,7 @@ function examples(){
   ${button('classic','<span><b>Bengaluru · One missing tumbler</b><br>Reorder the crates, then hold one piece in T3.</span>'+icon('arrow'),'pick')}
   ${button('cups','<span><b>Carterton · School festival</b><br>Two sizes of cup. Smoothies need large ones.</span>'+icon('arrow'),'pick')}
   </div><div><h3>Practise at the desk</h3>
+  ${button('room','<span><b>Seven minutes to spare</b><br>Two orders for 187 people. Which one leaves a margin?</span>'+icon('arrow'),'pick')}
   ${button('takeover','<span><b>Shift Takeover</b><br>The slip says 60 tumblers. You count 59. Can you keep the booking?</span>'+icon('arrow'),'pick')}
   ${button('drill','<span><b>After handover</b><br>The school has left. The driver is late. Which pickup can move?</span>'+icon('arrow'),'pick')}
   ${button('swap','<span><b>No spares</b><br>239 tumblers for 240 people. Can you keep the pickup?</span>'+icon('arrow'),'pick')}
@@ -352,6 +353,7 @@ async function handle(command){
     case 'export':download('Second-Sitting.json',JSON.stringify(saveView(view),null,2)+'\n','application/json');break
     case 'csv':download(view.full?'Projected-stock.csv':'Rejected-scenario.csv',csvFor(view),'text/csv;charset=utf-8');break
     case 'offerCsv':if(view.token)download('Desk-offer.csv',offerCsv(view),'text/csv;charset=utf-8');break
+    case 'room':openDesk(false,{token:'room'});break
     case 'takeover':openDesk(false,{token:'takeover'});break
     case 'drill':openDesk(false,{token:'drill'});break
     case 'swap':openDesk(false,{token:'swap'});break

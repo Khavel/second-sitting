@@ -75,12 +75,27 @@ function assessTail(state,steps){
   }
   return {first,resume,backup:{a:da,b:db}}
 }
+// Time the first outstanding collection, pooling promises at the same minute.
+// assessTail has already checked that all later commitments remain feasible.
+function readyForNext(s,steps){
+  let {a,b}=s.stock
+  for(const r of s.pickups){
+    if(r.time!==s.pickups[0].time)break
+    a+=r.a;b+=r.b
+  }
+  if(a>=0&&b>=0)return s.from
+  for(const r of steps){
+    a+=r.a;b+=r.b
+    if(a>=0&&b>=0)return r.time
+  }
+  throw Error('The remaining stock cannot cover the pickup.')
+}
 export function recover(m,done,change){
   const s=lockPrefix(m,done,change)
   const jobs=s.ids.map(id=>m.p.jobs[id])
   const p={now:s.from,jobs}
   const overdue=s.pickups.filter(r=>r.time<s.from)
-  let onTime=null,later=null,printed=null
+  let onTime=null,later=null,printed=null,early=null
   // Two plans can be incomparable. Extra plates may free the station for
   // tumblers. Discard a mix only when another needs no more of EITHER item.
   let options=[]
@@ -91,6 +106,11 @@ export function recover(m,done,change){
     if(swaps===0)printed={first,backup}
     const gap=totalStock(backup)
     const keep=()=>({swaps,steps:steps.map(r=>({...r,id:s.ids[r.id],why:'release'}))})
+    if(!gap&&!overdue.length&&s.pickups.length){
+      const ready=readyForNext(s,steps)
+      if(!early||ready<early.ready||ready===early.ready&&swaps<early.swaps)
+        early={...keep(),ready,backup,first}
+    }
     if(!overdue.length&&!options.some(o=>
       o.backup.a<=backup.a&&o.backup.b<=backup.b&&
       (o.backup.a<backup.a||o.backup.b<backup.b||o.swaps<=swaps))){
@@ -113,7 +133,11 @@ export function recover(m,done,change){
   })
   if(onTime&&!totalStock(onTime.backup))later=null
   options.sort((x,y)=>totalStock(x.backup)-totalStock(y.backup)||x.swaps-y.swaps)
-  return {...s,original:m,done,tried,onTime,options,later,printed,change:{...change}}
+  if(early){
+    onTime.ready=readyForNext(s,onTime.steps)
+    if(early.ready>=onTime.ready)early=null
+  }
+  return {...s,original:m,done,tried,onTime,early,options,later,printed,change:{...change}}
 }
 
 // Up to four fixed pickups of <= 9,999 per type. Surplus stock stays
@@ -148,8 +172,8 @@ function itinerary(result,pick){
   })
   return {events:rows,waits,ids,floor}
 }
-export function proposedOrder(result,available){
-  const pick=fitSpares(result,available)
+export function proposedOrder(result,available,early=false){
+  const pick=early?result.early:fitSpares(result,available)
   if(!pick)return null
   const {events,waits}=itinerary(result,pick)
   return {p:result.original.p,events,waits,backup:pick.backup}
@@ -157,16 +181,17 @@ export function proposedOrder(result,available){
 // Only confirmation produces a new slip that can be transferred.
 export function revise(result,choice,available=undefined){
   const {original:m,from,note}=result
-  const pick=choice==='onTime'?(available===undefined?result.onTime:fitSpares(result,available)):choice==='later'?result.later:null
+  const pick=choice==='early'?result.early:choice==='onTime'?(available===undefined?result.onTime:fitSpares(result,available)):choice==='later'?result.later:null
   if(!pick)throw Error('That recovery option is unavailable.')
   const {events:rows,ids,waits,floor}=itinerary(result,pick)
   const message=choice==='later'?namedPickup(m.p,pick.pickup)+' agreed to '+hh(pick.time)+' instead of '+hh(pick.oldTime)+'.':
     totalStock(pick.backup)?receipt(m.p,pick.backup)+' counted as extra ready stock at '+hh(from)+'.':'All pickup times kept.'
-  const notes=[...(m.notes||[]),note+' '+message]
+  const why=result.early?' '+(choice==='early'?'Most time to spare':'Fewest changes')+' · Ready '+hh(pick.ready)+' for '+hh(result.pickups[0].time)+'.':''
+  const notes=[...(m.notes||[]),note+' '+message+why]
   const c=result.change,values=c.kind==='shelf'?[4,c.a,c.b,c.at]:c.kind==='opening'?[0,c.a,c.b]:c.kind==='delay'?[1,c.at]:c.kind==='finish'?[3,c.at,c.qty]:[2,c.qty]
   // Preserve the original journal format for the preferred plan and
   // deferrals. An alternative stores only the two actual counted additions.
-  const decision=choice==='later'?1:pick===result.onTime?0:[pick.backup.a,pick.backup.b]
+  const decision=choice==='early'?2:choice==='later'?1:pick===result.onTime?0:[pick.backup.a,pick.backup.b]
   const journal=[...(m.journal||[]),[result.done,values,decision]]
   return {...m,events:rows,time:rows.find(r=>r.why==='extra').time,ids,waits,floor,notes,journal}
 }
@@ -185,12 +210,13 @@ export function shiftNote(m,done,result=null){
     'Still owed: '+(outstanding.map(row).join(' | ')||'none'))
   if(result){
     const {onTime,later}=result
+    if(result.early)for(const opt of queueChoices(result))lines.push(opt.name+' / ready '+hh(opt.ready)+' / '+opt.queue)
     if(onTime&&totalStock(onTime.backup)){
       lines.push('Keep all times with one of these extra stock options. Count only one, in addition to the shelf.')
       for(const o of result.options)lines.push('- '+receipt(p,o.backup)+' ready at '+hh(result.from)+
         (o.steps.length?' / queue '+o.steps.map(r=>tag(p,r.id)).join(' → '):''))
-    }else if(onTime)lines.push('No extra stock needed with revised queue.')
-    else lines.push('An unchecked pickup time has passed.')
+    }else if(onTime&&!result.early)lines.push('No extra stock needed with revised queue.')
+    else if(!onTime)lines.push('An unchecked pickup time has passed.')
     if(later)lines.push('Or ask '+namedPickup(p,later.pickup)+' to move from '+hh(later.oldTime)+' to '+hh(later.time)+'. No change until agreed.')
     if(!later&&(!onTime||totalStock(onTime.backup)))lines.push('A single agreed delay cannot solve this without extra pieces.')
   }else if(s.next){
@@ -201,6 +227,15 @@ export function shiftNote(m,done,result=null){
 
 // This is also the plain-text decision aid used for the paired worksheet test.
 // Count only releases cleared at or before the first outstanding pickup.
+export function queueChoices(s){
+  if(!s.early)return []
+  const due=s.pickups[0].time,p=s.original.p
+  return [s.onTime,s.early].map((pick,i)=>{
+    const at=pick.steps.filter(r=>r.time<=due).reduce((v,r)=>({a:v.a+r.a,b:v.b+r.b}),s.stock)
+    return {name:i?'Most time to spare':'Fewest changes',swaps:pick.swaps,ready:pick.ready,
+      margin:due-pick.ready,stock:pieces(p,at.a,at.b),queue:pick.steps.map(r=>tag(p,r.id)).join(' → ')}
+  })
+}
 export function shelfBrief(s){
   const p=s.original.p, due=s.pickups[0]
   if(!due||s.change.kind!=='shelf')throw Error('Choose a shelf check with a pickup remaining.')

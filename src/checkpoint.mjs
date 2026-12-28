@@ -13,6 +13,7 @@ export function drillToken(kind='drill'){
   return packDesk(p,solve(p).pick.ids,p.now,p.qty)
 }
 export function practiceStart(m,practice){
+  if(practice==='room')return 3
   if(typeof practice==='string'){
     // The original first tumbler release may already have been replaced
     // by a recount. Its position in the original slip is fixed.
@@ -22,6 +23,14 @@ export function practiceStart(m,practice){
   return practice?(m.key===drillToken('spares')?2:4):0
 }
 export function trialShift(code){
+  if(code==='room'){
+    // Shift 4 from the matched spreadsheet trial, before the shelf correction.
+    const jobs=[[30,10,890],[25,16,937],[60,15,906],[80,16,929],[55,15,900],[65,10,904],[40,16,936],[45,11,906]]
+      .map(([qty,mins,at],i)=>({qty,mins,at,type:i<5?'a':'b',held:0}))
+    const p={v:1,kind:'sets',now:890,a:105,b:100,qty:20,need:'pair',jobs,orders:[{time:968,a:187,b:187}]}
+    const manifest=unpackDesk(packDesk(p,[0,2,5,7,4,1,6,3],890,20))
+    return {manifest,done:3,change:{kind:'shelf',a:115,b:75,at:904}}
+  }
   const parts=typeof code==='string'&&code.match(/^trial\.([1-9]\d{0,3})\.(short1|late5)$/)
   if(!parts)throw Error('Choose a simulation and incident.')
   const p=gridPlan(gridValues(Number(parts[1])))
@@ -72,9 +81,9 @@ export function receiveShift(code){
   let m=unpackDesk(key)
   for(const [position,values,decision] of log){
     const alt=Array.isArray(decision)&&decision.length===2
-    guard((alt||[0,1].includes(decision))&&position>=Math.max(m.floor||0,practiceStart(m,demo)))
+    guard((alt||[0,1,2].includes(decision))&&position>=Math.max(m.floor||0,practiceStart(m,demo)))
     const extra=alt?{a:decision[0],b:decision[1]}:undefined
-    m=revise(recover(m,position,unpackChange(values)),decision===1?'later':'onTime',extra)
+    m=revise(recover(m,position,unpackChange(values)),decision===1?'later':decision===2?'early':'onTime',extra)
   }
   const hold=v===2?(draft.length?unpackChange(draft):true):null
   const practice=trial?demo:!!demo

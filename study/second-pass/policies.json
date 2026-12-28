@@ -1,0 +1,500 @@
+[
+  {
+    "cue": [
+      "Change the order",
+      "Printed order at 14:51 · 215 plates + 194 tumblers",
+      "Revised order at 14:51 · 235 plates + 219 tumblers",
+      "From 13:33 · T2 → P3 → T3 → P4 → T1 → P5 → P2"
+    ],
+    "few": {
+      "ids": [
+        "T2",
+        "P3",
+        "T3",
+        "P4",
+        "T1",
+        "P5",
+        "P2"
+      ],
+      "swaps": 6,
+      "ready": 886
+    },
+    "early": {
+      "ids": [
+        "T2",
+        "P3",
+        "T3",
+        "P4",
+        "T1",
+        "P5",
+        "P2"
+      ],
+      "swaps": 6,
+      "ready": 886
+    }
+  },
+  {
+    "cue": [
+      "Change the order",
+      "Printed order at 16:45 · 175 plates + 146 tumblers",
+      "Revised order at 16:45 · 195 plates + 171 tumblers",
+      "From 15:42 · T2 → T1 → T3 → P4 → P5 → P3 → P2"
+    ],
+    "few": {
+      "ids": [
+        "T2",
+        "T1",
+        "T3",
+        "P4",
+        "P5",
+        "P3",
+        "P2"
+      ],
+      "swaps": 8,
+      "ready": 998
+    },
+    "early": {
+      "ids": [
+        "T2",
+        "T1",
+        "T3",
+        "P4",
+        "P5",
+        "P3",
+        "P2"
+      ],
+      "swaps": 8,
+      "ready": 998
+    }
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 12:56 · 186 plates + 215 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 16:08 | 0 min spare | 8 adjacent swaps | 195 plates + 225 tumblers at deadline | T1 → T3 → T2 → P4 → P3 → P5 → P2",
+      "Most time to spare | ready 16:01 | 7 min spare | 9 adjacent swaps | 195 plates + 225 tumblers at deadline | T1 → T3 → P4 → T2 → P3 → P5 → P2"
+    ],
+    "few": {
+      "ids": [
+        "T1",
+        "T3",
+        "T2",
+        "P4",
+        "P3",
+        "P5",
+        "P2"
+      ],
+      "swaps": 8,
+      "ready": 968
+    },
+    "early": {
+      "ids": [
+        "T1",
+        "T3",
+        "P4",
+        "T2",
+        "P3",
+        "P5",
+        "P2"
+      ],
+      "swaps": 9,
+      "ready": 961
+    }
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 16:12 · 187 plates + 175 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 14:40 | 3 min spare | 10 adjacent swaps | 255 plates + 211 tumblers at deadline | T1 → P2 → P4 → P5 → T2 → T3 → P3",
+      "Most time to spare | ready 14:30 | 13 min spare | 13 adjacent swaps | 255 plates + 211 tumblers at deadline | T1 → P2 → P5 → T2 → P3 → T3 → P4"
+    ],
+    "few": {
+      "ids": [
+        "T1",
+        "P2",
+        "P4",
+        "P5",
+        "T2",
+        "T3",
+        "P3"
+      ],
+      "swaps": 10,
+      "ready": 880
+    },
+    "early": {
+      "ids": [
+        "T1",
+        "P2",
+        "P5",
+        "T2",
+        "P3",
+        "T3",
+        "P4"
+      ],
+      "swaps": 13,
+      "ready": 870
+    }
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 15:00 | 7 min spare | 6 adjacent swaps | 190 plates + 195 tumblers at deadline | T1 → P3 → T3 → P4 → T2 → P5 → P2",
+      "Most time to spare | ready 14:53 | 14 min spare | 13 adjacent swaps | 220 plates + 195 tumblers at deadline | T1 → P5 → T3 → T2 → P3 → P4 → P2"
+    ],
+    "few": {
+      "ids": [
+        "T1",
+        "P3",
+        "T3",
+        "P4",
+        "T2",
+        "P5",
+        "P2"
+      ],
+      "swaps": 6,
+      "ready": 900
+    },
+    "early": {
+      "ids": [
+        "T1",
+        "P5",
+        "T3",
+        "T2",
+        "P3",
+        "P4",
+        "P2"
+      ],
+      "swaps": 13,
+      "ready": 893
+    }
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 16:16 · 179 plates + 200 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Change the order",
+      "Printed order at 15:40 · 104 plates + 130 tumblers",
+      "Revised order at 15:40 · 149 plates + 130 tumblers",
+      "From 14:54 · T3 → T2 → P4 → P3 → P5 → T1 → P2"
+    ],
+    "few": {
+      "ids": [
+        "T3",
+        "T2",
+        "P4",
+        "P3",
+        "P5",
+        "T1",
+        "P2"
+      ],
+      "swaps": 2,
+      "ready": 930
+    },
+    "early": {
+      "ids": [
+        "T3",
+        "T2",
+        "P4",
+        "P3",
+        "P5",
+        "T1",
+        "P2"
+      ],
+      "swaps": 2,
+      "ready": 930
+    }
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 14:19 | 0 min spare | 2 adjacent swaps | 210 plates + 228 tumblers at deadline | P2 → P4 → T1 → T2 → T3 → P3 → P5",
+      "Most time to spare | ready 14:13 | 6 min spare | 3 adjacent swaps | 210 plates + 228 tumblers at deadline | P4 → P2 → T1 → T2 → T3 → P3 → P5"
+    ],
+    "few": {
+      "ids": [
+        "P2",
+        "P4",
+        "T1",
+        "T2",
+        "T3",
+        "P3",
+        "P5"
+      ],
+      "swaps": 2,
+      "ready": 859
+    },
+    "early": {
+      "ids": [
+        "P4",
+        "P2",
+        "T1",
+        "T2",
+        "T3",
+        "P3",
+        "P5"
+      ],
+      "swaps": 3,
+      "ready": 853
+    }
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 15:21 | 6 min spare | 3 adjacent swaps | 200 plates + 212 tumblers at deadline | P2 → T1 → T2 → T3 → P3 → P4 → P5",
+      "Most time to spare | ready 15:07 | 20 min spare | 13 adjacent swaps | 250 plates + 212 tumblers at deadline | T2 → P5 → T3 → T1 → P2 → P3 → P4"
+    ],
+    "few": {
+      "ids": [
+        "P2",
+        "T1",
+        "T2",
+        "T3",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "swaps": 3,
+      "ready": 921
+    },
+    "early": {
+      "ids": [
+        "T2",
+        "P5",
+        "T3",
+        "T1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "swaps": 13,
+      "ready": 907
+    }
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 16:02 · 155 plates + 175 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 13:20 · 230 plates + 180 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 17:02 · 100 plates + 159 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 15:54 | 10 min spare | 5 adjacent swaps | 180 plates + 186 tumblers at deadline | T1 → P4 → T2 → P2 → T3 → P5 → P3",
+      "Most time to spare | ready 15:49 | 15 min spare | 6 adjacent swaps | 180 plates + 186 tumblers at deadline | T1 → T2 → P4 → P2 → T3 → P5 → P3"
+    ],
+    "few": {
+      "ids": [
+        "T1",
+        "P4",
+        "T2",
+        "P2",
+        "T3",
+        "P5",
+        "P3"
+      ],
+      "swaps": 5,
+      "ready": 954
+    },
+    "early": {
+      "ids": [
+        "T1",
+        "T2",
+        "P4",
+        "P2",
+        "T3",
+        "P5",
+        "P3"
+      ],
+      "swaps": 6,
+      "ready": 949
+    }
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 14:07 · 162 plates + 185 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 15:30 · 187 plates + 255 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 13:12 · 230 plates + 260 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 13:47 · 255 plates + 232 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 13:47 | 0 min spare | 2 adjacent swaps | 205 plates + 220 tumblers at deadline | T2 → P5 → T3 → T1 → P2 → P3 → P4",
+      "Most time to spare | ready 13:35 | 12 min spare | 4 adjacent swaps | 205 plates + 220 tumblers at deadline | T3 → T2 → P5 → T1 → P2 → P3 → P4"
+    ],
+    "few": {
+      "ids": [
+        "T2",
+        "P5",
+        "T3",
+        "T1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "swaps": 2,
+      "ready": 827
+    },
+    "early": {
+      "ids": [
+        "T3",
+        "T2",
+        "P5",
+        "T1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "swaps": 4,
+      "ready": 815
+    }
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 16:41 · 222 plates + 255 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Hold the pickup",
+      "Printed order at 13:14 · 165 plates + 126 tumblers",
+      "Do not proceed without an agreed fix."
+    ],
+    "few": null,
+    "early": null
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 13:12 | 5 min spare | 4 adjacent swaps | 110 plates + 126 tumblers at deadline | T1 → P5 → T2 → P4 → P3 → P2 → T3",
+      "Most time to spare | ready 13:11 | 6 min spare | 6 adjacent swaps | 110 plates + 121 tumblers at deadline | T1 → P5 → T3 → P4 → P3 → T2 → P2"
+    ],
+    "few": {
+      "ids": [
+        "T1",
+        "P5",
+        "T2",
+        "P4",
+        "P3",
+        "P2",
+        "T3"
+      ],
+      "swaps": 4,
+      "ready": 792
+    },
+    "early": {
+      "ids": [
+        "T1",
+        "P5",
+        "T3",
+        "P4",
+        "P3",
+        "T2",
+        "P2"
+      ],
+      "swaps": 6,
+      "ready": 791
+    }
+  },
+  {
+    "cue": [
+      "Fewest changes | ready 14:20 | 0 min spare | 3 adjacent swaps | 170 plates + 177 tumblers at deadline | P3 → T1 → T3 → P4 → T2 → P5 → P2",
+      "Most time to spare | ready 14:19 | 1 min spare | 6 adjacent swaps | 170 plates + 177 tumblers at deadline | P4 → T1 → T3 → P3 → T2 → P5 → P2"
+    ],
+    "few": {
+      "ids": [
+        "P3",
+        "T1",
+        "T3",
+        "P4",
+        "T2",
+        "P5",
+        "P2"
+      ],
+      "swaps": 3,
+      "ready": 860
+    },
+    "early": {
+      "ids": [
+        "P4",
+        "T1",
+        "T3",
+        "P3",
+        "T2",
+        "P5",
+        "P2"
+      ],
+      "swaps": 6,
+      "ready": 859
+    }
+  }
+]

@@ -21,9 +21,9 @@ The first group took 20 sets. The next volunteer finds five fewer tumblers than 
 <details>
 <summary>Reveal the schedule and both agents’ answers</summary>
 
-The original sheet shows **230 plates and 185 tumblers**. Only 24 of 5,040 full permutations work. The desk suggests **2367145**. Check T1 and T3 by 15:25. Wait 11 minutes for T2, finish it at 15:52, then finish P4 at 16:08. That gives **195 plates and 225 tumblers**. The first 20 sets never return to stock.
+The original sheet shows **230 plates and 185 tumblers**. Only 24 of 5,040 full permutations work. The first desk version suggested **2367145**. Check T1 and T3 by 15:25. Wait 11 minutes for T2, finish it at 15:52, then finish P4 at 16:08. That gives **195 plates and 225 tumblers**. The first 20 sets never return to stock.
 
-The sheet-only operator found **2376145**. It also works. P4 starts at 15:29 and ends at 15:45. T2 finishes at 16:01. That solution is ready seven minutes earlier. The desk protects the appointment with few adjacent changes to the printed queue. It need not finish first. The sheet-only operator tried four orders in this case and the assisted operator checked one. This was the largest difference in favour of the desk. Most cases tied.
+The sheet-only operator found **2376145**. It also works. P4 starts at 15:29 and ends at 15:45. T2 finishes at 16:01. That solution is ready seven minutes earlier. [The current desk offers both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room). [See the repeat experiment](second-pass/README.md) for all 24 cases. The results below describe the first version. The sheet-only operator tried four orders in this case and the assisted operator checked one. This was the largest difference in favour of the desk. Most cases tied.
 
 </details>
 

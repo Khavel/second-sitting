@@ -92,6 +92,17 @@ textarea{width:100%;font-size:14px;line-height:1.45}
 #task label.tick{display:flex;align-items:center;gap:8px;margin:12px 0}
 #task input[type=checkbox]{width:20px;height:20px;margin:0}
 #task .option h3{overflow-wrap:anywhere}
+#task .route{color:var(--ink);text-align:left;padding:13px 15px;line-height:1.45;border:2px solid transparent;background:#fff;font-size:14px}
+#task .route[aria-pressed=true]{border-color:var(--yellow);background:#fffbea}
+.route span{display:block}
+.route .routeTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:16px}
+.routeTitle b:before{content:'○ ';color:var(--blue)}
+.route[aria-pressed=true] b:before{content:'● '}
+#task .route strong{font-size:14px;color:#096247}#task #fewView strong{color:#813900}
+.route .path{border-top:1px solid #d5d9de;margin:6px 0 2px;padding-top:6px;color:var(--blue)}
+#task .stress{padding:10px 0 0;color:white;border:0;background:none}
+#task .stress summary{font-weight:620;font-size:15px;color:white}
+#task .stress p{font-size:14px}
 </style></head>
 <body><main id="slip"><h1>Second Sitting</h1><p>Open a plan from the tableware desk.</p></main>
 <script>/* DESK */</script></body></html>

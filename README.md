@@ -6,6 +6,8 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 [Now try a late return after the school leaves](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#drill). Choose **Pause · 5 min late**. The school already has its sets. Count 60 spare tumblers or ask the other group to agree to 15:35.
 
+**One extra swap, seven minutes to spare.** [Compare two safe orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room). The printed order leaves 185 tumblers for 187 people. Switch between **Fewest changes** and **Most time to spare**, then open the one-minute overrun. Both protect the pickup as planned. Only one survives the delay.
+
 **Second Sitting** checks an extra request against confirmed collections. It tests the order in which returned crates clear one station, shows the stock after every handover and gives a volunteer a checklist. If a driver is late after the dishes leave, the checklist keeps what already happened and tries every remaining queue. Every calculation runs in the browser. The opening story is simulated.
 
 **[AWS Amplify skill installation and use](evidence/Amplify.md)** · [MIT licence](LICENSE) · [Decision method](docs/Method.md)
@@ -16,7 +18,7 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 [Count a full shift, including all 35 setup inputs](docs/Work.md). On 20 completed simulations, the desk replaced a median 24 handwritten results with six extra controls. That leaves **18 fewer actions** per shift at the median. Four more shifts stayed on hold. A prepared formula sheet with the right order takes six fewer actions than the desk. No volunteer time was measured.
 
-**What if the spreadsheet starts with the wrong order?** [Try the 187-person pickup](study/README.md) with the actual workbook and the same shift on the desk. Across 24 new cases, Astra operators made 24/24 correct decisions in both conditions. They tested 21 candidate orders with formulas alone and 20 with the desk’s recommendation. Neither accuracy nor the trial count establishes a productivity advantage.
+**What if the spreadsheet starts with the wrong order?** [Try the 187-person pickup](study/README.md) with the actual workbook and the same shift on the desk. Across 24 new cases, Astra operators made 24/24 correct decisions in both conditions. They tested 21 candidate orders with formulas alone and 20 with the desk’s recommendation. In a [second pass with both options](study/second-pass/README.md), both scored 24/24 again. The spreadsheet group left a median 8.5 minutes before pickup and the assisted group 6.5. We have no evidence of an advantage over a skilled spreadsheet operator.
 
 ## What if the next volunteer counts 59?
 
@@ -24,7 +26,7 @@ On a separate shift, [the next volunteer](https://main.d1y5r7za0sxewu.amplifyapp
 
 [Replay the handovers and inspect all 48 answers](docs/Takeover.md). A matched decision test tied at 23/24 exact in each condition. The test used AI operators with prepared inputs. We have no measured volunteer time savings.
 
-[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 57 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
+[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 60 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
 
 ## Would you promise 60 if two things went wrong?
 
