@@ -32,9 +32,9 @@ Run these commands from the repository root with Node and Python 3.12.
 
 ```sh
 node study/second-pass/prepare.mjs
-python study/second-pass/score.py
+python study/verify-original.py
 ```
 
-The first command compares the generated cues, [packets](packets.json) and [assignment](allocation.json) with the archived inputs. The second verifies [input hashes](freeze.sha256), independently checks the policies, and regrades the [answers](answers.json) and [workbook log](calls.csv) to regenerate [scores](scores.csv) and [options](options.csv). Aid 0 means spreadsheet only. For a live recalculation install the dependencies in the parent study folder with `npm ci --ignore-scripts`. From a scratch directory run `node /path/to/study/second-pass/run.cjs R12 1 2376145`. The wrapper logs under the original packet label, translated back to its R label in the published log.
+The first command compares the generated cues, [packets](packets.json) and [assignment](allocation.json) with the archived inputs. The second runs the frozen scorer in a temporary directory with the two solver modules from that release in [original](original/). It verifies [input hashes](freeze.sha256), independently checks the policies, and regrades the [answers](answers.json) and [workbook log](calls.csv) to regenerate [scores](scores.csv) and [options](options.csv). Aid 0 means spreadsheet only. For a live recalculation install the dependencies in the parent study folder with `npm ci --ignore-scripts`. From a scratch directory run `node /path/to/study/second-pass/run.cjs R12 1 2376145`. The wrapper logs under the original packet label, translated back to its R label in the published log.
 
 These are selected stress cases with prepared data, one model family, no spreadsheet Solver, and eight matched blocks. The inputs were frozen locally before collecting answers, without external registration. The second endpoint was chosen after seeing the first experiment. Sessions received the overall project request, including the competition score aspiration. Some needed confirmation of file permissions. One session declined before reading its tasks and was replaced. All completed responses are included. No volunteer timing, real bookings or observed failures are implied.

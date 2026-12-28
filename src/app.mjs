@@ -13,6 +13,11 @@ import {combinedRisk,combinedView} from './combined.mjs'
 import {fieldPlan} from './field.mjs'
 import {deskLink,planFragment,plannerLink,deskContent,shareView,csvFor,offerCsv,saveView,readView,methodView} from './share.mjs'
 
+import {openScan} from './scan.mjs'
+
+function scanShift(){
+  openScan(modal,plan=>{previous=saveView(view);apply(plan,plan.jobs.length?'best':'list')},()=>modal('Start a new plan',quickView('sets'),true))
+}
 const $=id=>document.getElementById(id)
 const popup=$('pop')
 for(const name of ['short1','late5'])sweep.incidents[name]=readIndex(sweep.incidents[name])
@@ -93,7 +98,8 @@ function fromURL(){
       const match=hash.match(/^#plan=([A-Za-z0-9_-]+)\.(list|best|later)(?:\.(\d{0,8}))?$/)
       if(!match)throw Error('Missing view.')
       paint(decode(match[1]),match[2],'',match[3]?.split('').map(Number))
-    }else if(hash==='#new'||hash==='#new-cups'){
+    }else if(hash==='#scan'){paint(tenMinutes());scanShift()}
+    else if(hash==='#new'||hash==='#new-cups'){
       paint(hash==='#new'?tenMinutes():carterton())
       modal('Start a new plan',quickView(current.kind),true)
     }else if(hash==='#shelf')paint(yelahanka())
@@ -121,6 +127,8 @@ function examples(){
   ${button('classic','<span><b>Bengaluru · One missing tumbler</b><br>Reorder the crates, then hold one piece in T3.</span>'+icon('arrow'),'pick')}
   ${button('cups','<span><b>Carterton · School festival</b><br>Two sizes of cup. Smoothies need large ones.</span>'+icon('arrow'),'pick')}
   </div><div><h3>Practise at the desk</h3>
+  ${button('scan','<span><b>Scan My Shift</b><br>Review a sheet before planning.</span>'+icon('arrow'),'pick')}
+  ${button('five','<span><b>Five-minute buffer</b><br>Protect the next pickup with the fewest swaps.</span>'+icon('arrow'),'pick')}
   ${button('room','<span><b>Seven minutes to spare</b><br>Two orders for 187 people. Which one leaves a margin?</span>'+icon('arrow'),'pick')}
   ${button('takeover','<span><b>Shift Takeover</b><br>The slip says 60 tumblers. You count 59. Can you keep the booking?</span>'+icon('arrow'),'pick')}
   ${button('drill','<span><b>After handover</b><br>The school has left. The driver is late. Which pickup can move?</span>'+icon('arrow'),'pick')}
@@ -353,6 +361,8 @@ async function handle(command){
     case 'export':download('Second-Sitting.json',JSON.stringify(saveView(view),null,2)+'\n','application/json');break
     case 'csv':download(view.full?'Projected-stock.csv':'Rejected-scenario.csv',csvFor(view),'text/csv;charset=utf-8');break
     case 'offerCsv':if(view.token)download('Desk-offer.csv',offerCsv(view),'text/csv;charset=utf-8');break
+    case 'five':openDesk(false,{token:'five'});break
+    case 'scan':scanShift();break
     case 'room':openDesk(false,{token:'room'});break
     case 'takeover':openDesk(false,{token:'takeover'});break
     case 'drill':openDesk(false,{token:'drill'});break
@@ -398,6 +408,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{
   e.preventDefault()
   const f=e.target
+  if(f.id==='scanReview')return
   try{
     const quick=f.id==='quickForm'
     const plan=quick?readQuick(f):f.id==='editForm'?validatePlan(readAll(f,draft)):readSingle(f,current,view.plan.ids)

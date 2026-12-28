@@ -21,6 +21,6 @@ function evaluate(c){
   const plan=p=>({queue:p.steps.map(r=>tag(manifest.p,r.id)),swaps:p.swaps,margin:due-p.ready})
   // Mirror the desk preview rule. This is a policy comparison, not a UI test.
   const preferEarly=!!s.early&&s.onTime.ready===due
-  return {offered,fewest:plan(s.onTime),default:plan(preferEarly?s.early:s.onTime),earliest:plan(s.early??s.onTime)}
+  return {offered,five:plan(s.buffer??s.early??s.onTime),fewest:plan(s.onTime),default:plan(preferEarly?s.early:s.onTime),earliest:plan(s.early??s.onTime)}
 }
 process.stdout.write(JSON.stringify(JSON.parse(readFileSync(0,'utf8')).map(evaluate)))

@@ -34,7 +34,7 @@ for(const [key,series] of Object.entries(incidents)){
 }
 const grid=JSON.stringify({counts,examples,outcomes,incidents:packed})
 const script='const qrcode=(()=>{\n'+qr+'\nreturn qrcode})()\nconst deskShell='+shell+'\nconst sweep='+grid+'\n'+
-  await join([...shared,'art','field','view','margin','paint','batches','forms','share','grid','incidents','recovery','timing','reserve','reserve-view','combined','app'])
+  await join([...shared,'art','field','view','margin','paint','batches','forms','share','grid','incidents','recovery','timing','reserve','reserve-view','combined','scan','app'])
 const notices=await Promise.all(['manrope','fraunces','qr'].map(n=>read('assets/'+n+'-LICENSE.txt')))
 const portable=await compact(script,true)
 const html=(await read('src/index.html'))
@@ -46,7 +46,7 @@ for(const [file,page] of [['index.html',html],['desk.html',desk.replace('__SEED_
   const scripts=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   if(scripts.length!==1)throw Error('Expected one script in '+file)
   new Script(scripts[0][1],{filename:file})
-  if(Buffer.byteLength(page)>(file==='desk.html'?64000:855000))throw Error('Page exceeds size budget')
+  if(Buffer.byteLength(page)>(file==='desk.html'?64000:875000))throw Error('Page exceeds size budget')
   await writeFile(new URL(file,out),page)
   console.log('Portable build: dist/'+file+', '+Buffer.byteLength(page)+' bytes')
 }

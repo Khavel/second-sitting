@@ -58,6 +58,7 @@ export function quickView(kind){
   const add=type=>button('pack-'+type,icon('plus')+' '+(kind==='sets'?info[type.toUpperCase()]+' crates':titleCase(info[type])),'outline')
   const p={kind,now:null,a:'',b:'',qty:'',need:kind==='sets'?'pair':'either'}
   return `<form id="quickForm" data-kind="${kind}" data-next="1" novalidate>
+    ${kind==='sets'?button('scan','Scan My Shift · Read a photo','outline'):''}
     <p class="small">Enter 0 for an unused item. Include only counted, ready pieces in the shelf totals.</p>
     ${openingFields(p)}
     <div id="reserves">${pickupRow(kind,0)}</div>

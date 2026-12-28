@@ -6,6 +6,10 @@ Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy 
 
 [Now try a late return after the school leaves](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#drill). Choose **Pause · 5 min late**. The school already has its sets. Count 60 spare tumblers or ask the other group to agree to 15:35.
 
+**[Protect five minutes](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#five).** A second swap buys eight minutes. Open the five-minute overrun. Across the [second set of simulations](validation/README.md), the buffer option kept 214 pickups on time with 695 adjacent swaps. Finishing as early as possible kept the same 214 with 1,660 swaps. The difference is in the written order. Volunteer effort remains unmeasured.
+
+**[Scan My Shift](https://main.d1y5r7za0sxewu.amplifyapp.com/#scan).** Choose **Try sample offline**, compare the seven rows and check the plan. This walkthrough has a prepared draft. You can also copy a cropped photo into blank rows without uploading it. [Live transcription](scan/README.md) uses Amazon Bedrock Nova 2 Lite through Lambda. The deployment test reached Bedrock but the project's daily quota was zero. Automatic extraction remains unverified. Every release decision is calculated locally after you review the numbers.
+
 **One extra swap, seven minutes to spare.** [Compare two safe orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room). The printed order leaves 185 tumblers for 187 people. Switch between **Fewest changes** and **Most time to spare**, then open the one-minute overrun. Both protect the pickup as planned. Only one survives the delay.
 
 [Stress test on 240 fresh simulated handovers](validation/README.md). No queue worked for 16. Of the other 224, a one-minute overrun on the last required check left 200 bookings intact with fewest changes and 224 following the phone preview. With a five-minute overrun those figures fell to 92 and 113. Always choosing the earliest finish protected 209 at five minutes, at the cost of 985 more adjacent swaps than the preview across the sample. This tests schedules. Operator choices are reported separately.
@@ -28,7 +32,7 @@ On a separate shift, [the next volunteer](https://main.d1y5r7za0sxewu.amplifyapp
 
 [Replay the handovers and inspect all 48 answers](docs/Takeover.md). A matched decision test tied at 23/24 exact in each condition. The test used AI operators with prepared inputs. We have no measured volunteer time savings.
 
-[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 60 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
+[Open a practice shift on a phone](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1). The address contains a simulated day number and an incident type. The [desk route](evidence/Amplify.md#live-release) serves a separate desk page of about 62 kB. It reconstructs the work already completed and recalculates the options locally. Enter 60 extra plates and zero tumblers, then try 59 plates.
 
 ## Would you promise 60 if two things went wrong?
 

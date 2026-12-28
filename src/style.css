@@ -376,3 +376,25 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 .take span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffdf71}
 .take strong{flex:auto;font-weight:600}.take b{color:#ffdf71}.take:hover b{text-decoration:underline}
 @media print{.take{display:none}}
+
+dialog.wide:has(.scan){max-width:min(1100px,100% - 24px)}
+.scanGrid{display:grid;grid-template-columns: minmax(0, .95fr) minmax(0,1.05fr);gap:26px;align-items:start}
+.scanPhoto{position:sticky;top:88px;min-width:0}
+.scanPhoto canvas{display:block;width:100%;max-height:58dvh;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.transcribe{margin:12px 0;font-size:14px;color:var(--blue)}
+.transcribe summary{cursor:pointer;font-weight:800}
+.transcribe select{width:auto;min-width:60px}
+.scanPrivacy{background:#edf4ee;border-left:3px solid var(--green);padding:12px 14px;font-size:14px;color:#153e34;border-radius:4px}
+.scan .actions{margin:14px 0}
+.scanRow{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:7px;padding:8px 0 11px;border-bottom:1px solid var(--line)}
+.scanRow.booked{grid-template-columns:1.3fr 1fr 1fr}
+.scanRow.crateScan{grid-template-columns:1.5fr .85fr .82fr 1.65fr .8fr}
+.scanRow label{min-width:0;font-size:12px;font-weight:800;display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+.scanRow input,.scanRow select{width:100%;font-size:15px;min-width:0;padding:7px 4px;min-height:44px}
+.scanRow :invalid{border:2px solid #bc4719;background:#fff3dc}
+.attest{display:flex;align-items:center;font-size:14px;gap:10px;font-weight:700;margin:18px 0}
+.attest input{width:20px;height:20px;flex-shrink:0;accent-color:var(--blue)}
+.scanEntry span,.scanEntry b{color:#145245}
+.scanEntry{background:#e8f1ee;color:#164f42;margin-bottom:12px}
+@media(max-width:900px){.scanGrid{grid-template-columns:minmax(0,1fr);gap:12px}.scanPhoto{position:static}.scanPhoto canvas{max-height:43dvh}.scanRow input,.scanRow select{font-size:16px}.scan .actions{margin:8px 0}}
+@media(max-width:540px){.scanRow,.scanRow.crateScan{grid-template-columns:repeat(2,minmax(0,1fr))}.scanRow.crateScan label:first-child{grid-column:span 2}.scanRow.booked{grid-template-columns:1.6fr 1fr 1fr}}

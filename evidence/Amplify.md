@@ -15,11 +15,11 @@ The [UTC installation record](skill-install.txt) lists the revision, folder, cou
 | [Routing](https://github.com/aws/agent-toolkit-for-aws/blob/554ab0a7d67c5f12181c09873c1cf19afa3b270a/plugins/aws-core/skills/aws-amplify/references/core-routes.md) | The volunteer needs a list on a phone. An explicit `/desk` route points to `/desk.html`. The planner is the fallback. No broad rewrite swallows the checklist. | [Link generation](../src/share.mjs), [desk page](../src/desk.mjs), [phone view](../docs/deskPhone.jpg) |
 | [Deploying](https://github.com/aws/agent-toolkit-for-aws/blob/554ab0a7d67c5f12181c09873c1cf19afa3b270a/plugins/aws-core/skills/aws-amplify/references/deployment-deploy.md) | Keep local dependencies, unreleased outputs, editor resources and documentation out of uploads. Retain all five reference CSV files so the build and replay commands can compare every row. | [Ignore list](../.amplifyignore), [grid](grid.csv), [incident replays](shift-replay.csv), [early counts](early-count.csv), [the last check](last-check.csv) and [alternative spare counts](spare-options.csv) |
 
-The planner and desk share validation, scheduling and stock calculations. The desk checks feasibility again from the URL fragment. It includes five practice shifts, the recovery logic and a way to reconstruct a simulated day from its line number. The page needs no illustration, full simulation grid, QR generator or web fonts. The same route can open a plan, load a handover, start a practice shift or replay any of the 5,764 interruptions. A volunteer can carry the saved file without a connection. The static server used for local testing is [here](../scripts/serve.mjs).
+The planner and desk share validation, scheduling and stock calculations. The desk checks feasibility again from the URL fragment. It includes six practice shifts, the recovery logic and a way to reconstruct a simulated day from its line number. The page needs no illustration, full simulation grid, QR generator or web fonts. The same route can open a plan, load a handover, start a practice shift or replay any of the 5,764 interruptions. A volunteer can carry the saved file without a connection. The static server used for local testing is [here](../scripts/serve.mjs).
 
 ### Why the route matters
 
-A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 59,969 bytes and the planner is 850,981 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
+A volunteer receiving a short link should be able to check the counts without opening the whole planning screen. In the [local build](build.txt) the desk is 61,702 bytes and the planner is 866,411 bytes. The separate HTML response is about 93% smaller before transfer compression. These are measured file sizes. We have no network timing or cloud billing measurements.
 
 The planner includes a filter index, the [early-count comparison](../src/timing.mjs) and the [search for flexible plans](../src/reserve.mjs). These stay on the planner side of the route. For a simulation it passes only a line number and type of incident in the fragment, for example [line 5403 on localhost](http://127.0.0.1:3201/desk#trial.5403.short1). The small page recovers the six numbers, recomputes the original accepted order and replays the incident itself. The build compares these inputs against every row of the study. For a volunteer's own plan, the fragment carries the necessary counts and times. The user must verify them before acting.
 
@@ -27,7 +27,7 @@ The planner includes a filter index, the [early-count comparison](../src/timing.
 
 The [planner](https://main.d1y5r7za0sxewu.amplifyapp.com/) and [desk](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#trial.5403.short1) went live on 27 December 2026. The project was on the AWS Free Plan. It had a zero app quota for Gen 3, so I used [Amplify Hosting’s manual deployment](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html) for the public site.
 
-I built the [application source](../src/) locally and put only `dist/index.html` and `dist/desk.html` at the ZIP root. Hosting serves them as a static website. There is no hosted build, automatic deployment from Git, database or account requirement for visitors. The Gen 3 configuration in this repository records the original build and routing choices. For the live site I set [Hosting rewrites](https://docs.aws.amazon.com/amplify/hosting/userguide/redirects.html) separately.
+I built the [application source](../src/) locally and put only `dist/index.html` and `dist/desk.html` at the ZIP root. Hosting serves them as a static website. Visitors need no account. The planner and desk run locally after loading. The optional [Scan My Shift](../scan/README.md) feature has its own Lambda function URL, a DynamoDB counter and EU Bedrock inference. Deployment of these resources is independent of the static ZIP. At release, Bedrock rejected the request due to its daily token quota. The app did not import any numbers. The Gen 3 configuration in this repository records the original build and routing choices. For the live site I set [Hosting rewrites](https://docs.aws.amazon.com/amplify/hosting/userguide/redirects.html) separately.
 
 | Request | Target | Status |
 | --- | --- | --- |
@@ -39,14 +39,16 @@ The Shift Takeover release uses the same manual ZIP workflow on main. The table 
 
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
-| `/` | 850,981 | `2029ebf63fa5a52d752e9b6637ce7bd677e58bacee566b03496e557d28b4606f` |
-| `/desk`, `/desk/`, `/desk.html` | 59,969 | `21a22aa780cf1e43db37bcf0e4807335156dede6be4844b2633b9668495d771d` |
+| `/` | 866,411 | `2a6437d295a3c8776a953505ad3213e48b8fdb18c36a7ccdbf3efcef0bc1eb05` |
+| `/desk`, `/desk/`, `/desk.html` | 61,702 | `9d68d99667b0c87b3ab001df195efd33f12a54b5815bae5c31cc4c2bf63dae78` |
 
 [Compare both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room) on the same standalone route. The phone enumerates 5,040 orders, previews the trade-off and replays the chosen order from the handover file. No inventory or model endpoint is required.
 
 On the updated site, the [combined-risk example](https://main.d1y5r7za0sxewu.amplifyapp.com/#both) opened a desk checklist for 59 sets at 14:00 with 180 still booked for 15:45. The phone needs no copy of the experimental grid or reserve search. It reads the resulting revised schedule and quantity.
 
 For the original release, an Astra reviewer used Chrome on the live site to try the one-minute delay, the [last-crate choice](https://main.d1y5r7za0sxewu.amplifyapp.com/#last), the 60-versus-59 spare plates and the [no-spares shift](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#swap). These checks establish behaviour in simulated scenarios. They do not measure results for a real tableware bank.
+
+[Five-minute buffer](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#five) opens on the same small route. In the deployed test, the two-swap plan still had three minutes to spare under a five-minute overrun. The one-swap plan missed the pickup by five minutes.
 
 ## Optional verification
 
