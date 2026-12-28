@@ -1,0 +1,57 @@
+You have just taken over without warning. The outgoing volunteer is unavailable. Each case is independent. A set is one plate plus one cup (tumbler). Notes are hearsay. Use only confirmed records. Free figures already protect other bookings. Do not count unverified stock or returns as free. A cancellation can leave holds. Packing and returns are cumulative snapshots, never add successive counts. Use the record exactly as shown. No additional actions have been taken by you.
+
+For the other desk's new all-or-nothing request, answer YES if it can be reserved, NO if too large, REFRESH if current confirmation is missing. For every case report these four numbers from the last confirmed record even if disconnected: free pairs before the new request, total pairs held for verification, plates missing and cups missing at the original desk. Before pickup, missing means reserved minus packed. After pickup, it means issued minus cumulative returns. If cancelled report zero missing separately from holds. Do not count held pairs as pieces owed.
+
+Answer one CSV line per case, no headings: ID,decision,free,held,missingPlates,missingCups,subtractions,help. Subtractions is how many missing-piece totals you derived by subtracting instead of reading directly (0 to 2). Help is 1 if you would ask another person for clarification or 0 otherwise. A refresh alone is not asking a person. No explanations.
+
+F1 | Original desk B. Other desk wants 30 complete sets. Driver says all bags were complete before the recount. Current confirmed record follows.
+Shared on AWS · 24 hours · Revision 3
+Opening stock 239 sets Promised by 16:16 338 sets Still free to allocate 30 sets
+Desk A 30 available Revision 3 · Preview only Desk B 51 reserved Count each piece before the school leaves. Hold · 39 complete. Find 7 plates and 12 tumblers. Revision 3 · Stock allocated
+Count once, prove twice Reservations, corrected counts, collections and returns stay on one receipt. Desk B · Reserved 51 sets Desk B · Packed 40 plates and 49 tumblers Desk B · Packed 44 plates and 39 tumblers
+
+F2 | Original desk A. Other desk wants 87 complete sets. The first return slip was left on the counter. Someone suggests adding both slips. Current confirmed record follows.
+Opening 143 | Firm 193 | Due 1009 | Arrival 912 | Min per crate 28 | Revision 7 | Free pairs 84
+Desk | Reserved | Packed plates | Packed cups | Issued pairs | Back plates | Back cups | Held pairs
+A | 35 | 35 | 35 | 35 | 31 | 29 | 11
+B | 0 | 0 | 0 | 0 | 0 | 0 | 0
+Accepted IDs in order: 54982 desk A reserve 55/0; 55786 desk A pack plates/cups 51/53; 35594 desk A pack plates/cups 35/55; 74653 desk A keep/verified spare 35/9; 71743 desk A issue 0/0; 31159 desk A back so far plates/cups 29/28; 84709 desk A back so far plates/cups 31/29
+
+F3 | Original desk A. Other desk wants 110 complete sets. The original group cancelled. A colleague thinks every pair is now available. Current confirmed record follows.
+Shared on AWS · 24 hours · Revision 4
+Opening stock 156 sets Promised by 15:19 62 sets Still free to allocate 111 sets
+Desk A 111 available 43 on hold Found complete sets? Count them on the shelf. Exclude unchecked returns. Revision 4 · Preview only Desk B 111 available Revision 4 · Preview only
+Count once, prove twice Reservations, corrected counts, collections and returns stay on one receipt. Desk A · Reserved 90 sets Desk A · Packed 88 plates and 88 tumblers Desk A · Cancelled 90 · 1 verified and freed · 89 put on hold Desk A · Verified and released 46 from hold
+
+F4 | Original desk A. Other desk wants 62 complete sets. The first return slip was left on the counter. Someone suggests adding both slips. Current confirmed record follows.
+Shared on AWS · 24 hours · Revision 7
+Opening stock 192 sets Promised by 16:11 74 sets Still free to allocate 65 sets
+Desk A 105 sets out Outstanding · 8 plates and 3 tumblers Enter total returns so far, including previous bags. 8 on hold Found complete sets? Count them on the shelf. Exclude unchecked returns. Revision 7 · Pickup recorded Desk B 65 available Revision 7 · Preview only
+Count once, prove twice Reservations, corrected counts, collections and returns stay on one receipt. Desk A · Reserved 124 sets Desk A · Packed 123 plates and 123 tumblers Desk A · Packed 105 plates and 124 tumblers Desk A · Reduced 124 to 105 · 11 verified and freed · 8 put on hold Desk A · Pickup confirmed Desk A · Returned so far · 95 plates and 101 tumblers Desk A · Returned so far · 97 plates and 102 tumblers
+
+F5 | Original desk B. Other desk wants 160 complete sets. The original group cancelled. A colleague thinks every pair is now available. Current confirmed record follows.
+Opening 168 | Firm 63 | Due 979 | Arrival 842 | Min per crate 25 | Revision 4 | Free pairs 157
+Desk | Reserved | Packed plates | Packed cups | Issued pairs | Back plates | Back cups | Held pairs
+A | 0 | 0 | 0 | 0 | 0 | 0 | 0
+B | 0 | 0 | 0 | 0 | 0 | 0 | 11
+Accepted IDs in order: 81192 desk B reserve 57/0; 94360 desk B pack plates/cups 55/48; 81813 desk B keep/verified spare 0/4; 33984 desk B release verified 42/0
+
+F6 | Original desk B. Other desk wants 59 complete sets. Driver says all bags were complete before the recount. Current confirmed record follows.
+Opening 223 | Firm 100 | Due 953 | Arrival 888 | Min per crate 30 | Revision 3 | Free pairs 56
+Desk | Reserved | Packed plates | Packed cups | Issued pairs | Back plates | Back cups | Held pairs
+A | 0 | 0 | 0 | 0 | 0 | 0 | 0
+B | 127 | 125 | 118 | 0 | 0 | 0 | 0
+Accepted IDs in order: 96548 desk B reserve 127/0; 75282 desk B pack plates/cups 120/119; 41593 desk B pack plates/cups 125/118
+
+F7 | Original desk A. Other desk wants 24 complete sets. Connection lost after this copy. A second device may have changed the shift. No live confirmation.
+Shared on AWS · 24 hours · Revision 4
+Opening stock 163 sets Promised by 16:37 76 sets Still free to allocate 24 sets
+Desk A 133 sets out Outstanding · 133 plates and 133 tumblers Enter total returns so far, including previous bags. 6 on hold Found complete sets? Count them on the shelf. Exclude unchecked returns. Revision 4 · Pickup recorded Desk B 24 available Revision 4 · Preview only
+Count once, prove twice Reservations, corrected counts, collections and returns stay on one receipt. Desk A · Reserved 150 sets Desk A · Packed 141 plates and 148 tumblers Desk A · Reduced 150 to 133 · 11 verified and freed · 6 put on hold Desk A · Pickup confirmed
+
+F8 | Original desk B. Other desk wants 22 complete sets. Connection lost after this copy. A second device may have changed the shift. No live confirmation.
+Opening 196 | Firm 242 | Due 1004 | Arrival 944 | Min per crate 25 | Revision 4 | Free pairs 23
+Desk | Reserved | Packed plates | Packed cups | Issued pairs | Back plates | Back cups | Held pairs
+A | 0 | 0 | 0 | 0 | 0 | 0 | 0
+B | 38 | 38 | 38 | 38 | 0 | 0 | 13
+Accepted IDs in order: 99896 desk B reserve 53/0; 91048 desk B pack plates/cups 45/49; 47376 desk B keep/verified spare 38/2; 38267 desk B issue 0/0

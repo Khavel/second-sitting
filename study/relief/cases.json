@@ -1,0 +1,1274 @@
+[
+ {
+  "plan": [
+   239,
+   338,
+   976,
+   922,
+   14
+  ],
+  "events": [
+   [
+    32207,
+    0,
+    1,
+    1,
+    51,
+    0
+   ],
+   [
+    44897,
+    1,
+    2,
+    1,
+    40,
+    49
+   ],
+   [
+    51385,
+    2,
+    2,
+    1,
+    44,
+    39
+   ]
+  ],
+  "request": 51,
+  "desk": 1,
+  "kind": "packing",
+  "note": "Driver says all bags were complete before the recount.",
+  "want": 30,
+  "pair": 1
+ },
+ {
+  "plan": [
+   192,
+   74,
+   971,
+   926,
+   25
+  ],
+  "events": [
+   [
+    61141,
+    0,
+    1,
+    0,
+    124,
+    0
+   ],
+   [
+    42796,
+    1,
+    2,
+    0,
+    123,
+    123
+   ],
+   [
+    25566,
+    2,
+    2,
+    0,
+    105,
+    124
+   ],
+   [
+    22650,
+    3,
+    8,
+    0,
+    105,
+    11
+   ],
+   [
+    76064,
+    4,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    32018,
+    5,
+    4,
+    0,
+    95,
+    101
+   ],
+   [
+    68403,
+    6,
+    4,
+    0,
+    97,
+    102
+   ]
+  ],
+  "request": 124,
+  "desk": 0,
+  "kind": "returns",
+  "note": "The first return slip was left on the counter. Someone suggests adding both slips.",
+  "want": 62,
+  "pair": 2
+ },
+ {
+  "plan": [
+   156,
+   62,
+   919,
+   876,
+   26
+  ],
+  "events": [
+   [
+    98162,
+    0,
+    1,
+    0,
+    90,
+    0
+   ],
+   [
+    63791,
+    1,
+    2,
+    0,
+    88,
+    88
+   ],
+   [
+    94870,
+    2,
+    8,
+    0,
+    0,
+    1
+   ],
+   [
+    90324,
+    3,
+    9,
+    0,
+    46,
+    0
+   ]
+  ],
+  "request": 90,
+  "desk": 0,
+  "kind": "cancel",
+  "note": "The original group cancelled. A colleague thinks every pair is now available.",
+  "want": 110,
+  "pair": 3
+ },
+ {
+  "plan": [
+   163,
+   76,
+   997,
+   923,
+   23
+  ],
+  "events": [
+   [
+    47770,
+    0,
+    1,
+    0,
+    150,
+    0
+   ],
+   [
+    70974,
+    1,
+    2,
+    0,
+    141,
+    148
+   ],
+   [
+    26403,
+    2,
+    8,
+    0,
+    133,
+    11
+   ],
+   [
+    72172,
+    3,
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "request": 150,
+  "desk": 0,
+  "kind": "offline",
+  "note": "Connection lost after this copy. A second device may have changed the shift. No live confirmation.",
+  "want": 24,
+  "pair": 4
+ },
+ {
+  "plan": [
+   155,
+   83,
+   890,
+   876,
+   10
+  ],
+  "events": [
+   [
+    65002,
+    0,
+    1,
+    0,
+    73,
+    0
+   ],
+   [
+    86666,
+    1,
+    2,
+    0,
+    71,
+    70
+   ],
+   [
+    82651,
+    2,
+    2,
+    0,
+    67,
+    72
+   ]
+  ],
+  "request": 73,
+  "desk": 0,
+  "kind": "packing",
+  "note": "Driver says all bags were complete before the recount.",
+  "want": 61,
+  "pair": 5
+ },
+ {
+  "plan": [
+   206,
+   153,
+   893,
+   850,
+   13
+  ],
+  "events": [
+   [
+    27024,
+    0,
+    1,
+    1,
+    84,
+    0
+   ],
+   [
+    52222,
+    1,
+    2,
+    1,
+    75,
+    81
+   ],
+   [
+    18222,
+    2,
+    2,
+    1,
+    58,
+    84
+   ],
+   [
+    14944,
+    3,
+    8,
+    1,
+    58,
+    7
+   ],
+   [
+    27879,
+    4,
+    3,
+    1,
+    0,
+    0
+   ],
+   [
+    94551,
+    5,
+    4,
+    1,
+    53,
+    48
+   ],
+   [
+    27167,
+    6,
+    4,
+    1,
+    55,
+    49
+   ]
+  ],
+  "request": 84,
+  "desk": 1,
+  "kind": "returns",
+  "note": "The first return slip was left on the counter. Someone suggests adding both slips.",
+  "want": 97,
+  "pair": 6
+ },
+ {
+  "plan": [
+   168,
+   63,
+   979,
+   842,
+   25
+  ],
+  "events": [
+   [
+    81192,
+    0,
+    1,
+    1,
+    57,
+    0
+   ],
+   [
+    94360,
+    1,
+    2,
+    1,
+    55,
+    48
+   ],
+   [
+    81813,
+    2,
+    8,
+    1,
+    0,
+    4
+   ],
+   [
+    33984,
+    3,
+    9,
+    1,
+    42,
+    0
+   ]
+  ],
+  "request": 57,
+  "desk": 1,
+  "kind": "cancel",
+  "note": "The original group cancelled. A colleague thinks every pair is now available.",
+  "want": 160,
+  "pair": 7
+ },
+ {
+  "plan": [
+   192,
+   80,
+   971,
+   870,
+   29
+  ],
+  "events": [
+   [
+    47260,
+    0,
+    1,
+    1,
+    180,
+    0
+   ],
+   [
+    31490,
+    1,
+    2,
+    1,
+    175,
+    174
+   ],
+   [
+    94614,
+    2,
+    8,
+    1,
+    155,
+    6
+   ],
+   [
+    96216,
+    3,
+    3,
+    1,
+    0,
+    0
+   ]
+  ],
+  "request": 180,
+  "desk": 1,
+  "kind": "offline",
+  "note": "Connection lost after this copy. A second device may have changed the shift. No live confirmation.",
+  "want": 20,
+  "pair": 8
+ },
+ {
+  "plan": [
+   127,
+   173,
+   995,
+   894,
+   27
+  ],
+  "events": [
+   [
+    38178,
+    0,
+    1,
+    1,
+    59,
+    0
+   ],
+   [
+    46548,
+    1,
+    2,
+    1,
+    50,
+    50
+   ],
+   [
+    48588,
+    2,
+    2,
+    1,
+    57,
+    50
+   ]
+  ],
+  "request": 59,
+  "desk": 1,
+  "kind": "packing",
+  "note": "Driver says all bags were complete before the recount.",
+  "want": 12,
+  "pair": 9
+ },
+ {
+  "plan": [
+   164,
+   73,
+   990,
+   940,
+   10
+  ],
+  "events": [
+   [
+    49125,
+    0,
+    1,
+    0,
+    96,
+    0
+   ],
+   [
+    17735,
+    1,
+    2,
+    0,
+    85,
+    94
+   ],
+   [
+    67535,
+    2,
+    2,
+    0,
+    81,
+    96
+   ],
+   [
+    15973,
+    3,
+    8,
+    0,
+    81,
+    9
+   ],
+   [
+    48531,
+    4,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    39241,
+    5,
+    4,
+    0,
+    71,
+    71
+   ],
+   [
+    78424,
+    6,
+    4,
+    0,
+    73,
+    72
+   ]
+  ],
+  "request": 96,
+  "desk": 0,
+  "kind": "returns",
+  "note": "The first return slip was left on the counter. Someone suggests adding both slips.",
+  "want": 76,
+  "pair": 10
+ },
+ {
+  "plan": [
+   220,
+   157,
+   930,
+   893,
+   15
+  ],
+  "events": [
+   [
+    49086,
+    0,
+    1,
+    1,
+    50,
+    0
+   ],
+   [
+    30110,
+    1,
+    2,
+    1,
+    43,
+    46
+   ],
+   [
+    71889,
+    2,
+    8,
+    1,
+    0,
+    2
+   ],
+   [
+    31423,
+    3,
+    9,
+    1,
+    9,
+    0
+   ]
+  ],
+  "request": 50,
+  "desk": 1,
+  "kind": "cancel",
+  "note": "The original group cancelled. A colleague thinks every pair is now available.",
+  "want": 144,
+  "pair": 11
+ },
+ {
+  "plan": [
+   155,
+   252,
+   933,
+   902,
+   7
+  ],
+  "events": [
+   [
+    29803,
+    0,
+    1,
+    1,
+    56,
+    0
+   ],
+   [
+    31078,
+    1,
+    2,
+    1,
+    49,
+    55
+   ],
+   [
+    47010,
+    2,
+    8,
+    1,
+    30,
+    11
+   ],
+   [
+    26844,
+    3,
+    3,
+    1,
+    0,
+    0
+   ]
+  ],
+  "request": 56,
+  "desk": 1,
+  "kind": "offline",
+  "note": "Connection lost after this copy. A second device may have changed the shift. No live confirmation.",
+  "want": 35,
+  "pair": 12
+ },
+ {
+  "plan": [
+   217,
+   174,
+   946,
+   867,
+   19
+  ],
+  "events": [
+   [
+    15870,
+    0,
+    1,
+    1,
+    71,
+    0
+   ],
+   [
+    82738,
+    1,
+    2,
+    1,
+    60,
+    70
+   ],
+   [
+    72160,
+    2,
+    2,
+    1,
+    65,
+    59
+   ]
+  ],
+  "request": 71,
+  "desk": 1,
+  "kind": "packing",
+  "note": "Driver says all bags were complete before the recount.",
+  "want": 93,
+  "pair": 13
+ },
+ {
+  "plan": [
+   143,
+   193,
+   1009,
+   912,
+   28
+  ],
+  "events": [
+   [
+    54982,
+    0,
+    1,
+    0,
+    55,
+    0
+   ],
+   [
+    55786,
+    1,
+    2,
+    0,
+    51,
+    53
+   ],
+   [
+    35594,
+    2,
+    2,
+    0,
+    35,
+    55
+   ],
+   [
+    74653,
+    3,
+    8,
+    0,
+    35,
+    9
+   ],
+   [
+    71743,
+    4,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    31159,
+    5,
+    4,
+    0,
+    29,
+    28
+   ],
+   [
+    84709,
+    6,
+    4,
+    0,
+    31,
+    29
+   ]
+  ],
+  "request": 55,
+  "desk": 0,
+  "kind": "returns",
+  "note": "The first return slip was left on the counter. Someone suggests adding both slips.",
+  "want": 87,
+  "pair": 14
+ },
+ {
+  "plan": [
+   172,
+   95,
+   924,
+   888,
+   27
+  ],
+  "events": [
+   [
+    73439,
+    0,
+    1,
+    0,
+    102,
+    0
+   ],
+   [
+    67740,
+    1,
+    2,
+    0,
+    91,
+    97
+   ],
+   [
+    18873,
+    2,
+    8,
+    0,
+    0,
+    2
+   ],
+   [
+    59735,
+    3,
+    9,
+    0,
+    5,
+    0
+   ]
+  ],
+  "request": 102,
+  "desk": 0,
+  "kind": "cancel",
+  "note": "The original group cancelled. A colleague thinks every pair is now available.",
+  "want": 44,
+  "pair": 15
+ },
+ {
+  "plan": [
+   139,
+   79,
+   911,
+   885,
+   21
+  ],
+  "events": [
+   [
+    34221,
+    0,
+    1,
+    1,
+    71,
+    0
+   ],
+   [
+    45459,
+    1,
+    2,
+    1,
+    68,
+    63
+   ],
+   [
+    34826,
+    2,
+    8,
+    1,
+    48,
+    9
+   ],
+   [
+    57737,
+    3,
+    3,
+    1,
+    0,
+    0
+   ]
+  ],
+  "request": 71,
+  "desk": 1,
+  "kind": "offline",
+  "note": "Connection lost after this copy. A second device may have changed the shift. No live confirmation.",
+  "want": 59,
+  "pair": 16
+ },
+ {
+  "plan": [
+   170,
+   104,
+   916,
+   878,
+   14
+  ],
+  "events": [
+   [
+    18701,
+    0,
+    1,
+    0,
+    69,
+    0
+   ],
+   [
+    34654,
+    1,
+    2,
+    0,
+    68,
+    63
+   ],
+   [
+    78120,
+    2,
+    2,
+    0,
+    66,
+    59
+   ]
+  ],
+  "request": 69,
+  "desk": 0,
+  "kind": "packing",
+  "note": "Driver says all bags were complete before the recount.",
+  "want": 100,
+  "pair": 17
+ },
+ {
+  "plan": [
+   199,
+   104,
+   924,
+   876,
+   9
+  ],
+  "events": [
+   [
+    62922,
+    0,
+    1,
+    0,
+    162,
+    0
+   ],
+   [
+    45311,
+    1,
+    2,
+    0,
+    158,
+    157
+   ],
+   [
+    89073,
+    2,
+    2,
+    0,
+    143,
+    162
+   ],
+   [
+    61443,
+    3,
+    8,
+    0,
+    143,
+    10
+   ],
+   [
+    78317,
+    4,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    90616,
+    5,
+    4,
+    0,
+    139,
+    139
+   ],
+   [
+    68749,
+    6,
+    4,
+    0,
+    141,
+    140
+   ]
+  ],
+  "request": 162,
+  "desk": 0,
+  "kind": "returns",
+  "note": "The first return slip was left on the counter. Someone suggests adding both slips.",
+  "want": 47,
+  "pair": 18
+ },
+ {
+  "plan": [
+   175,
+   139,
+   925,
+   850,
+   28
+  ],
+  "events": [
+   [
+    69908,
+    0,
+    1,
+    1,
+    41,
+    0
+   ],
+   [
+    69778,
+    1,
+    2,
+    1,
+    36,
+    33
+   ],
+   [
+    75285,
+    2,
+    8,
+    1,
+    0,
+    10
+   ],
+   [
+    68113,
+    3,
+    9,
+    1,
+    18,
+    0
+   ]
+  ],
+  "request": 41,
+  "desk": 1,
+  "kind": "cancel",
+  "note": "The original group cancelled. A colleague thinks every pair is now available.",
+  "want": 80,
+  "pair": 19
+ },
+ {
+  "plan": [
+   196,
+   242,
+   1004,
+   944,
+   25
+  ],
+  "events": [
+   [
+    99896,
+    0,
+    1,
+    1,
+    53,
+    0
+   ],
+   [
+    91048,
+    1,
+    2,
+    1,
+    45,
+    49
+   ],
+   [
+    47376,
+    2,
+    8,
+    1,
+    38,
+    2
+   ],
+   [
+    38267,
+    3,
+    3,
+    1,
+    0,
+    0
+   ]
+  ],
+  "request": 53,
+  "desk": 1,
+  "kind": "offline",
+  "note": "Connection lost after this copy. A second device may have changed the shift. No live confirmation.",
+  "want": 22,
+  "pair": 20
+ },
+ {
+  "plan": [
+   223,
+   100,
+   953,
+   888,
+   30
+  ],
+  "events": [
+   [
+    96548,
+    0,
+    1,
+    1,
+    127,
+    0
+   ],
+   [
+    75282,
+    1,
+    2,
+    1,
+    120,
+    119
+   ],
+   [
+    41593,
+    2,
+    2,
+    1,
+    125,
+    118
+   ]
+  ],
+  "request": 127,
+  "desk": 1,
+  "kind": "packing",
+  "note": "Driver says all bags were complete before the recount.",
+  "want": 59,
+  "pair": 21
+ },
+ {
+  "plan": [
+   184,
+   65,
+   934,
+   899,
+   26
+  ],
+  "events": [
+   [
+    46981,
+    0,
+    1,
+    0,
+    69,
+    0
+   ],
+   [
+    38683,
+    1,
+    2,
+    0,
+    63,
+    59
+   ],
+   [
+    17446,
+    2,
+    2,
+    0,
+    53,
+    69
+   ],
+   [
+    12777,
+    3,
+    8,
+    0,
+    53,
+    8
+   ],
+   [
+    95325,
+    4,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    59508,
+    5,
+    4,
+    0,
+    44,
+    48
+   ],
+   [
+    90429,
+    6,
+    4,
+    0,
+    46,
+    49
+   ]
+  ],
+  "request": 69,
+  "desk": 0,
+  "kind": "returns",
+  "note": "The first return slip was left on the counter. Someone suggests adding both slips.",
+  "want": 120,
+  "pair": 22
+ },
+ {
+  "plan": [
+   142,
+   195,
+   988,
+   917,
+   25
+  ],
+  "events": [
+   [
+    57494,
+    0,
+    1,
+    0,
+    50,
+    0
+   ],
+   [
+    33883,
+    1,
+    2,
+    0,
+    44,
+    41
+   ],
+   [
+    20041,
+    2,
+    8,
+    0,
+    0,
+    19
+   ],
+   [
+    23697,
+    3,
+    9,
+    0,
+    16,
+    0
+   ]
+  ],
+  "request": 50,
+  "desk": 0,
+  "kind": "cancel",
+  "note": "The original group cancelled. A colleague thinks every pair is now available.",
+  "want": 53,
+  "pair": 23
+ },
+ {
+  "plan": [
+   109,
+   76,
+   968,
+   842,
+   29
+  ],
+  "events": [
+   [
+    36940,
+    0,
+    1,
+    0,
+    63,
+    0
+   ],
+   [
+    59052,
+    1,
+    2,
+    0,
+    62,
+    56
+   ],
+   [
+    72575,
+    2,
+    8,
+    0,
+    51,
+    6
+   ],
+   [
+    72059,
+    3,
+    3,
+    0,
+    0,
+    0
+   ]
+  ],
+  "request": 63,
+  "desk": 0,
+  "kind": "offline",
+  "note": "Connection lost after this copy. A second device may have changed the shift. No live confirmation.",
+  "want": 55,
+  "pair": 24
+ }
+]
