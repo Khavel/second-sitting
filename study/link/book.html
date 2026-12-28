@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift worksheet</title>
+<style>
+body{max-width:920px;margin:3vh auto;padding:0 12px;color:#143932;background:#f4f7f6;font:17px/1.45 system-ui;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:6px 0}h1{font-size:26px}h2{font-size:19px}
+section{padding:14px;background:white;border:1px solid #c7d7d2;border-radius:10px;margin:10px 0}
+input,textarea,button{box-sizing:border-box;font:inherit;border:1px solid #75958c;border-radius:6px;padding:8px;margin:4px 0}
+input{width:105px}input[type=time]{width:152px}
+textarea{width:100%;font:15px/1.4 monospace;white-space:pre}
+button{color:white;background:#09634b;cursor:pointer;font-weight:600;padding:9px 14px}
+button:disabled{opacity:.5}#refresh{float:right}#notice{color:#8f2f00;font-weight:600}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{border:1px solid #ccd9d5;padding:6px}
+th{font-size:15px}#next{padding:10px;background:#d6f4e7;font-weight:600}#next.warn{background:#ffead8;color:#782700}
+@media print{button,#controls,#setup,#notice{display:none}body{margin:0;color:black}}
+</style>
+<main><button id="refresh">Refresh</button><h1>Shift worksheet</h1>
+<p role="status" id="notice"></p>
+<section id="setup" hidden><label for="csv">Paste register</label>
+<textarea id="csv" spellcheck="false" rows="10"></textarea>
+<p id="preview"></p><button id="open" disabled>Confirm opening</button></section>
+<section id="sheet" hidden><h2 id="heading"></h2>
+<p id="booking"></p><p id="decision"></p><p id="pickup"></p>
+<p id="next"></p></section>
+<section id="controls" hidden></section>
+<section id="receipt" hidden><h2>Shift record</h2><p id="start"></p>
+<table><thead><tr><th>Rev</th><th>Entry</th><th>Short</th><th>Possible time</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const hh=t=>[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')
+let current,token=0,busy=false
+async function api(route,body){
+ const r=await fetch('/'+route,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
+ const data=await r.json()
+ if(!r.ok)throw Error(data.error)
+ return data
+}
+const summary=([stock,firm,due,eta,mins,start,size,q])=>stock+' ready at '+hh(start)+' · '+firm+' booked for '+hh(due)+' · Request '+q+' · 4 plate crates at opening, 3 tumbler crates at '+hh(eta)+' · '+size+' each · '+mins+' min per crate'
+function describe({op,a,b}){
+ return ({1:'Reserved '+a,2:'Packed '+a+' plates and '+b+' tumblers',3:'Pickup confirmed',8:'Cancelled · '+b+' verified on shelf and released',12:'Driver delayed to '+hh(a),13:'Group agreed to '+hh(a),14:'Group declined · Keep '+hh(a)})[op]
+}
+const num=(id,label,v='',min=0,max=9999)=>'<label>'+label+' <input required type="number" id="'+id+'" value="'+v+'" min="'+min+'" max="'+max+'"></label> '
+const button=(id,label)=>'<button id="'+id+'">'+label+'</button> '
+function show(s){
+ current=s
+ $('setup').hidden=!!s
+ $('sheet').hidden=$('controls').hidden=$('receipt').hidden=!s
+ if(!s)return
+ const {reserved:n,plates,cups,issued,log,values,short,next,eta,locked,available}=s
+ const due=hh(s.due),firm=values[1],cancelled=log.find(x=>x.op===8),packed=n&&plates===n&&cups===n
+ $('heading').textContent='Handover · Revision '+s.rev+' · Driver arrival '+hh(eta)
+ $('booking').textContent='Booking · '+firm+' sets at '+due+' · '+(firm-short)+' covered · '+short+' short · '+available+' free'
+ $('decision').textContent=locked?'Group declined the change · '+due+' fixed. Do not ask again.':short?'Alternative · '+hh(next)+' pending agreement.':log.some(x=>x.op===13)?'Group agreed to '+due+'.':'Original booking stands.'
+ $('pickup').textContent='School · '+(issued?issued+' collected.':cancelled?'Cancelled · '+cancelled.b+' verified and released · Nothing collected.':n?n+' reserved · Packed '+plates+' plates and '+cups+' tumblers · Not collected.':'No reservation yet.')+' '+s.held+' on hold.'
+ $('next').className=short?'warn':''
+ $('next').textContent=short?'Pickup paused. '+(!locked?'Ask the group about '+hh(next)+' before changing the time.':n&&!issued?'If the school agrees, cancel after checking all '+n+' pairs on the shelf.'+(short>n?' Arrange outside cover for '+(short-n)+' more.':''):'Arrange outside cover for '+short+' sets by '+due+'.'):cancelled?'Keep '+due+'. Complete inspections before releasing the booking.':issued?'Record returns separately. Keep the booking at '+due+'.':packed?'Check for driver updates before confirming pickup.':n?'Count and record both items.':'Check the requested quantity and reserve.'
+ let controls=''
+ if(!n&&!cancelled)controls+=num('qty','Sets requested',values[7],1)+button('reserve','Reserve sets')
+ if(n&&!issued){
+  controls+=num('plates','Plates',log.some(x=>x.op===2)?plates:'',0,n)+num('cups','Tumblers',log.some(x=>x.op===2)?cups:'',0,n)+button('pack','Check packing')
+  if(packed&&!short)controls+=button('issue','Confirm pickup · '+n+' sets')
+ }
+ if(eta<960)controls+='<p><label>New arrival <input type="time" required id="eta" value="'+hh(eta+1)+'" min="'+hh(eta+1)+'" max="16:00"></label> '+button('delay','Report delay')+'</p>'
+ if(short&&!locked)controls+='<p>'+button('agree','Group agreed to '+hh(next))+button('decline','Group declined · Keep '+due)+'</p><p>Record the actual answer. Refusal locks the time for this shift.</p>'
+ if(n&&!issued&&packed&&short)controls+='<p>Full cancellation only with school approval. Count complete sets physically back on the shelf.</p>'+num('keep','Keep for pickup',0,0,0)+num('free','Verified on shelf',0,0,n)+button('cancel','Confirm cancellation')
+ $('controls').innerHTML=controls
+ $('start').textContent=summary(values)
+ $('rows').innerHTML=log.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+describe(x)+'</td><td>'+x.short+'</td><td>'+(x.offer?hh(x.offer)+(x.op===14||locked&&i>=log.findIndex(e=>e.op===14)?' (declined)':''):'—')+'</td></tr>').join('')
+}
+async function run(fn){
+ if(busy)return
+ busy=true
+ $('notice').textContent=''
+ try{await fn()}catch(e){$('notice').textContent=e.message+' Refresh to check the latest record.'}finally{busy=false}
+}
+$('csv').oninput=async()=>{
+ const id=++token
+ $('open').disabled=true
+ $('preview').textContent=$('notice').textContent=''
+ if(!$('csv').value.trim())return
+ try{
+  const s=await api('preview',{csv:$('csv').value})
+  if(id!==token)return
+  $('preview').textContent=summary(s.values)+' · '+s.available+' available'
+  $('open').disabled=false
+ }catch(e){if(id===token)$('notice').textContent=e.message}
+}
+$('open').onclick=()=>run(async()=>show(await api('open',{csv:$('csv').value})))
+$('refresh').onclick=()=>run(async()=>show(await api('state')))
+function read(id){
+ const input=$(id)
+ if(!input.checkValidity())throw Error('Check '+input.parentNode.textContent.trim()+'.')
+ return input.valueAsNumber
+}
+$('controls').oninput=e=>{
+ if(['plates','cups','eta'].includes(e.target.id)&&$('issue'))$('issue').disabled=true
+}
+$('controls').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return
+ run(async()=>{
+  const {shift,rev,next,due}=current
+  const [op,a,b]=({reserve:()=>[1,read('qty')],pack:()=>[2,read('plates'),read('cups')],issue:()=>[3],delay:()=>[12,read('eta')/60000],agree:()=>[13,next,1],decline:()=>[14,due],cancel:()=>[8,read('keep'),read('free')]})[e.target.id]()
+  const s=await api('action',{shift,rev,op,a,b})
+  show(s)
+  $('notice').textContent=s.status==='ok'?'':s.status==='stale'?'Another operator changed the sheet. Review before retrying.':'Rejected. Check quantities and booking status.'
+ })
+}
+$('refresh').click()
+</script></html>

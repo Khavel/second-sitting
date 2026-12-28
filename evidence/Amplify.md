@@ -35,6 +35,8 @@ I built the [application source](../src/) locally and put only `dist/index.html`
 | `/desk/` | `/desk.html` | 200 |
 | `/<*>` | `/index.html` | 404-200 |
 
+Hosting job 19 added the [mobile handover and direct recount](../study/link/README.md). Only the three static files were deployed. The six paths matched the local build byte for byte. The Lambda, quotas and access remained unchanged.
+
 Hosting job 18 added [fixed inspection sequences and a shared refusal](../study/incident/README.md). I verified the deployed Lambda template differed only in code and matched the local template after updating. The table, access, caps and expiry stayed unchanged. All six paths below matched the uploaded files byte for byte.
 
 Hosting job 17 added direct register setup, [two local incident exercises](../study/incident/README.md) and retention of a competing driver report in the open tab. I checked the six routes below against the build byte for byte. The Lambda, quotas and permissions were unchanged.
@@ -45,7 +47,7 @@ Hosting job 16 on main deployed the shared driver update. Both [write orders](..
 | --- | ---: | --- |
 | `/`, `/index.html` | 898,531 | `21723df736c7512264850d0dbefc5efb4154eef2c65a430d28e62acc50a6a883` |
 | `/desk`, `/desk/`, `/desk.html` | 63,703 | `7987b28a5edf45ee7dfa438bcfd297fc9364f5e7be8148e6f8001032703f6b9e` |
-| `/team.html`, `/team` | 28,283 | `4648b2c12ad74f55273033c10a1d1803b81af5b9e7db9c5cedc8b3751e3e25ff` |
+| `/team.html`, `/team` | 31,127 | `513936184a4840377b4febc94610da9a16d576c3671b80f064d22e6ebd94a00d` |
 
 [Compare both orders](https://main.d1y5r7za0sxewu.amplifyapp.com/desk#room) on the same standalone route. The phone enumerates 5,040 orders, previews the trade-off and replays the chosen order from the handover file. No inventory or model endpoint is required.
 

@@ -13,3 +13,16 @@ button,input,select{font:inherit;border:1px solid #b5c3d3;background:#fffefa;bor
 .compare{flex:1 1 100%;padding-top:8px;border-top:1px solid #14264b26}.log{margin-top:12px}.station{margin-top:12px}.station summary{font-weight:700;cursor:pointer}.station button{font-size:14px}.exercise .tools,.exercise #terms,.exercise #settings{display:none!important}.exercise .hero{padding-block:14px}.exercise h1{font-size:clamp(34px,4vw,48px)}.exercise #controls{margin-block:8px}#forecast.danger p{margin-block:6px}#forecast.danger .fine{font-size:14px}#forecast>strong{flex-basis:100%}
 #forecast[hidden]{display:none}#forecast>div:first-child{flex:1 1 420px}#forecast .row{align-items:flex-end}#forecast input{width:148px}#forecast h3{margin:4px 0 7px;font-size:26px}#forecast .eyebrow{text-transform:uppercase;letter-spacing:.07em;font-size:13px}#forecast.danger{background:#ffefd9;border:2px solid #c54518;color:#762710}#forecast.danger .row{margin-top:10px}#forecast .fine{margin-bottom:0}
 @media print{#forecast{break-inside:avoid}#forecast .row{display:none}}
+
+#takeover{background:#e5f4ed;color:#144834;border:1px solid #94bfab;border-left:6px solid #16724f;border-radius:12px;padding:16px 21px;margin:16px 0}
+#takeover.pause{background:#fff0dd;color:#7a2c15;border-color:#c9481c}
+#takeover small{display:block;font-weight:800;letter-spacing:.03em}
+#takeover h2{margin:5px 0 10px;font-size:clamp(25px,3vw,34px)}
+#takeover ul{list-style:none;padding:0;margin:0 0 7px}
+#takeover li{display:flex;flex-wrap:wrap;gap:3px 14px;border-top:1px solid #1833552b;padding:7px 0 0}
+#takeover .fine{color:inherit;margin:5px 0 0}
+#another{padding:18px 0;border-top:1px solid #d5d3c4;margin-top:18px}
+#another summary{font-weight:750;margin-bottom:12px}
+.inShift .hero{padding-block:14px 0}.inShift h1{font-size:clamp(30px,4vw,47px)}
+@media(max-width:750px){.inShift .hero h1{display:none}.inShift .hero p{font-size:16px}#takeover{padding:14px;margin:10px 0}#takeover li{display:grid}#takeover small{font-size:13px}}
+@media print{#another{display:none}#takeover{break-inside:avoid}}

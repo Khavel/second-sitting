@@ -65,7 +65,10 @@ function forecast(){
     '<h3>'+firm+' covered by '+hh(due)+'</h3><p>'+(locked?'Group declined any change. ':agreed?'Revised pickup agreed. ':'')+(out?out+' collected. ':'')+'Report a later arrival before handing out stock.</p>')+station+'</div>'+edit
   if(drill&&prefix(state)&&local){
     const wasBusy=prefix(state)===3
-    target.insertAdjacentHTML('beforeend','<div class="compare"><a target="_blank" rel="noopener" href="?replay#'+(wasBusy?'call':'busy')+'">'+(wasBusy?'What if you waited at 14:40?':'What if you started the third crate?')+' ↗</a></div>')
+    const pairs=Math.ceil(Math.max(0,firm+sumLocked(state)-stock)/60)
+    const earlier=finish(state.plan,pairs,2),later=finish(state.plan,pairs,3)
+    const impact=eta>890&&pairs===2&&earlier<later?'<p><b>'+ (later-earlier)+' minutes between plans</b> · Waiting finishes at '+hh(earlier)+'. Starting a third finishes at '+hh(later)+'.</p>':''
+    target.insertAdjacentHTML('beforeend','<div class="compare">'+impact+'<a target="_blank" rel="noopener" href="?replay#'+(wasBusy?'call':'busy')+'">'+(wasBusy?'What if you waited at 14:40?':'What if you started the third crate?')+' ↗</a></div>')
   }
   $('question').textContent=locked&&shortage?'Pickup paused. Keep the agreed time. Do not ask the group again.':shortage?'Pause collection. The later booking needs attention.':'One shelf. Two requests. The booking at '+hh(due)+' comes first.'
 }
@@ -135,7 +138,8 @@ function label(n,a,b){
 }
 function adjustment(i,n,p,t){
   const max=Math.min(n-1,p,t),keep=p===n&&t===n?0:max
-  return '<details class="change"><summary>Reduce or cancel</summary>'+
+  const review=fixed(state)&&exposure(state).shortage>0
+  return '<details class="change"'+(review?' open':'')+'><summary>Reduce or cancel</summary>'+
     '<p>Agree the change with the school. Keep only complete sets. Enter 0 to cancel.</p>'+
     '<div class="row">'+num('keep'+i,'Keep for pickup',keep,0,max)+num('free'+i,'Verified on shelf',0,0,n-keep)+'</div>'+
     '<p class="fine">Only count complete spare sets physically back on the shelf. Leave missing pieces on hold.</p>'+
@@ -181,7 +185,40 @@ function panel(i){
   if(state.held[i])body+='<section class="held"><strong>'+state.held[i]+' on hold</strong><p>Found complete sets? Count them on the shelf. Exclude unchecked returns.</p><div class="row">'+num('found'+i,'Verified pairs','',1,state.held[i])+button('Release checked pairs',9,i,'bold')+'</div></section>'
   return '<article class="panel"><h2>Desk '+names[i]+'</h2>'+body+(last[i]?'<div class="row">'+button('Retry last receipt',10,i)+'</div>':'')+'<small>Revision '+views[i]+' · '+(out?'Pickup recorded':n?'Stock allocated':'Preview only')+'</small></article>'
 }
+function handover(s){
+  const box=$('takeover'),other=$('another')
+  const [stock,firm,due,eta]=s.plan
+  const {shortage}=exposure(s)
+  const fixedTime=fixed(s),risk=shortage>0||unfiled>eta
+  const rows=s.desks.map(([n,p,t,out,r,b],i)=>{
+    const event=s.events.findLast(e=>e[3]===i&&(e[2]===1||e[2]===8))
+    if(!event)return ''
+    const label='School at Desk '+names[i]
+    const before=s.events.slice(0,event[1]).findLast(e=>e[3]===i&&(e[2]===1||e[2]===8))
+    const note=out?'Collected '+sets(out)+(r===out&&b===out?' · Returned for inspection':' · Record returns separately'):
+      !n?'Cancelled '+sets(before?.[4]||0)+' · Nothing collected':
+      sets(n)+(p===n&&t===n?' packed':' reserved')+' · Awaiting pickup'
+    return '<li><b>'+label+'</b><span>'+note+'</span></li>'
+  }).join('')
+  box.hidden=!rows
+  if(!rows)return
+  if(!drill&&other.hidden){
+    other.append($('setupShift'))
+    other.hidden=false
+  }
+  document.body.classList.add('inShift')
+  box.className=risk?'pause':''
+  const title=unfiled>eta?'Stop · Unsaved arrival '+hh(unfiled):
+    shortage?'Pickup paused · '+sets(shortage)+' short':firm+' sets covered by '+hh(due)
+  const decision=fixedTime?'Time fixed · Do not ask again':s.events.some(e=>e[2]===13)?'New time agreed':'Promised collection'
+  const available=s.desks.reduce((total,row)=>total+(row[3]?0:row[0]),0)
+  const help=shortage&&fixedTime?(available?'Confirm any cancellation and count pairs back first. ':'')+
+    (shortage>available?'Arrange outside cover for '+sets(shortage-available)+ (available?' even if all are verified.':'.'):''):''
+  box.innerHTML='<small>'+decision+' · '+firm+' at '+hh(due)+'</small><h2>'+title+'</h2><ul>'+rows+'</ul>'+
+    (help?'<p>'+help+'</p>':'')+'<p class="fine">Driver '+hh(eta)+' · Verify returned pieces before release.</p>'
+}
 function draw(){
+  handover(state)
   facts(state)
   forecast()
   $('controls').hidden=false
@@ -196,7 +233,7 @@ function draw(){
       (a?'Reduced '+prior[i]+' to '+a:'Cancelled '+prior[i])+' · '+b+' verified and freed · '+(prior[i]-a-b)+' put on hold',
       'Verified and released '+a+' from hold','','','Driver delayed to '+hh(a),'Group agreed to collect at '+hh(a),'Group declined · Keep '+hh(a),a+' plate crates committed through '+hh(840+20*a)]
     if(op===1||op===8)prior[i]=a
-    return '<li>'+(op>=12?'Shift':'Desk '+names[i])+' · '+what[op]+'</li>'
+    return '<li>'+(op>=12?'Shift':'School at Desk '+names[i])+' · '+what[op]+'</li>'
   }).join('')
   $('receipt').innerHTML=(fixed(state)?'<h3>'+hh(state.plan[2])+' fixed · '+(exposure(state).shortage?'Find '+sets(exposure(state).shortage)+' · Pickup paused':'Booking covered')+'</h3>':'')+'<h3 class="log">Shift receipt</h3><p>Reservations, corrected counts, collections and returns stay on one receipt.</p>'+(list?'<ol>'+list+'</ol>':'<p>No pieces have moved.</p>')
 }
@@ -224,6 +261,7 @@ async function start(useLocal,join=''){
     if(location.protocol!=='file:'&&!(drill&&useLocal&&views[0]===0&&location.hash))history.replaceState(null,'',location.pathname+(key?'#shift='+key:''))
     views=[state.rev,state.rev];latest=[state.available,state.available];edits={};last=[null,null]
     $('settings').hidden=true
+    document.body.classList.remove('inShift');$('another').open=false
     if(!requestSize)$('shift').value=String(plans.findIndex(x=>x.join()===state.plan.join())<0?3:plans.findIndex(x=>x.join()===state.plan.join()))
     if($('shift').value==='3') ['shelf','firm','due','arrival','mins'].forEach((id,j)=>$(id).value=state.plan[j])
     $('question').textContent=requestSize?'From your planner · '+requestSize+' requested. Desk A starts with the smaller of the request and available stock.':'One shelf. Two requests. The booking at '+hh(state.plan[2])+' comes first.'

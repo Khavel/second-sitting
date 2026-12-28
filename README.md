@@ -2,6 +2,10 @@
 
 Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy tableware bank, the answer can depend on whether a volunteer starts a crate at 14:40.
 
+**[A nine-minute difference](study/link/window.md)**. The 14:51 arrival can meet a 15:35 cutoff if the station waited. Starting a third plate crate pushes collection to 15:40. Waiting helps for arrivals through 14:55 under this cutoff. Either tool can use that policy.
+
+**[Can another volunteer finish the shift with one link?](study/link/README.md)** In six scripted handovers, [the updated receipt](study/link/r8.png) preserved the group's answer after the first browser context closed. The prepared workbook did too. Each used 63 browser inputs. The earlier desk used 66.
+
 **[Take over a packed order](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call)**. Select **Report delay**, **Group agreed to 15:31**, then **Confirm pickup**. See 60 collected once and 180 covered. [What if the group refuses?](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal) Report the delay and record **Group declined**. Even cancelling all 50 sets leaves ten missing. Both local exercises start after packing.
 
 **[Same call, nine minutes later](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#busy)**. You started a third plate crate at 14:40. Report the same 14:51 arrival. The station is busy until 15:00, so the earliest feasible collection is now 15:40. [See the refusal that survived a change of operator](study/incident/handover.png).

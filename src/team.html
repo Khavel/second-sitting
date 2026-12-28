@@ -7,15 +7,17 @@
 <main>
 <header><a href="./" id="home">Second Sitting</a><span>Tableware bank · 14:00 rehearsal</span></header>
 <section class="hero"><h1>Two desks, one promise.</h1><p id="question">Two schools ask for 60 sets each. There are 120 on the shelf. Can both say yes?</p></section>
-<div class="tools"><label>Shift <select id="shift"><option value="0">The last 60</option><option value="1">Room for 30 more</option><option value="2">Two full pickups</option><option value="3">Set your own counts</option></select></label>
+<div id="setupShift"><div class="tools"><label>Shift <select id="shift"><option value="0">The last 60</option><option value="1">Room for 30 more</option><option value="2">Two full pickups</option><option value="3">Set your own counts</option></select></label>
 <button id="new" class="bold">Start shared shift on AWS</button><button id="solo">Practise locally</button></div>
 <div id="settings" hidden></div>
-<p class="fine" id="terms">Use invented counts only. Starting on AWS sends numbers to Stockholm. Anyone with the shift link can edit for 24 hours. Local practice stays in this tab.</p>
+<p class="fine" id="terms">Use invented counts only. Starting on AWS sends numbers to Stockholm. Anyone with the shift link can edit for 24 hours. Local practice stays in this tab.</p></div>
+<section id="takeover" hidden aria-label="Shift handover"></section>
 <div id="book"></div>
 <div id="message" role="status" aria-live="polite"></div>
 <div id="controls" hidden><span id="mode"></span><button id="sync">Refresh both desks</button><a id="open" target="_blank" rel="noopener noreferrer">Open second view ↗</a><button id="copy">Copy shift link</button><button id="print">Print receipt</button></div>
 <section id="forecast" hidden aria-label="Driver updates" aria-live="polite"></section>
 <div class="panels" id="desks"></div>
 <section id="receipt"></section>
+<details id="another" hidden><summary>Start a different shift</summary></details>
 <footer>One station · Four plate crates ready at 14:00 · Three tumbler crates share an arrival · 60 pieces per crate. The clock stays fixed for this exercise. Keep returns separate until inspected. Always verify the actual count and time before release.</footer>
 </main><script>/* TEAM APP */</script></body></html>
