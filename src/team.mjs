@@ -5,7 +5,12 @@ const hh=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0')
 const names=['A','B']
 const clone=x=>JSON.parse(JSON.stringify(x))
 let incoming=null,requestSize=0,unfiled=0
-const drill=['#call','#refusal'].includes(location.hash)
+const drill=['#call','#refusal','#busy'].includes(location.hash)
+const prefix=s=>s.events.find(e=>e[2]===15)?.[4]||0
+const fixed=s=>s.events.some(e=>e[2]===14)
+const canLog=s=>!prefix(s)&&s.plan[4]===20&&s.plan[2]>=900&&s.plan[3]>=890&&!s.events.some(e=>[12,13,14].includes(e[2]))
+const finish=(p,k,n)=>Math.max(840+(Math.max(n,k)+k)*p[4],p[3]+k*p[4])
+const possible=(p,n)=>[3,2,1].find(k=>finish(p,k,n)<=p[2])||0
 let key='',state,local=false,busy=false,pending,latest=[0,0],edits={},last=[null,null],views=[0,0]
 const room=location.hash.match(/^#shift=([a-f0-9]{32})$/)?.[1]
 const num=(id,label,v,min,max)=>'<label>'+label+'<input id="'+id+'" type="number" step="1" min="'+min+'" max="'+max+'" required value="'+v+'"></label>'
@@ -13,14 +18,14 @@ const button=(txt,act,i,cls='')=>'<button class="'+cls+'" data-act="'+act+'" dat
 const msg=(s,bad=false)=>{$('message').textContent=s;$('message').className=bad?'warn':''}
 const controls=()=>document.querySelectorAll('button,select,input')
 function lock(v){busy=v;controls().forEach(b=>b.disabled=v)}
-function blank(plan){
+function blank(plan,n=0){
   const [stock,firm,due,at,d]=plan
-  const pairs=Math.max(0,Math.min(3,Math.floor((due-840)/(2*d)),Math.floor((due-at)/d)))
+  const pairs=possible(plan,n)
   const available=Math.max(0,Math.min(stock,stock+pairs*60-firm))
   const order=[]
   let t=840
-  for(let i=0;i<2*pairs;i++){
-    const cup=Number(i>=pairs)
+  for(let i=0;i<Math.max(n,pairs)+pairs;i++){
+    const cup=Number(i>=Math.max(n,pairs))
     if(cup)t=Math.max(t,at)
     order.push([cup,t,t+d]);t+=d
   }
@@ -29,8 +34,8 @@ function blank(plan){
 function exposure(s){
   const [stock,firm,due,arrival,d]=s.plan
   const need=Math.max(0,firm+sumLocked(s)-stock),pairs=Math.ceil(need/60)
-  const ready=Math.max(0,Math.min(3,Math.floor((due-840)/(2*d)),Math.floor((due-arrival)/d)))
-  const earliest=Math.max(840+2*pairs*d,arrival+pairs*d)
+  const ready=possible(s.plan,prefix(s))
+  const earliest=finish(s.plan,pairs,prefix(s))
   const shortage=Math.max(0,need-60*ready)
   return {shortage,remedy:shortage&&pairs<=3&&earliest<=1020?earliest:null}
 }
@@ -46,16 +51,23 @@ function forecast(){
   target.className=shortage?'danger':''
   const retry=unfiled>eta
   const edit=eta<960?'<div class="row"><label>New arrival<input id="eta" type="time" min="'+hh(eta+1)+'" max="16:00" step="60" required value="'+hh(retry?unfiled:eta+1)+'"></label>'+button(retry?'Save reviewed delay':'Report delay',12,0)+'</div>':''
-  const next=remedy?'<p>Ask the group booked for '+hh(due)+' if they can collect at <b>'+hh(remedy)+'</b>. This changes their time for both desks.</p><div class="row">'+button('Group agreed to '+hh(remedy),13,0,'sun')+'</div>':'<p>No later time fits by 17:00. Stop and arrange cover outside the desk.</p>'
+  const locked=fixed(state)
+  const station=prefix(state)?'<p><b>'+prefix(state)+' plate crates committed · Station occupied through '+hh(840+20*prefix(state))+'</b></p>':
+    canLog(state)?'<details class="station"><summary>Already checking plates? Record work in progress</summary><p>Keep consecutive 20-minute inspections from 14:00. This cannot be undone. Record before reporting a delay.</p><div class="row">'+button('Two plate crates · Wait at 14:40',15,0)+button('Third crate started · Busy to 15:00',15,1)+'</div></details>':''
+  const next=locked?'':remedy?'<p>Ask the group booked for '+hh(due)+' if they can collect at <b>'+hh(remedy)+'</b>. This changes their time for both desks.</p><div class="row">'+button('Group agreed to '+hh(remedy),13,0,'sun')+'</div>':'<p>No later time fits by 17:00. Stop and arrange cover outside the desk.</p>'
   const cancellable=state.desks.reduce((n,[reserved,,,issued])=>n+(issued?0:reserved),0)
   const gap=Math.max(0,shortage-cancellable)
-  const fallback='<details id="fallback"><summary>Group declined · Keep '+hh(due)+'</summary><p>'+
+  const fallback=(locked?'<p><b>Group declined · Keep '+hh(due)+'.</b> ':'<div class="row">'+button('Group declined · Keep '+hh(due),14,0)+'</div><p class="fine">Record their actual answer. A refusal locks this time for the rest of the shift.</p><p>')+
     (cancellable?'With the school’s agreement, use <b>Reduce or cancel</b> below. Verify '+Math.min(shortage,cancellable)+' complete sets back on the shelf. Only free pairs you actually count. ':'No uncollected reservations to cancel. ')+
-    (gap?'Even after that, '+sets(gap)+' still needed. Keep pickup paused and arrange cover outside the desk.':'Check that both desks show coverage before any pickup.')+'</p></details>'
+    (gap?(cancellable?'Even after that, '+sets(gap)+' still needed. ':'')+'Arrange cover outside the desk.':'Check that both desks show coverage before any pickup.')+'</p>'
   target.innerHTML=(retry?'<strong class="warn">Unsaved driver report · '+hh(unfiled)+'. Check the receipt and save the delay before continuing.</strong>':'')+'<div><b class="eyebrow">Driver · '+hh(eta)+' arrival</b>'+
-   (shortage?'<h3>Hold both desks · '+shortage+' short at '+hh(due)+'</h3><p>Only '+(firm-shortage)+' of '+firm+' sets covered. '+(out?out+' already out. Do not recall or count them again. ':'')+'No new pickup or reservation until covered.</p>'+next+fallback:
-    '<h3>'+firm+' covered by '+hh(due)+'</h3><p>'+(agreed?'Revised pickup agreed. ':'')+(out?out+' collected. ':'')+'Report a later arrival before handing out stock.</p>')+'</div>'+edit
-  $('question').textContent=shortage?'Pause collection. The later booking needs attention.':'One shelf. Two requests. The booking at '+hh(due)+' comes first.'
+   (shortage?'<h3>'+(locked?hh(due)+' fixed · Find '+sets(shortage):'Hold both desks · '+shortage+' short at '+hh(due))+'</h3><p>Only '+(firm-shortage)+' of '+firm+' sets covered. '+(out?out+' already out. Do not recall or count them again. ':'')+'No new pickup or reservation until covered.</p>'+next+fallback:
+    '<h3>'+firm+' covered by '+hh(due)+'</h3><p>'+(locked?'Group declined any change. ':agreed?'Revised pickup agreed. ':'')+(out?out+' collected. ':'')+'Report a later arrival before handing out stock.</p>')+station+'</div>'+edit
+  if(drill&&prefix(state)&&local){
+    const wasBusy=prefix(state)===3
+    target.insertAdjacentHTML('beforeend','<div class="compare"><a target="_blank" rel="noopener" href="?replay#'+(wasBusy?'call':'busy')+'">'+(wasBusy?'What if you waited at 14:40?':'What if you started the third crate?')+' ↗</a></div>')
+  }
+  $('question').textContent=locked&&shortage?'Pickup paused. Keep the agreed time. Do not ask the group again.':shortage?'Pause collection. The later booking needs attention.':'One shelf. Two requests. The booking at '+hh(due)+' comes first.'
 }
 function practice(e){
   const [id,rev,op,i,a,b]=e
@@ -66,11 +78,16 @@ function practice(e){
   else if(state.rev!==rev)status='stale'
   else if(state.rev>=64)status='full'
   else if((op===1||op===3)&&exposure(state).shortage)status='risk'
-  else if(op===12||op===13){
-    if(op===12&&(a<=state.plan[3]||a>960||b)||op===13&&(a!==exposure(state).remedy||b!==1))status='invalid'
+  else if(op===14){
+    if(fixed(state)||!exposure(state).shortage||a!==state.plan[2]||b!==1)status='invalid'
+  }else if(op===15){
+    if(!canLog(state)||![2,3].includes(a)||b!==1)status='invalid'
+    else state.order=blank(state.plan,a).order
+  }else if(op===12||op===13){
+    if(op===12&&(a<=state.plan[3]||a>960||b)||op===13&&(fixed(state)||a!==exposure(state).remedy||b!==1))status='invalid'
     else{
       state.plan[op===12?3:2]=a
-      const x=blank(state.plan)
+      const x=blank(state.plan,prefix(state))
       state.order=x.order
       state.available=Math.max(0,x.available-sumLocked(state))
     }
@@ -89,7 +106,7 @@ function practice(e){
   }else status='invalid'
   if(status==='ok'){
     state.rev++;state.events.push(e)
-    state.available=Math.max(0,blank(state.plan).available-sumLocked(state))
+    state.available=Math.max(0,blank(state.plan,prefix(state)).available-sumLocked(state))
   }
   return {...clone(state),status}
 }
@@ -177,11 +194,11 @@ function draw(){
   const list=state.events.map(([,v,op,i,a,b],j)=>{
     const what=['','Reserved '+sets(a),'Packed '+a+' plates and '+b+' tumblers','Pickup confirmed','Returned so far · '+a+' plates and '+b+' tumblers','Opening count updated to '+a,'Booking moved to '+hh(a),'Offline',
       (a?'Reduced '+prior[i]+' to '+a:'Cancelled '+prior[i])+' · '+b+' verified and freed · '+(prior[i]-a-b)+' put on hold',
-      'Verified and released '+a+' from hold','','','Driver delayed to '+hh(a),'Group agreed to collect at '+hh(a)]
+      'Verified and released '+a+' from hold','','','Driver delayed to '+hh(a),'Group agreed to collect at '+hh(a),'Group declined · Keep '+hh(a),a+' plate crates committed through '+hh(840+20*a)]
     if(op===1||op===8)prior[i]=a
-    return '<li>Desk '+names[i]+' · '+what[op]+'</li>'
+    return '<li>'+(op>=12?'Shift':'Desk '+names[i])+' · '+what[op]+'</li>'
   }).join('')
-  $('receipt').innerHTML='<h3>Count once, prove twice</h3><p>Reservations, corrected counts, collections and returns stay on one receipt.</p>'+(list?'<ol>'+list+'</ol>':'<p>No pieces have moved.</p>')
+  $('receipt').innerHTML=(fixed(state)?'<h3>'+hh(state.plan[2])+' fixed · '+(exposure(state).shortage?'Find '+sets(exposure(state).shortage)+' · Pickup paused':'Booking covered')+'</h3>':'')+'<h3 class="log">Shift receipt</h3><p>Reservations, corrected counts, collections and returns stay on one receipt.</p>'+(list?'<ol>'+list+'</ol>':'<p>No pieces have moved.</p>')
 }
 async function request(payload){
   const r=await fetch(api,{method:'POST',headers:{'content-type':'application/json','x-shift-consent':'team'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)})
@@ -204,7 +221,7 @@ async function start(useLocal,join=''){
     const result=useLocal?blank(p):await request(join?{room:join,event:[0,0,0,0,0,0]}:{plan:p})
     requestSize=!join&&$('shift').value==='4'?incoming[5]:0
     unfiled=0;local=useLocal;key=join||result.room||'';state=result;pending=null
-    if(location.protocol!=='file:'&&!(drill&&!state.rev&&useLocal&&views[0]===0&&location.hash&&['#call','#refusal'].includes(location.hash)))history.replaceState(null,'',location.pathname+(key?'#shift='+key:''))
+    if(location.protocol!=='file:'&&!(drill&&useLocal&&views[0]===0&&location.hash))history.replaceState(null,'',location.pathname+(key?'#shift='+key:''))
     views=[state.rev,state.rev];latest=[state.available,state.available];edits={};last=[null,null]
     $('settings').hidden=true
     if(!requestSize)$('shift').value=String(plans.findIndex(x=>x.join()===state.plan.join())<0?3:plans.findIndex(x=>x.join()===state.plan.join()))
@@ -224,7 +241,7 @@ async function act(e){
     state=x;pending=null
     if(op===12&&x.status==='stale')unfiled=e[4]
     if(x.plan[3]>=unfiled)unfiled=0
-    if(op===0||op===12||op===13){views=[x.rev,x.rev];latest=[x.available,x.available];edits={}}
+    if(op===0||op>=12){views=[x.rev,x.rev];latest=[x.available,x.available];edits={}}
     else{
       views[i]=x.rev;latest[i]=x.available;clearEdits(i)
       if(x.status==='ok')last[i]=e
@@ -244,7 +261,9 @@ async function act(e){
         (e[4]?'Reduced to '+e[4]+'.':'Reservation cancelled.')+' '+e[5]+' freed. '+x.held[i]+' on hold at desk '+names[i]+'.',
         e[4]+' verified and released. '+x.available+' available for the next request.',null,null,
         'Driver update recorded. Review both desks before pickup.',
-        'New pickup time agreed. Recheck the counts before collection.'][op]}
+        'New pickup time agreed. Recheck the counts before collection.',
+        'Refusal recorded. Keep the booking time. Check the remaining gap.',
+        'Station time recorded. Only the remaining work can move.'][op]}
     if(x.status==='stale'&&op===12)replies.stale=!unfiled?'Another desk already reported this arrival or later. Review the current receipt.':'The shift changed first. Your delay was NOT saved. Check the latest pickup and report the delay again.'
     if(x.status==='stale'&&op===13)replies.stale='The shift changed. No agreement recorded. Check the proposed time again.'
     draw()
@@ -311,6 +330,8 @@ document.addEventListener('click',e=>{
       if(!Number.isInteger(a)||a<=state.plan[3]||a>960)throw Error('Choose a later whole minute, up to 16:00.')
     }
     if(op===13){a=exposure(state).remedy;c=1}
+    if(op===14){a=state.plan[2];c=1}
+    if(op===15){a=i?3:2;c=1}
     if(op===1)a=check('q'+i)
     if(op===2||op===4){a=check('p'+i);c=check('t'+i)}
     if(op===8){a=check('keep'+i);c=check('free'+i)}
@@ -338,18 +359,20 @@ if(location.hash.startsWith('#plan=')){
 }
 if(!location.hash.startsWith('#plan=')||incoming)describe()
 if(drill){
-  const refusal=location.hash==='#refusal'
+  const refusal=location.hash==='#refusal',occupied=location.hash==='#busy'
+  document.body.classList.add('exercise')
   if(refusal){
     $('shift').value='3';$('shelf').value=140;$('firm').value=210
   }
   start(true).then(()=>{
     const q=refusal?50:60
     practice([1,0,1,0,q,0]);practice([2,1,2,0,q,q])
-    views=[2,2];latest=[0,0]
+    if(!refusal)practice([3,2,15,0,occupied?3:2,1])
+    views=[state.rev,state.rev];latest=[0,0]
     draw()
-    $('question').textContent='Desk A packed '+q+' sets. The driver just called. The tumblers will arrive at 14:51.'
+    $('question').textContent='Desk A packed '+q+' sets. '+(refusal?'':occupied?'You started the third crate. ':'You stopped after two crates. ')+'The driver now expects 14:51.'
     msg('Local rehearsal · Choose Report delay before the school leaves. '+(refusal?'The later group cannot wait.':'Can both groups still collect?'))
-    $('forecast').scrollIntoView({block:'center'})
+    if(innerWidth<750)$('message').scrollIntoView({block:'start'})
   })
 }else if(incoming){
   try{

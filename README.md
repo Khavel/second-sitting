@@ -2,7 +2,9 @@
 
 Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy tableware bank, the answer can depend on whether a volunteer starts a crate at 14:40.
 
-**[Take over a packed order](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call)**. Select **Report delay**, **Group agreed to 15:31**, then **Confirm pickup**. See 60 collected once and 180 covered. [What if the group refuses?](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal) Report the delay and open **Group declined**. Even cancelling all 50 sets leaves ten missing. Both local exercises start after packing.
+**[Take over a packed order](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call)**. Select **Report delay**, **Group agreed to 15:31**, then **Confirm pickup**. See 60 collected once and 180 covered. [What if the group refuses?](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal) Report the delay and record **Group declined**. Even cancelling all 50 sets leaves ten missing. Both local exercises start after packing.
+
+**[Same call, nine minutes later](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#busy)**. You started a third plate crate at 14:40. Report the same 14:51 arrival. The station is busy until 15:00, so the earliest feasible collection is now 15:40. [See the refusal that survived a change of operator](study/incident/handover.png).
 
 **[240 matched incidents and three new browser runs](study/incident/README.md)**. The desk and a scripted spreadsheet agreed on every handover. The direct register shortcut reduced successful setup inputs from six to three per shift. The new operators took 35 attempts through pickup, including five automation failures before activation. The original comparison below remains available.
 

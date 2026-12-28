@@ -11,9 +11,15 @@
 
 [Paste a register](https://main.d1y5r7za0sxewu.amplifyapp.com/#register) and check every row. If the plan is compatible, **I verified every row · Start two desks on AWS** sends the five shift settings after the team page rechecks capacity. A one-use marker in the same tab expires after 30 seconds. With storage blocked, use the manual start. The optional independent verifier is separate.
 
-[Start with bags packed](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call) or [try a refusal](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal). These exercises use the local desk in one tab. They need no shared requests. Choose **Report delay**. Open **Group declined** for the recheck and projected remaining gap. Opening the explanation does not change any records.
+[Start with bags packed](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call) or [try a refusal](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal). These exercises use the local desk in one tab. They need no shared requests. Choose **Report delay**. Only choose **Group declined** if the group refuses to move. It locks that booking time on the receipt for the rest of the rehearsal. It does not release stock. The separate cancellation requires the school's consent and a physical check.
 
 When a driver report loses a race, this tab preserves the unsaved arrival for review. Choose **Save reviewed delay** before resuming. Refreshing the page or closing the tab loses that unsaved report. Other desks cannot act on it until the write succeeds. A rate-limited write keeps the original retry in this tab. The hourly reset does not replenish the lifetime cap. Never replace a live receipt with a practice run.
+
+## When the station is already busy
+
+[Two plate crates](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call) · [Three plate crates](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#busy). Report the same 14:51 arrival. The earliest possible pickup for the later group is 15:31 or 15:40. In the second exercise the station is already occupied through 15:00. Even the on-time forecast would have fallen short.
+
+Use **Already checking plates?** before changing the arrival. This optional setting fixes two or three consecutive 20-minute inspections starting at 14:00, with the pieces assumed usable when the checks finish. It requires the first tumblers no earlier than 14:50 and a deadline of 15:00 or later. A shift can record this once. Both services preserve the prefix when replanning. Arbitrary progress, breaks and failed inspections require a separate replan.
 
 ## When the driver calls after packing
 
@@ -21,7 +27,7 @@ On the original 60-set plan start a fresh shift, reserve 60 and check 60 plates 
 
 The booking needs 180 by 15:30. Only 120 would be covered. The new proposal is 15:31. Confirm **Group agreed to 15:31** only with the later group's consent. If they decline, keep the hold or arrange an agreed reduction or cancellation on an uncollected order. Physically recheck any released pairs. The interface records the volunteer's attestation. It does not contact the group.
 
-New arrival reports move later, up to 16:00. Booking changes require the exact suggested time and a confirmation flag. For k pairs of 60-piece crates the earliest finish is the later of two times, opening plus 2k inspections and arrival plus k inspections. Three tumbler crates and a final 17:00 deadline bound the proposal. An impossible remedy leaves collection blocked. A hold includes any unverified shelf stock. The demo replans from its fixed 14:00 start, before inspections begin. It does not infer a live driver location or track partial processing.
+New arrival reports move later, up to 16:00. Booking changes require the exact suggested time and a confirmation flag. For k pairs of 60-piece crates the earliest finish is the later of two times, opening plus 2k inspections and arrival plus k inspections. Three tumbler crates and a final 17:00 deadline bound the proposal. An impossible remedy leaves collection blocked. A hold includes any unverified shelf stock. The demo plans from 14:00. With n opening plate crates committed, the station bound becomes max(n,k) plate inspections plus k tumbler inspections. It does not infer a live location or measure processing progress.
 
 [Three live races](../study/start/live.txt) · [2,880 timing checks and both serial orders](../study/start/delay.py) · [Browser comparison](../study/start/README.md)
 

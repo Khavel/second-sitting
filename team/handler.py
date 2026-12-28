@@ -18,12 +18,14 @@ def numbers(value, bounds):
         type(x) is int and low<=x<=high for x,(low,high) in zip(value,bounds)):
         raise ValueError('counts')
 
-def capacity(plan):
+def capacity(plan,prefix=0):
     """Simulate all distinct interleavings. Only pieces checked by the deadline count."""
     opening,firm,due,arrival,duration=plan
     best=-1
     order=[]
     for cups in combinations(range(7),3):
+        if cups[0]<prefix:
+            continue
         at=840
         p=t=opening
         steps=[]
@@ -52,12 +54,13 @@ def risk(s):
     locked=sum(x[0] for x in s['desks'])+sum(s.get('held',[0,0]))
     need=max(0,firm+locked-stock)
     pairs=(need+59)//60
-    earliest=max(840+2*pairs*d,arrival+pairs*d) if pairs else 840
-    possible=max(0,min(3,(due-840)//(2*d),(due-arrival)//d))
+    prefix=s.get('prefix',0)
+    earliest=max(840+(max(prefix,pairs)+pairs)*d,arrival+pairs*d) if pairs else 840
+    possible=max((k for k in range(1,4) if max(840+(max(prefix,k)+k)*d,arrival+k*d)<=due),default=0)
     return max(0,need-60*possible),earliest if pairs<=3 and earliest<=1020 else None
 
 def snapshot(s,status):
-    cap,order=capacity(s['plan'])
+    cap,order=capacity(s['plan'],s.get('prefix',0))
     held=s.get('held',[0,0])
     left=cap-sum(d[0] for d in s['desks'])-sum(held)
     shortage,remedy=risk(s)
@@ -66,12 +69,12 @@ def snapshot(s,status):
                 held=held[:],desks=[d[:] for d in s['desks']],events=[e[:] for e in s['events']],order=order)
 
 def validate(e):
-    numbers(e,[(0,9007199254740991),(0,100),(0,13),(0,1),(0,1020),(0,240)])
+    numbers(e,[(0,9007199254740991),(0,100),(0,15),(0,1),(0,1020),(0,240)])
     _,_,op,_,a,b=e
     if op in (10,11):
         raise ValueError('operation')
-    if op in (5,6,12,13):
-        numbers([a],[BOUNDS[{5:0,6:2,12:3,13:2}[op]]])
+    if op in (5,6,12,13,14):
+        numbers([a],[BOUNDS[{5:0,6:2,12:3,13:2,14:2}[op]]])
     elif a>240:
         raise ValueError('count')
 
@@ -112,9 +115,21 @@ def apply(s,e):
     elif op==13:
         # Explicit consent for the exact proposed deadline, tied to this revision.
         shortage,remedy=risk(s)
-        if b!=1 or not shortage or a!=remedy:
+        if s.get('fixed') or b!=1 or not shortage or a!=remedy:
             return reply('invalid')
         s['plan'][2]=a
+    elif op==14:
+        # The booking cannot move. A refusal survives rechecks and handover.
+        if s.get('fixed') or not risk(s)[0] or a!=s['plan'][2] or b!=1:
+            return reply('invalid')
+        s['fixed']=True
+    elif op==15:
+        # Commit a physical prefix only once, before a new driver report.
+        _,_,due,arrival,duration=s['plan']
+        if (s.get('prefix') or a not in (2,3) or b!=1 or duration!=20 or due<900
+                or arrival<890 or any(x[2] in (12,13,14) for x in s['events'])):
+            return reply('invalid')
+        s['prefix']=a
     elif op==3:
         if risk(s)[0]:
             return reply('risk')
@@ -139,7 +154,7 @@ def apply(s,e):
             return reply('invalid')
         s['held'][which]-=a
     elif op in (5,6):
-        if any(row[0] for row in s['desks']) or any(s.get('held',[])) or b:
+        if s.get('fixed') or s.get('prefix') or any(row[0] for row in s['desks']) or any(s.get('held',[])) or b:
             return reply('invalid')
         s['plan'][0 if op==5 else 2]=a
     else:

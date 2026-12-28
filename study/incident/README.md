@@ -4,6 +4,16 @@
 
 **The timing of the call mattered. Both tools produced the same decisions.** In one scenario 50 sets are packed, 140 were ready at opening and 210 are due at 15:30. After a one-minute delay, only 60 more will clear in time. If the school cancels, counting all 50 back leaves 140 + 60 = 200. The desk tells the next volunteer to find ten more. If the school already collected, find 60. [See the decision](refusal.png).
 
+## When the next volunteer takes over
+
+On Hosting job 18 I used two Chrome tabs and the deployed Stockholm service. I committed the first two plate crates, reported the delay, recorded the later group's refusal to move and cancelled with 50 verified. I closed the first tab. In the second tab the old pickup failed. After a reload, the [mobile receipt](handover.png) still said **15:30 fixed · Find 10 sets · Pickup paused**. No action offered a time change.
+
+One fresh Astra agent received only this screenshot and four questions about the promise, remaining quantity, earlier order and next step. It identified 210 due at 15:30, ten more to find externally, the cancellation and 50 pairs already returned to stock. It kept the hold and did not ask the group to move again. It noted that 14:52 is the next input default, distinct from the recorded 14:51, and that sourcing replacement stock remains outside the app. This was one screen interpretation test.
+
+[Start the third crate](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#busy) and choose **Report delay**. The [station stays busy through 15:00](busy.png), moving the earliest feasible collection to 15:40. With two committed crates, 15:31 works. The desk preserves these starting inspections. It cannot represent arbitrary work in progress.
+
+The separate [station test](station.py) replays 120 combinations of three plans, twenty arrival times and two possible opening sequences. It enumerates remaining crate orders independently and simulates a fresh read from serialized storage. All 120 accepted the exact time with consent. In the alternative branch the time stayed fixed across all 120 refusals and cancellations, with 40 fully covered and 80 still short. Run `python -B study/incident/station.py` from the repository root with boto3. The spreadsheet comparison below used no fixed prefix and supplied the decision externally. It does not evaluate these added controls.
+
 ## Scripted incident test
 
 Fresh GPT-6.3 Astra agents built the comparison runner and a spreadsheet adapter separately. The [runner](run.cjs) enumerates 35 crate patterns for its reference. It drives the [Lambda rules locally](app.py) and a [prepared workbook with additional formulas and a serial writer](sheet.cjs). All cases start with one packed reservation. The script tests both orders of competing writes, reads a new snapshot for handover and uses the supplied answer. No agent or person chose the outcome during these runs. This is a deterministic check of two tools under the same policy.
