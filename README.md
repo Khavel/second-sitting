@@ -2,11 +2,15 @@
 
 Can a school take 60 sets of dishes now if the next pickup needs 180? At a busy tableware bank, the answer can depend on whether a volunteer starts a crate at 14:40.
 
+**[Take over a packed order](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call)**. Select **Report delay**, **Group agreed to 15:31**, then **Confirm pickup**. See 60 collected once and 180 covered. [What if the group refuses?](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal) Report the delay and open **Group declined**. Even cancelling all 50 sets leaves ten missing. Both local exercises start after packing.
+
+**[240 matched incidents and three new browser runs](study/incident/README.md)**. The desk and a scripted spreadsheet agreed on every handover. The direct register shortcut reduced successful setup inputs from six to three per shift. The new operators took 35 attempts through pickup, including five automation failures before activation. The original comparison below remains available.
+
 **One-minute demo.** [Open the school pickup](https://main.d1y5r7za0sxewu.amplifyapp.com/). Choose **Reorder the crates**. Waiting ten minutes lets the school take 60 sets now and keeps the other group’s 15:30 pickup. Choose **Test 14:51 arrival**. Hold the loan. The school can come back at 15:31 and the booking stays at 15:30.
 
 **[The driver calls after packing](https://youtu.be/fX1xStA1s9M?t=127)**. [Open the on-time plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) at two desks. Reserve 60 at A, pack 60 of each and report 14:51. The receipt [holds both desks](study/start/hold.png) until the booking is covered. In this example the later group agrees to 15:31. Record the new time, confirm the school pickup and [check the receipt](study/start/receipt.png). In [three live races](study/start/live.txt) only one of a delay and pickup committed at a time.
 
-**[Starting from an empty tab](study/start/README.md)**. The local workbook with a custom two-desk interface took 30 browser actions and three start commands. The hosted desk took 42 actions and no local starts. All six operators stopped a stale request. One AWS trial hit the demo limit and recovered after three additional actions, included in the 42. The comparison covered pickup only. No human time savings were measured.
+**[Original trial from an empty tab](study/start/README.md)**. The local workbook with a custom two-desk interface took 30 browser actions and three start commands. The hosted desk took 42 actions and no local starts. All six operators stopped a stale request. One AWS trial hit the demo limit and recovered after three additional actions, included in the 42. The comparison covered pickup only. No human time savings were measured.
 
 **[Open this plan at two desks](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered)** · [Watch from 01:37](https://youtu.be/fX1xStA1s9M?t=97). Start a shared shift or practise locally. Reserve 60 at A. Try B’s old count. At A check 60 plates and 58 tumblers. If the school agrees to 58, choose **Reduce or cancel**. Leave verified stock at zero. After pickup, find a tumbler, pair it with a spare plate and release one checked pair. B can reserve one. The other stays on hold. [Instructions and limits](team/README.md).
 

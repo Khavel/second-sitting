@@ -7,6 +7,14 @@
 3. At A check 60 plates and 58 tumblers. Get the school’s agreement before reducing to 58. Leave **Verified on shelf** at zero. Confirm the change and pickup. The two missing sets stay held. Find one tumbler, match it with a plate and release one physically verified pair. B can reserve one. Refresh the second view and check the receipt.
 4. To cancel before pickup, keep zero. Only verify complete pairs actually available. A cancellation can leave every item on hold. A pickup cannot be cancelled. Track cumulative returns separately. They do not replenish stock awaiting inspection.
 
+## Faster ways to start
+
+[Paste a register](https://main.d1y5r7za0sxewu.amplifyapp.com/#register) and check every row. If the plan is compatible, **I verified every row · Start two desks on AWS** sends the five shift settings after the team page rechecks capacity. A one-use marker in the same tab expires after 30 seconds. With storage blocked, use the manual start. The optional independent verifier is separate.
+
+[Start with bags packed](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#call) or [try a refusal](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html#refusal). These exercises use the local desk in one tab. They need no shared requests. Choose **Report delay**. Open **Group declined** for the recheck and projected remaining gap. Opening the explanation does not change any records.
+
+When a driver report loses a race, this tab preserves the unsaved arrival for review. Choose **Save reviewed delay** before resuming. Refreshing the page or closing the tab loses that unsaved report. Other desks cannot act on it until the write succeeds. A rate-limited write keeps the original retry in this tab. The hourly reset does not replenish the lifetime cap. Never replace a live receipt with a practice run.
+
 ## When the driver calls after packing
 
 On the original 60-set plan start a fresh shift, reserve 60 and check 60 plates and 60 tumblers. Open a second view before changing the forecast. Report the 14:51 arrival in the first. The second view may still show the previous pickup button until it refreshes. Try it. The write loses to the newer revision. Both desks now show the shortage and block new pickups. If the pickup had already committed, reapply the driver report after reviewing the new state. Already issued sets stay out.

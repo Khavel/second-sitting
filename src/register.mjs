@@ -67,6 +67,7 @@ export function checkRegister(rows){
 }
 
 import {tag} from './model.mjs'
+import {handoffPlan} from './bridge.mjs'
 import {packDesk} from './handoff.mjs'
 import {oneDesk} from './one.mjs'
 import {scanEndpoint} from './scan.mjs'
@@ -140,17 +141,21 @@ export function openRegister(show,commit,challenge=false,sendSlip,startDesk){
     <div id="regCross" hidden><button class="outline" id="regAWS">Check this queue on AWS</button>
     <p class="small" role="status" id="regAnswer"></p></div>
     <button class="solid" id="regDesk" hidden disabled>I verified every row · Start checklist →</button>
+    <div id="regShared" hidden><p class="small">Synthetic shifts only. Send numeric settings to Stockholm. Anyone with the link can edit for 24 hours.</p>
+    <button class="outline" id="regTeam" disabled>I verified every row · Start two desks on AWS →</button></div>
     <p class="small">Or open the planner to explore alternatives.</p>
     <label class="attest"><input id="regConfirm" type="checkbox">I verified all rows, counts and times against the source.</label>
     <button class="solid" id="regUse" disabled>Open checked plan →</button>`
     const table=el('regTable'),result=el('regResult'),confirm=el('regConfirm'),use=el('regUse')
     const cross=el('regCross'),check=el('regAWS'),answer=el('regAnswer')
     const one=el('regOne'),desk=el('regDesk')
-    let key=null
-    const resetCheck=()=>{key=null;desk.hidden=true;desk.disabled=true;one.hidden=true;version++;cross.hidden=true;check.onclick=null}
+    const team=el('regTeam'),shared=el('regShared')
+    let key=null,transfer=null
+    const resetCheck=()=>{key=null;transfer=null;team.disabled=true;shared.hidden=true;desk.hidden=true;desk.disabled=true;one.hidden=true;version++;cross.hidden=true;check.onclick=null}
     let plan,timer,blocked=false
     function verified(){
       desk.disabled=blocked||!key
+      team.disabled=blocked||!transfer||!plan
       use.disabled=blocked||!plan||!confirm.checked
       result.classList.toggle('regVerified',!use.disabled)
       const label=result.querySelector('small')
@@ -173,6 +178,11 @@ export function openRegister(show,commit,challenge=false,sendSlip,startDesk){
       }else{
         plan=checked.plan
         key=registerKey(checked)
+        if(key&&location.origin==='https://main.d1y5r7za0sxewu.amplifyapp.com'){
+          const r=inspect(plan,checked.order.map(n=>n-1))
+          const carry=handoffPlan({p:plan,r,plan:r,when:plan.now})
+          if(carry){transfer=carry.concat(r.max).join('.');shared.hidden=false}
+        }
         desk.hidden=!key||!startDesk
         if(key)desk.textContent='I verified every row · Start checklist for '+checked.offer+' sets →'
         one.hidden=plan.jobs.filter(j=>j.qty>j.held).length<2
@@ -232,6 +242,13 @@ export function openRegister(show,commit,challenge=false,sendSlip,startDesk){
       table.append(line)
     })
     confirm.onchange=verified
+    team.onclick=()=>{
+      if(!transfer||!plan||blocked)return
+      try{
+        sessionStorage.setItem('ss-start',JSON.stringify([transfer,Date.now()]))
+      }catch{ /* The team page offers manual start without storage. */ }
+      location.assign('team.html#plan='+transfer)
+    }
     desk.onclick=()=>{if(key&&plan&&!blocked)startDesk(key)}
     use.onclick=()=>{if(plan&&!blocked&&confirm.checked)commit(plan)}
     el('regBack').onclick=()=>{resetCheck();clearTimeout(timer);review.hidden=true;start.hidden=false;paste.focus()}

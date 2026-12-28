@@ -9,6 +9,7 @@ const embed=async (path,type)=>'data:'+type+';base64,'+Buffer.from(await readFil
 const out=new URL('../dist/',import.meta.url)
 await mkdir(out,{recursive:true})
 const style=(await read('src/style.css'))
+  .replace(/\}\s*\n\s*/g,'}').replace(/\/\*[^]*?\*\//g,'')
   .replaceAll('@man',await embed('manrope.woff2','font/woff2'))
   .replaceAll('@fraunces',await embed('fraunces.woff2','font/woff2'))
   .replaceAll('@italic',await embed('fraunces-i.woff2','font/woff2'))

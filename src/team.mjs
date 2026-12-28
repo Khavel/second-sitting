@@ -4,7 +4,8 @@ const plans=[[120,180,930,890,20],[120,210,930,855,10],[120,180,930,855,10]]
 const hh=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0')
 const names=['A','B']
 const clone=x=>JSON.parse(JSON.stringify(x))
-let incoming=null,requestSize=0
+let incoming=null,requestSize=0,unfiled=0
+const drill=['#call','#refusal'].includes(location.hash)
 let key='',state,local=false,busy=false,pending,latest=[0,0],edits={},last=[null,null],views=[0,0]
 const room=location.hash.match(/^#shift=([a-f0-9]{32})$/)?.[1]
 const num=(id,label,v,min,max)=>'<label>'+label+'<input id="'+id+'" type="number" step="1" min="'+min+'" max="'+max+'" required value="'+v+'"></label>'
@@ -43,11 +44,17 @@ function forecast(){
   const agreed=state.events.findLast(e=>e[2]===13)
   target.hidden=false
   target.className=shortage?'danger':''
-  const edit=eta<960?'<div class="row"><label>New arrival<input id="eta" type="time" min="'+hh(eta+1)+'" max="16:00" step="60" required value="'+hh(eta+1)+'"></label>'+button('Report delay',12,0)+'</div>':''
+  const retry=unfiled>eta
+  const edit=eta<960?'<div class="row"><label>New arrival<input id="eta" type="time" min="'+hh(eta+1)+'" max="16:00" step="60" required value="'+hh(retry?unfiled:eta+1)+'"></label>'+button(retry?'Save reviewed delay':'Report delay',12,0)+'</div>':''
   const next=remedy?'<p>Ask the group booked for '+hh(due)+' if they can collect at <b>'+hh(remedy)+'</b>. This changes their time for both desks.</p><div class="row">'+button('Group agreed to '+hh(remedy),13,0,'sun')+'</div>':'<p>No later time fits by 17:00. Stop and arrange cover outside the desk.</p>'
-  target.innerHTML='<div><b class="eyebrow">Driver · '+hh(eta)+' arrival</b>'+
-   (shortage?'<h3>Hold both desks · '+shortage+' short at '+hh(due)+'</h3><p>Only '+(firm-shortage)+' of '+firm+' sets covered. '+(out?out+' already out. Do not recall or count them again. ':'')+'No new pickup or reservation until covered.</p>'+next+'<p class="fine">If they decline, keep the hold. You can also reduce or cancel an uncollected order with consent. Verify any stock before releasing it.</p>':
-    '<h3>'+firm+' covered by '+hh(due)+'</h3><p>'+(agreed?'Revised pickup agreed. ':'')+'Report a later arrival before handing out stock.</p>')+'</div>'+edit
+  const cancellable=state.desks.reduce((n,[reserved,,,issued])=>n+(issued?0:reserved),0)
+  const gap=Math.max(0,shortage-cancellable)
+  const fallback='<details id="fallback"><summary>Group declined · Keep '+hh(due)+'</summary><p>'+
+    (cancellable?'With the school’s agreement, use <b>Reduce or cancel</b> below. Verify '+Math.min(shortage,cancellable)+' complete sets back on the shelf. Only free pairs you actually count. ':'No uncollected reservations to cancel. ')+
+    (gap?'Even after that, '+sets(gap)+' still needed. Keep pickup paused and arrange cover outside the desk.':'Check that both desks show coverage before any pickup.')+'</p></details>'
+  target.innerHTML=(retry?'<strong class="warn">Unsaved driver report · '+hh(unfiled)+'. Check the receipt and save the delay before continuing.</strong>':'')+'<div><b class="eyebrow">Driver · '+hh(eta)+' arrival</b>'+
+   (shortage?'<h3>Hold both desks · '+shortage+' short at '+hh(due)+'</h3><p>Only '+(firm-shortage)+' of '+firm+' sets covered. '+(out?out+' already out. Do not recall or count them again. ':'')+'No new pickup or reservation until covered.</p>'+next+fallback:
+    '<h3>'+firm+' covered by '+hh(due)+'</h3><p>'+(agreed?'Revised pickup agreed. ':'')+(out?out+' collected. ':'')+'Report a later arrival before handing out stock.</p>')+'</div>'+edit
   $('question').textContent=shortage?'Pause collection. The later booking needs attention.':'One shelf. Two requests. The booking at '+hh(due)+' comes first.'
 }
 function practice(e){
@@ -132,7 +139,7 @@ function panel(i){
   const unsaved=['p','t'].some(k=>edits[k+i]!==undefined)
   const fields=(op,a,b)=>'<div class="row">'+num('p'+i,'Plates',edits['p'+i]??a,op===4?r:0,n)+num('t'+i,'Tumblers',edits['t'+i]??b,op===4?s:0,n)+button(op===2?'Check packing':'Record return',op,i,'bold')+'</div>'
   let body=''
-  const blocked=exposure(state).shortage>0
+  const blocked=exposure(state).shortage>0||unfiled>state.plan[3]
   if(!n&&blocked)body='<p class="warn">Hold · Booking at risk. No new reservations.</p>'
   else if(!n){
     const left=old?latest[i]:state.available
@@ -178,7 +185,7 @@ function draw(){
 }
 async function request(payload){
   const r=await fetch(api,{method:'POST',headers:{'content-type':'application/json','x-shift-consent':'team'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)})
-  if(!r.ok)throw Error(r.status===429?'AWS demo limit reached.':'No confirmation from AWS.')
+  if(!r.ok)throw Error(r.status===429?'AWS demo limit reached. Hourly limits reset at '+new Date((Math.floor(Date.now()/3600000)+1)*3600000).toISOString().slice(11,16)+' UTC. The total demo cap may also be exhausted.':'No confirmation from AWS.')
   const x=await r.json()
   if(x.status==='expired')throw Error('This link is expired or unavailable.')
   if(!Array.isArray(x.held)||x.shortage!==exposure(x).shortage||x.remedy!==exposure(x).remedy)throw Error('Refresh the shared service before continuing.')
@@ -196,8 +203,8 @@ async function start(useLocal,join=''){
     msg(useLocal?'Preparing the local exercise…':'Checking the shared record…')
     const result=useLocal?blank(p):await request(join?{room:join,event:[0,0,0,0,0,0]}:{plan:p})
     requestSize=!join&&$('shift').value==='4'?incoming[5]:0
-    local=useLocal;key=join||result.room||'';state=result;pending=null
-    if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(key?'#shift='+key:''))
+    unfiled=0;local=useLocal;key=join||result.room||'';state=result;pending=null
+    if(location.protocol!=='file:'&&!(drill&&!state.rev&&useLocal&&views[0]===0&&location.hash&&['#call','#refusal'].includes(location.hash)))history.replaceState(null,'',location.pathname+(key?'#shift='+key:''))
     views=[state.rev,state.rev];latest=[state.available,state.available];edits={};last=[null,null]
     $('settings').hidden=true
     if(!requestSize)$('shift').value=String(plans.findIndex(x=>x.join()===state.plan.join())<0?3:plans.findIndex(x=>x.join()===state.plan.join()))
@@ -215,6 +222,8 @@ async function act(e){
   try{
     const x=local?practice(e):await request({room:key,event:e})
     state=x;pending=null
+    if(op===12&&x.status==='stale')unfiled=e[4]
+    if(x.plan[3]>=unfiled)unfiled=0
     if(op===0||op===12||op===13){views=[x.rev,x.rev];latest=[x.available,x.available];edits={}}
     else{
       views[i]=x.rev;latest[i]=x.available;clearEdits(i)
@@ -236,7 +245,7 @@ async function act(e){
         e[4]+' verified and released. '+x.available+' available for the next request.',null,null,
         'Driver update recorded. Review both desks before pickup.',
         'New pickup time agreed. Recheck the counts before collection.'][op]}
-    if(x.status==='stale'&&op===12)replies.stale='The shift changed first. Your delay was NOT saved. Check the latest pickup and report the delay again.'
+    if(x.status==='stale'&&op===12)replies.stale=!unfiled?'Another desk already reported this arrival or later. Review the current receipt.':'The shift changed first. Your delay was NOT saved. Check the latest pickup and report the delay again.'
     if(x.status==='stale'&&op===13)replies.stale='The shift changed. No agreement recorded. Check the proposed time again.'
     draw()
     msg(replies[x.status]||'Refresh and check the receipt.',!['ok','read','repeat'].includes(x.status))
@@ -292,11 +301,13 @@ document.addEventListener('click',e=>{
   if(op===10){if(last[i])act(last[i]);return}
   try{
     let a=0,c=0
+    if(unfiled&&op!==12)throw Error('Save the outstanding driver report first.')
     if(op>=12&&Object.keys(edits).length)throw Error('Check or discard unsaved entries with Refresh before changing the forecast.')
     if(op===12){
       const f=$('eta')
       if(!f.reportValidity())return
       a=f.valueAsNumber/60000
+      if(unfiled&&a!==unfiled)throw Error('Review and save the original report for '+hh(unfiled)+' first.')
       if(!Number.isInteger(a)||a<=state.plan[3]||a>960)throw Error('Choose a later whole minute, up to 16:00.')
     }
     if(op===13){a=exposure(state).remedy;c=1}
@@ -326,5 +337,26 @@ if(location.hash.startsWith('#plan=')){
   }
 }
 if(!location.hash.startsWith('#plan=')||incoming)describe()
-if(room)start(false,room)
+if(drill){
+  const refusal=location.hash==='#refusal'
+  if(refusal){
+    $('shift').value='3';$('shelf').value=140;$('firm').value=210
+  }
+  start(true).then(()=>{
+    const q=refusal?50:60
+    practice([1,0,1,0,q,0]);practice([2,1,2,0,q,q])
+    views=[2,2];latest=[0,0]
+    draw()
+    $('question').textContent='Desk A packed '+q+' sets. The driver just called. The tumblers will arrive at 14:51.'
+    msg('Local rehearsal · Choose Report delay before the school leaves. '+(refusal?'The later group cannot wait.':'Can both groups still collect?'))
+    $('forecast').scrollIntoView({block:'center'})
+  })
+}else if(incoming){
+  try{
+    const token=sessionStorage.getItem('ss-start')
+    sessionStorage.removeItem('ss-start')
+    const [packed,time]=JSON.parse(token||'[]')
+    if(packed===incoming.join('.')&&Date.now()-time>=0&&Date.now()-time<30000)start(false)
+  }catch{ /* Require a manual start if storage is unavailable. */ }
+}else if(room)start(false,room)
 else if(location.hash&&!location.hash.startsWith('#plan='))msg('Incomplete shift link. Ask for the full link before continuing.',true)
