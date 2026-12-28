@@ -1,6 +1,6 @@
 # From an empty tab to the first pickup
 
-[Run the hosted desk](https://main.d1y5r7za0sxewu.amplifyapp.com/#register) · [Watch the interruption](https://youtu.be/fX1xStA1s9M?t=127) · [Protocol](Protocol.md) · [Observed results](results.csv) · [Workbook instructions](sheet-notes.md)
+[Run the hosted desk](https://main.d1y5r7za0sxewu.amplifyapp.com/#register) · [Watch the interruption](https://youtu.be/iTdG4DAD9BY?t=104) · [Protocol](Protocol.md) · [Observed results](results.csv) · [Workbook instructions](sheet-notes.md)
 
 **The prepared workbook took fewer browser actions.** Six fresh GPT-6.3 Astra operators opened blank tabs in connected Chrome. Three imported a synthetic register into the deployed app. Three different operators imported the same registers into a prepared workbook through a custom browser interface. All six blocked an outdated request and eventually completed one pickup each. One hosted shift needed retries after hitting the demo request limit.
 

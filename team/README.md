@@ -1,6 +1,6 @@
 # From one plan to two desks
 
-[Try the on-time plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) · [Film from 01:37](https://youtu.be/fX1xStA1s9M?t=97) · [Planner transfer](../src/bridge.mjs) · [Server](handler.py) · [Client](../src/team.mjs) · [Template](stack.py) · [Test cases](test_team.py)
+[Try the on-time plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) · [Film from 01:15](https://youtu.be/iTdG4DAD9BY?t=75) · [Planner transfer](../src/bridge.mjs) · [Server](handler.py) · [Client](../src/team.mjs) · [Template](stack.py) · [Test cases](test_team.py)
 
 1. Choose **Open this plan at two desks**. The first six numbers are ready sets, booked sets, deadline, tumbler arrival, check duration and requested sets. The link fragment also carries the best capacity and current queue limit. The receiving page independently checks capacity. If another order fits more, it shows the change. This starts a new rehearsal, with no pending reservation.
 2. Use invented counts. Choose **Start shared shift on AWS** and open a second view, or **Practise locally** in one tab. Reserve 60 at A. Test the earlier preview at B. A fresh confirmation needs the current revision.
