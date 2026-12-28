@@ -1,5 +1,7 @@
 # When a school takes fewer dishes
 
+**Replay note.** This historical run used the [pre-delay revision](https://github.com/Khavel/second-sitting/tree/a3379be86e4c2ff27acbf0752988d79c891a8945). Run the commands below from that revision. On current main, run `python -B study/start/history.py` from the repository root to verify the recorded results against the original frozen files.
+
 [Open the plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) · [Results by shift](results.csv) · [Workbook](Prepared.xlsx) · [Frozen protocol](Protocol.md) · [AWS responses](live.txt)
 
 **Both tools passed all 60 simulated shifts.** In 36 of them the second desk issued more sets than the original reservation would have left available. Across the 60 shifts, at least 1,145 sets at the second desk depended on releasing part of that reservation. This is a result for both tools. The scenarios deliberately include shortages and cancellations. Their frequency tells us nothing about a real bank.

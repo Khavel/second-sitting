@@ -1,11 +1,21 @@
 # From one plan to two desks
 
-[Try the on-time plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) · [Film from 01:37](https://youtu.be/bPt1cbc75xk?t=97) · [Planner transfer](../src/bridge.mjs) · [Server](handler.py) · [Client](../src/team.mjs) · [Template](stack.py) · [Test cases](test_team.py)
+[Try the on-time plan](https://main.d1y5r7za0sxewu.amplifyapp.com/#reordered) · [Film from 01:37](https://youtu.be/fX1xStA1s9M?t=97) · [Planner transfer](../src/bridge.mjs) · [Server](handler.py) · [Client](../src/team.mjs) · [Template](stack.py) · [Test cases](test_team.py)
 
 1. Choose **Open this plan at two desks**. The first six numbers are ready sets, booked sets, deadline, tumbler arrival, check duration and requested sets. The link fragment also carries the best capacity and current queue limit. The receiving page independently checks capacity. If another order fits more, it shows the change. This starts a new rehearsal, with no pending reservation.
 2. Use invented counts. Choose **Start shared shift on AWS** and open a second view, or **Practise locally** in one tab. Reserve 60 at A. Test the earlier preview at B. A fresh confirmation needs the current revision.
 3. At A check 60 plates and 58 tumblers. Get the school’s agreement before reducing to 58. Leave **Verified on shelf** at zero. Confirm the change and pickup. The two missing sets stay held. Find one tumbler, match it with a plate and release one physically verified pair. B can reserve one. Refresh the second view and check the receipt.
 4. To cancel before pickup, keep zero. Only verify complete pairs actually available. A cancellation can leave every item on hold. A pickup cannot be cancelled. Track cumulative returns separately. They do not replenish stock awaiting inspection.
+
+## When the driver calls after packing
+
+On the original 60-set plan start a fresh shift, reserve 60 and check 60 plates and 60 tumblers. Open a second view before changing the forecast. Report the 14:51 arrival in the first. The second view may still show the previous pickup button until it refreshes. Try it. The write loses to the newer revision. Both desks now show the shortage and block new pickups. If the pickup had already committed, reapply the driver report after reviewing the new state. Already issued sets stay out.
+
+The booking needs 180 by 15:30. Only 120 would be covered. The new proposal is 15:31. Confirm **Group agreed to 15:31** only with the later group's consent. If they decline, keep the hold or arrange an agreed reduction or cancellation on an uncollected order. Physically recheck any released pairs. The interface records the volunteer's attestation. It does not contact the group.
+
+New arrival reports move later, up to 16:00. Booking changes require the exact suggested time and a confirmation flag. For k pairs of 60-piece crates the earliest finish is the later of two times, opening plus 2k inspections and arrival plus k inspections. Three tumbler crates and a final 17:00 deadline bound the proposal. An impossible remedy leaves collection blocked. A hold includes any unverified shelf stock. The demo replans from its fixed 14:00 start, before inspections begin. It does not infer a live driver location or track partial processing.
+
+[Three live races](../study/start/live.txt) · [2,880 timing checks and both serial orders](../study/start/delay.py) · [Browser comparison](../study/start/README.md)
 
 ## A case from the comparison
 

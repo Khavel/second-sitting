@@ -8,3 +8,7 @@ button,input,select{font:inherit;border:1px solid #b5c3d3;background:#fffefa;bor
 @media print{.tools,#settings,#terms,button,#controls,footer,.cloth,.hero{display:none!important}#book{color:black;background:white}#book b{color:black}.panel{break-inside:avoid}}
 .change,.held{margin:15px 0;padding:14px;background:#fff2d6;border:1px solid #e8c889;border-radius:10px}.change summary{font-weight:750;color:#743310}.change .balance{font-weight:750;color:#14264b;margin-bottom:12px}.held{background:#e2efff;border-color:#a1bbd5}.held strong{font:700 23px Georgia,serif}.change .fine{margin-bottom:6px}.row label{min-width:0}.row button{max-width:100%}summary:focus-visible{outline:3px solid #ce421d;outline-offset:3px}
 @media print{.change,.row{display:none!important}.held{padding:0}}
+
+#forecast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#e7effc;border:1px solid #acbfdb;border-radius:12px;padding:17px 21px;margin:0 0 16px}
+#forecast[hidden]{display:none}#forecast>div:first-child{flex:1 1 420px}#forecast .row{align-items:flex-end}#forecast input{width:148px}#forecast h3{margin:4px 0 7px;font-size:26px}#forecast .eyebrow{text-transform:uppercase;letter-spacing:.07em;font-size:13px}#forecast.danger{background:#ffefd9;border:2px solid #c54518;color:#762710}#forecast.danger .row{margin-top:10px}#forecast .fine{margin-bottom:0}
+@media print{#forecast{break-inside:avoid}#forecast .row{display:none}}

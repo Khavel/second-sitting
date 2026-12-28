@@ -25,6 +25,31 @@ function blank(plan){
   }
   return {plan,rev:0,available,held:[0,0],desks:[[0,0,0,0,0,0],[0,0,0,0,0,0]],events:[],order}
 }
+function exposure(s){
+  const [stock,firm,due,arrival,d]=s.plan
+  const need=Math.max(0,firm+sumLocked(s)-stock),pairs=Math.ceil(need/60)
+  const ready=Math.max(0,Math.min(3,Math.floor((due-840)/(2*d)),Math.floor((due-arrival)/d)))
+  const earliest=Math.max(840+2*pairs*d,arrival+pairs*d)
+  const shortage=Math.max(0,need-60*ready)
+  return {shortage,remedy:shortage&&pairs<=3&&earliest<=1020?earliest:null}
+}
+function sumLocked(s){return s.desks.reduce((n,row)=>n+row[0],s.held[0]+s.held[1])}
+function forecast(){
+  const target=$('forecast')
+  if(!target)return
+  const [stock,firm,due,eta]=state.plan
+  const {shortage,remedy}=exposure(state)
+  const out=state.desks[0][3]+state.desks[1][3]
+  const agreed=state.events.findLast(e=>e[2]===13)
+  target.hidden=false
+  target.className=shortage?'danger':''
+  const edit=eta<960?'<div class="row"><label>New arrival<input id="eta" type="time" min="'+hh(eta+1)+'" max="16:00" step="60" required value="'+hh(eta+1)+'"></label>'+button('Report delay',12,0)+'</div>':''
+  const next=remedy?'<p>Ask the group booked for '+hh(due)+' if they can collect at <b>'+hh(remedy)+'</b>. This changes their time for both desks.</p><div class="row">'+button('Group agreed to '+hh(remedy),13,0,'sun')+'</div>':'<p>No later time fits by 17:00. Stop and arrange cover outside the desk.</p>'
+  target.innerHTML='<div><b class="eyebrow">Driver · '+hh(eta)+' arrival</b>'+
+   (shortage?'<h3>Hold both desks · '+shortage+' short at '+hh(due)+'</h3><p>Only '+(firm-shortage)+' of '+firm+' sets covered. '+(out?out+' already out. Do not recall or count them again. ':'')+'No new pickup or reservation until covered.</p>'+next+'<p class="fine">If they decline, keep the hold. You can also reduce or cancel an uncollected order with consent. Verify any stock before releasing it.</p>':
+    '<h3>'+firm+' covered by '+hh(due)+'</h3><p>'+(agreed?'Revised pickup agreed. ':'')+'Report a later arrival before handing out stock.</p>')+'</div>'+edit
+  $('question').textContent=shortage?'Pause collection. The later booking needs attention.':'One shelf. Two requests. The booking at '+hh(due)+' comes first.'
+}
 function practice(e){
   const [id,rev,op,i,a,b]=e
   const row=state.desks[i], [n,p,t,out,r,s]=row
@@ -33,6 +58,16 @@ function practice(e){
   else if(state.events.some(x=>x[0]===id))status=state.events.some(x=>x.join()===e.join())?'repeat':'id_conflict'
   else if(state.rev!==rev)status='stale'
   else if(state.rev>=64)status='full'
+  else if((op===1||op===3)&&exposure(state).shortage)status='risk'
+  else if(op===12||op===13){
+    if(op===12&&(a<=state.plan[3]||a>960||b)||op===13&&(a!==exposure(state).remedy||b!==1))status='invalid'
+    else{
+      state.plan[op===12?3:2]=a
+      const x=blank(state.plan)
+      state.order=x.order
+      state.available=Math.max(0,x.available-sumLocked(state))
+    }
+  }
   else if(op===1){
     if(a>state.available)status='hold'
     else if(n||!a||b)status='invalid'
@@ -45,7 +80,10 @@ function practice(e){
   }else if(op===9&&!b&&a>0&&a<=state.held[i]){
     state.held[i]-=a;state.available+=a
   }else status='invalid'
-  if(status==='ok'){state.rev++;state.events.push(e)}
+  if(status==='ok'){
+    state.rev++;state.events.push(e)
+    state.available=Math.max(0,blank(state.plan).available-sumLocked(state))
+  }
   return {...clone(state),status}
 }
 function check(id){
@@ -94,7 +132,9 @@ function panel(i){
   const unsaved=['p','t'].some(k=>edits[k+i]!==undefined)
   const fields=(op,a,b)=>'<div class="row">'+num('p'+i,'Plates',edits['p'+i]??a,op===4?r:0,n)+num('t'+i,'Tumblers',edits['t'+i]??b,op===4?s:0,n)+button(op===2?'Check packing':'Record return',op,i,'bold')+'</div>'
   let body=''
-  if(!n){
+  const blocked=exposure(state).shortage>0
+  if(!n&&blocked)body='<p class="warn">Hold · Booking at risk. No new reservations.</p>'
+  else if(!n){
     const left=old?latest[i]:state.available
     body='<p class="num">'+(left?left+(old?' in earlier preview':' available'):'Hold this request')+'</p>'
     if(old)body+='<p class="warn">Earlier preview. Check this request against the latest shift.</p>'
@@ -104,10 +144,11 @@ function panel(i){
   }else if(!out){
     const saved=state.events.findLast(e=>e[3]===i&&[1,2,8].includes(e[2]))?.[2]!==1
     body='<p class="num">'+n+' reserved</p><p>Count each piece before the school leaves.</p>'
-    if(saved)body+=p===n&&t===n?'<p class="good">All '+sets(n)+' packed. Ready for pickup.</p>':'<p class="warn">Hold · '+Math.min(p,t)+' complete. Find '+label(n,p,t)+'.</p>'
+    if(blocked)body+='<p class="warn">Pickup paused · resolve the driver delay above.</p>'
+    if(saved&&!blocked)body+=p===n&&t===n?'<p class="good">All '+sets(n)+' packed. Ready for pickup.</p>':'<p class="warn">Hold · '+Math.min(p,t)+' complete. Find '+label(n,p,t)+'.</p>'
     body+=fields(2,saved?p:'',saved?t:'')
     if(!unsaved)body+=adjustment(i,n,p,t)
-    if(!unsaved&&p===n&&t===n)body+='<div class="row">'+button('Confirm pickup · '+sets(n),3,i,'sun')+'</div>'
+    if(!blocked&&!unsaved&&p===n&&t===n)body+='<div class="row">'+button('Confirm pickup · '+sets(n),3,i,'sun')+'</div>'
   }else{
     body='<p class="num">'+sets(out)+' out</p>'
     if(r===n&&s===n)body='<p class="num">All '+out+' returned</p><p class="good">Nothing owed. Keep these pieces separate for inspection.</p>'
@@ -118,6 +159,7 @@ function panel(i){
 }
 function draw(){
   facts(state)
+  forecast()
   $('controls').hidden=false
   $('mode').textContent=(local?'Local practice · This tab only':'Shared on AWS · 24 hours')+' · Revision '+state.rev
   $('open').hidden=$('copy').hidden=local
@@ -128,7 +170,7 @@ function draw(){
   const list=state.events.map(([,v,op,i,a,b],j)=>{
     const what=['','Reserved '+sets(a),'Packed '+a+' plates and '+b+' tumblers','Pickup confirmed','Returned so far · '+a+' plates and '+b+' tumblers','Opening count updated to '+a,'Booking moved to '+hh(a),'Offline',
       (a?'Reduced '+prior[i]+' to '+a:'Cancelled '+prior[i])+' · '+b+' verified and freed · '+(prior[i]-a-b)+' put on hold',
-      'Verified and released '+a+' from hold']
+      'Verified and released '+a+' from hold','','','Driver delayed to '+hh(a),'Group agreed to collect at '+hh(a)]
     if(op===1||op===8)prior[i]=a
     return '<li>Desk '+names[i]+' · '+what[op]+'</li>'
   }).join('')
@@ -139,7 +181,7 @@ async function request(payload){
   if(!r.ok)throw Error(r.status===429?'AWS demo limit reached.':'No confirmation from AWS.')
   const x=await r.json()
   if(x.status==='expired')throw Error('This link is expired or unavailable.')
-  if(!Array.isArray(x.held))throw Error('Refresh the shared service before continuing.')
+  if(!Array.isArray(x.held)||x.shortage!==exposure(x).shortage||x.remedy!==exposure(x).remedy)throw Error('Refresh the shared service before continuing.')
   if(!Array.isArray(x.events))throw Error('No current receipt.')
   return x
 }
@@ -173,7 +215,7 @@ async function act(e){
   try{
     const x=local?practice(e):await request({room:key,event:e})
     state=x;pending=null
-    if(op===0){views=[x.rev,x.rev];latest=[x.available,x.available];edits={}}
+    if(op===0||op===12||op===13){views=[x.rev,x.rev];latest=[x.available,x.available];edits={}}
     else{
       views[i]=x.rev;latest[i]=x.available;clearEdits(i)
       if(x.status==='ok')last[i]=e
@@ -185,12 +227,17 @@ async function act(e){
     }
     const replies={read:'Both desks refreshed. Recheck the counts before continuing.',
       repeat:'Same receipt. Nothing was counted twice.',stale:'Shift changed. Desk '+names[i]+' made no change. '+sets(x.available)+' still available. Review before continuing.',
+      risk:'Pickup blocked. Resolve the booking at risk before continuing.',
       id_conflict:'Receipt mismatch. Nothing changed.',full:'Shift full. Keep this receipt and stop.',
       short:'Packing is short. Hold the pickup.',hold:'Hold. Only '+sets(x.available)+' available.',
       invalid:'The counts or step do not match the current receipt. No change.',
       ok:['','Stock reserved. The school has not collected yet.','Packing count saved. Check the balance below.','Pickup recorded once. Check returns separately.','Return totals saved. Keep them out of ready stock.',null,null,null,
         (e[4]?'Reduced to '+e[4]+'.':'Reservation cancelled.')+' '+e[5]+' freed. '+x.held[i]+' on hold at desk '+names[i]+'.',
-        e[4]+' verified and released. '+x.available+' available for the next request.'][op]}
+        e[4]+' verified and released. '+x.available+' available for the next request.',null,null,
+        'Driver update recorded. Review both desks before pickup.',
+        'New pickup time agreed. Recheck the counts before collection.'][op]}
+    if(x.status==='stale'&&op===12)replies.stale='The shift changed first. Your delay was NOT saved. Check the latest pickup and report the delay again.'
+    if(x.status==='stale'&&op===13)replies.stale='The shift changed. No agreement recorded. Check the proposed time again.'
     draw()
     msg(replies[x.status]||'Refresh and check the receipt.',!['ok','read','repeat'].includes(x.status))
   }catch(err){
@@ -245,12 +292,20 @@ document.addEventListener('click',e=>{
   if(op===10){if(last[i])act(last[i]);return}
   try{
     let a=0,c=0
+    if(op>=12&&Object.keys(edits).length)throw Error('Check or discard unsaved entries with Refresh before changing the forecast.')
+    if(op===12){
+      const f=$('eta')
+      if(!f.reportValidity())return
+      a=f.valueAsNumber/60000
+      if(!Number.isInteger(a)||a<=state.plan[3]||a>960)throw Error('Choose a later whole minute, up to 16:00.')
+    }
+    if(op===13){a=exposure(state).remedy;c=1}
     if(op===1)a=check('q'+i)
     if(op===2||op===4){a=check('p'+i);c=check('t'+i)}
     if(op===8){a=check('keep'+i);c=check('free'+i)}
     if(op===9)a=check('found'+i)
     const rand=crypto.getRandomValues(new Uint32Array(2))
-    act([rand[0]*1048576+rand[1]%1048576,views[i],op,i,a,c])
+    act([rand[0]*1048576+rand[1]%1048576,op>=12?state.rev:views[i],op,i,a,c])
   }catch(err){msg(err.message,true)}
 })
 if(location.protocol==='file:'){$('home').href='Second-Sitting.html';$('new').hidden=true}

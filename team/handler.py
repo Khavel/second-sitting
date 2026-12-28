@@ -47,18 +47,31 @@ def initial(plan):
     numbers(plan,BOUNDS)
     return dict(plan=plan[:],rev=0,held=[0,0],events=[],desks=[[0,0,0,0,0,0] for _ in range(2)])
 
+def risk(s):
+    stock,firm,due,arrival,d=s['plan']
+    locked=sum(x[0] for x in s['desks'])+sum(s.get('held',[0,0]))
+    need=max(0,firm+locked-stock)
+    pairs=(need+59)//60
+    earliest=max(840+2*pairs*d,arrival+pairs*d) if pairs else 840
+    possible=max(0,min(3,(due-840)//(2*d),(due-arrival)//d))
+    return max(0,need-60*possible),earliest if pairs<=3 and earliest<=1020 else None
+
 def snapshot(s,status):
     cap,order=capacity(s['plan'])
     held=s.get('held',[0,0])
     left=cap-sum(d[0] for d in s['desks'])-sum(held)
+    shortage,remedy=risk(s)
     return dict(status=status,rev=s['rev'],available=max(0,left),plan=s['plan'][:],
+                shortage=shortage,remedy=remedy if shortage else None,
                 held=held[:],desks=[d[:] for d in s['desks']],events=[e[:] for e in s['events']],order=order)
 
 def validate(e):
-    numbers(e,[(0,9007199254740991),(0,100),(0,9),(0,1),(0,1020),(0,240)])
+    numbers(e,[(0,9007199254740991),(0,100),(0,13),(0,1),(0,1020),(0,240)])
     _,_,op,_,a,b=e
-    if op in (5,6):
-        numbers([a],[BOUNDS[0 if op==5 else 2]])
+    if op in (10,11):
+        raise ValueError('operation')
+    if op in (5,6,12,13):
+        numbers([a],[BOUNDS[{5:0,6:2,12:3,13:2}[op]]])
     elif a>240:
         raise ValueError('count')
 
@@ -81,6 +94,8 @@ def apply(s,e):
     d=s['desks'][which]
     n,p,t,out,rp,rt=d
     if op==1:
+        if risk(s)[0]:
+            return reply('risk')
         if a>reply('read')['available']:
             return reply('hold')
         if not a or n or b:
@@ -90,7 +105,19 @@ def apply(s,e):
         if not n or out or max(a,b)>n:
             return reply('invalid')
         d[1:3]=[a,b]
+    elif op==12:
+        if b or a<=s['plan'][3]:
+            return reply('invalid')
+        s['plan'][3]=a
+    elif op==13:
+        # Explicit consent for the exact proposed deadline, tied to this revision.
+        shortage,remedy=risk(s)
+        if b!=1 or not shortage or a!=remedy:
+            return reply('invalid')
+        s['plan'][2]=a
     elif op==3:
+        if risk(s)[0]:
+            return reply('risk')
         if not n or out or a or b:
             return reply('invalid')
         if min(p,t)!=n:

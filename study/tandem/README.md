@@ -1,5 +1,7 @@
 # Two desks ask for the last sets
 
+**Replay note.** This historical run used the [pre-delay revision](https://github.com/Khavel/second-sitting/tree/a3379be86e4c2ff27acbf0752988d79c891a8945). Run the commands below from that revision. On current main, run `python -B study/start/history.py` from the repository root to verify the recorded results against the original frozen files.
+
 [Try the two desks](https://main.d1y5r7za0sxewu.amplifyapp.com/team.html) · [Watch from 01:37](https://youtu.be/IOJ9IomsUZ0?t=97) · [Results by shift](results.csv) · [Live responses](live.txt)
 
 **A tie on all 60 shifts.** Both the Second Sitting booking logic and a [prepared workbook](Prepared.xlsx) with a [single-writer script](sheet.cjs) matched the independent reference after each of 1,152 events per tool. We scored the status, revision and sets still available. A shift passed only if every step matched.

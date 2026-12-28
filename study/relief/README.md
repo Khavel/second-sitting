@@ -1,5 +1,7 @@
 # A volunteer leaves without warning
 
+**Replay note.** This historical run used the [pre-delay revision](https://github.com/Khavel/second-sitting/tree/a3379be86e4c2ff27acbf0752988d79c891a8945). Run the commands below from that revision. On current main, run `python -B study/start/history.py` from the repository root to verify the recorded results against the original frozen files.
+
 [Try one packet](F.txt) · [Protocol](Protocol.md) · [Responses](answers.csv) · [Score each decision](results.csv) · [Formula workbook](../release/Prepared.xlsx)
 
 **Both tools got all 24 handovers right.** Six fresh GPT-6.3 Astra agents each took over eight synthetic shifts. The previous volunteer was unavailable. The new volunteer had to decide whether another desk could reserve a full order, identify held stock and reconcile the pieces missing at the first desk. This tests decisions from text records. It does not measure volunteer time or adoption.

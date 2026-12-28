@@ -1,0 +1,6 @@
+1 ops [12, 3] [['stale', 3, 0, None, 60], ['ok', 3, 0, None, 60]]
+After consent ['read', 5, 0, None, 60]
+2 ops [3, 12] [['ok', 3, 0, None, 60], ['stale', 3, 0, None, 60]]
+After consent ['read', 5, 0, None, 60]
+3 ops [12, 3] [['ok', 3, 60, 931, 0], ['stale', 3, 60, 931, 0]]
+After consent ['read', 5, 0, None, 60]
